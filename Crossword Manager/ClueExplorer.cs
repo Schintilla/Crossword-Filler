@@ -58,6 +58,7 @@ namespace Crossword_Filler
 		private int posGuess;
 		private int posClueGuess;
 		public TextBox tbWordLengths;
+		private TableLayoutPanel tableLayoutPanel1;
 		private float scaleFactor;
 
 		public ClueExplorer(Form1 form1)
@@ -112,7 +113,9 @@ namespace Crossword_Filler
 			label5 = new Label();
 			groupBox1 = new GroupBox();
 			tbWordLengths = new TextBox();
+			tableLayoutPanel1 = new TableLayoutPanel();
 			groupBox1.SuspendLayout();
+			tableLayoutPanel1.SuspendLayout();
 			SuspendLayout();
 			// 
 			// TbClueExplore
@@ -161,7 +164,7 @@ namespace Crossword_Filler
 			// BtnClose
 			// 
 			BtnClose.Anchor = AnchorStyles.Bottom;
-			BtnClose.Location = new Point(519, 268);
+			BtnClose.Location = new Point(504, 105);
 			BtnClose.Name = "BtnClose";
 			BtnClose.Size = new Size(75, 23);
 			BtnClose.TabIndex = 4;
@@ -283,7 +286,7 @@ namespace Crossword_Filler
 			// 
 			// label1
 			// 
-			label1.Location = new Point(6, 184);
+			label1.Location = new Point(3, 0);
 			label1.Name = "label1";
 			label1.Size = new Size(49, 37);
 			label1.TabIndex = 15;
@@ -344,7 +347,7 @@ namespace Crossword_Filler
 			// TbCurSoln
 			// 
 			TbCurSoln.Font = new Font("Microsoft Sans Serif", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-			TbCurSoln.Location = new Point(567, 63);
+			TbCurSoln.Location = new Point(570, 8);
 			TbCurSoln.Name = "TbCurSoln";
 			TbCurSoln.Size = new Size(82, 22);
 			TbCurSoln.TabIndex = 34;
@@ -352,7 +355,7 @@ namespace Crossword_Filler
 			// TbRowNo
 			// 
 			TbRowNo.Font = new Font("Microsoft Sans Serif", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-			TbRowNo.Location = new Point(567, 91);
+			TbRowNo.Location = new Point(570, 36);
 			TbRowNo.Name = "TbRowNo";
 			TbRowNo.Size = new Size(45, 22);
 			TbRowNo.TabIndex = 35;
@@ -360,7 +363,7 @@ namespace Crossword_Filler
 			// TbColNo
 			// 
 			TbColNo.Font = new Font("Microsoft Sans Serif", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-			TbColNo.Location = new Point(567, 119);
+			TbColNo.Location = new Point(570, 64);
 			TbColNo.Name = "TbColNo";
 			TbColNo.Size = new Size(45, 22);
 			TbColNo.TabIndex = 36;
@@ -400,10 +403,10 @@ namespace Crossword_Filler
 			// TBClueReview
 			// 
 			TBClueReview.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-			TBClueReview.Location = new Point(60, 181);
+			TBClueReview.Location = new Point(58, 3);
 			TBClueReview.Multiline = true;
 			TBClueReview.Name = "TBClueReview";
-			TBClueReview.Size = new Size(185, 40);
+			TBClueReview.Size = new Size(181, 40);
 			TBClueReview.TabIndex = 44;
 			toolTip1.SetToolTip(TBClueReview, "Dissect the clue for anagrams, word play etc and copy to the above text box to check for a match. A process of elimination");
 			// 
@@ -442,7 +445,7 @@ namespace Crossword_Filler
 			// 
 			// label14
 			// 
-			label14.Location = new Point(252, 183);
+			label14.Location = new Point(248, 0);
 			label14.Name = "label14";
 			label14.Size = new Size(234, 46);
 			label14.TabIndex = 47;
@@ -482,15 +485,31 @@ namespace Crossword_Filler
 			tbWordLengths.Size = new Size(44, 25);
 			tbWordLengths.TabIndex = 50;
 			// 
+			// tableLayoutPanel1
+			// 
+			tableLayoutPanel1.AutoSize = true;
+			tableLayoutPanel1.ColumnCount = 3;
+			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 11.41079F));
+			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 39.2116165F));
+			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 49.377594F));
+			tableLayoutPanel1.Controls.Add(label1, 0, 0);
+			tableLayoutPanel1.Controls.Add(TBClueReview, 1, 0);
+			tableLayoutPanel1.Controls.Add(label14, 2, 0);
+			tableLayoutPanel1.Location = new Point(6, 181);
+			tableLayoutPanel1.Name = "tableLayoutPanel1";
+			tableLayoutPanel1.RowCount = 1;
+			tableLayoutPanel1.RowStyles.Add(new RowStyle());
+			tableLayoutPanel1.Size = new Size(486, 48);
+			tableLayoutPanel1.TabIndex = 51;
+			// 
 			// ClueExplorer
 			// 
 			AutoScaleDimensions = new SizeF(96F, 96F);
 			AutoScaleMode = AutoScaleMode.Dpi;
-			ClientSize = new Size(495, 303);
+			ClientSize = new Size(496, 303);
+			Controls.Add(tableLayoutPanel1);
 			Controls.Add(tbWordLengths);
-			Controls.Add(label14);
 			Controls.Add(groupBox1);
-			Controls.Add(TBClueReview);
 			Controls.Add(BtnClueCopy);
 			Controls.Add(label12);
 			Controls.Add(label10);
@@ -512,7 +531,6 @@ namespace Crossword_Filler
 			Controls.Add(TbClueExplore);
 			Controls.Add(label5);
 			Controls.Add(label4);
-			Controls.Add(label1);
 			Controls.Add(label2);
 			Controls.Add(label3);
 			FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -526,6 +544,8 @@ namespace Crossword_Filler
 			FormClosing += ClueExplorer_FormClosing;
 			Load += ClueExplorer_Load;
 			groupBox1.ResumeLayout(false);
+			tableLayoutPanel1.ResumeLayout(false);
+			tableLayoutPanel1.PerformLayout();
 			ResumeLayout(false);
 			PerformLayout();
 

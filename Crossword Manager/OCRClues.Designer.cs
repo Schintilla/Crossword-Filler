@@ -465,9 +465,9 @@
 			LabMissingA.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 			LabMissingA.Font = new System.Drawing.Font("Segoe UI", 9F);
 			LabMissingA.ForeColor = System.Drawing.Color.Black;
-			LabMissingA.Location = new System.Drawing.Point(213, 516);
+			LabMissingA.Location = new System.Drawing.Point(213, 517);
 			LabMissingA.Name = "LabMissingA";
-			LabMissingA.Size = new System.Drawing.Size(378, 18);
+			LabMissingA.Size = new System.Drawing.Size(358, 18);
 			LabMissingA.TabIndex = 57;
 			LabMissingA.Text = "Missing: None";
 			LabMissingA.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -495,13 +495,13 @@
 			tableLayoutPanel1.Controls.Add(RadioPSMColumn, 0, 1);
 			tableLayoutPanel1.Controls.Add(RadioPSMAuto, 0, 2);
 			tableLayoutPanel1.Controls.Add(CbBracket, 1, 0);
-			tableLayoutPanel1.Location = new System.Drawing.Point(10, 20);
+			tableLayoutPanel1.Location = new System.Drawing.Point(8, 18);
 			tableLayoutPanel1.Name = "tableLayoutPanel1";
 			tableLayoutPanel1.RowCount = 4;
-			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33F));
-			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33F));
-			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 34F));
-			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
+			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
+			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
+			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
 			tableLayoutPanel1.Size = new System.Drawing.Size(194, 78);
 			tableLayoutPanel1.TabIndex = 97;
 			// 
