@@ -56,8 +56,6 @@
 			PictureBoxAcross = new System.Windows.Forms.PictureBox();
 			chkClahe = new System.Windows.Forms.CheckBox();
 			chkAdaptive = new System.Windows.Forms.CheckBox();
-			label3 = new System.Windows.Forms.Label();
-			label4 = new System.Windows.Forms.Label();
 			label5 = new System.Windows.Forms.Label();
 			label6 = new System.Windows.Forms.Label();
 			label1 = new System.Windows.Forms.Label();
@@ -90,8 +88,8 @@
 			label7 = new System.Windows.Forms.Label();
 			label8 = new System.Windows.Forms.Label();
 			label9 = new System.Windows.Forms.Label();
-			label15 = new System.Windows.Forms.Label();
 			BtnCheckAllErrors = new System.Windows.Forms.Button();
+			tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
 			((System.ComponentModel.ISupportInitialize)trackScale).BeginInit();
 			((System.ComponentModel.ISupportInitialize)trackBlockSize).BeginInit();
 			((System.ComponentModel.ISupportInitialize)trackC).BeginInit();
@@ -102,16 +100,17 @@
 			tableLayoutPanel1.SuspendLayout();
 			groupBox2.SuspendLayout();
 			flowLayoutPanel1.SuspendLayout();
+			tableLayoutPanel2.SuspendLayout();
 			SuspendLayout();
 			// 
 			// TbRichTextDownClues
 			// 
 			TbRichTextDownClues.BorderStyle = System.Windows.Forms.BorderStyle.None;
-			TbRichTextDownClues.Location = new System.Drawing.Point(388, 27);
+			TbRichTextDownClues.Location = new System.Drawing.Point(388, 38);
 			TbRichTextDownClues.Margin = new System.Windows.Forms.Padding(0);
 			TbRichTextDownClues.Name = "TbRichTextDownClues";
 			TbRichTextDownClues.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.Vertical;
-			TbRichTextDownClues.Size = new System.Drawing.Size(183, 465);
+			TbRichTextDownClues.Size = new System.Drawing.Size(183, 454);
 			TbRichTextDownClues.TabIndex = 28;
 			TbRichTextDownClues.Text = "";
 			TbRichTextDownClues.Click += TbRichTextDownClues_Click;
@@ -119,35 +118,35 @@
 			// TbRichTextAcrossClues
 			// 
 			TbRichTextAcrossClues.BorderStyle = System.Windows.Forms.BorderStyle.None;
-			TbRichTextAcrossClues.Location = new System.Drawing.Point(9, 27);
+			TbRichTextAcrossClues.Location = new System.Drawing.Point(9, 38);
 			TbRichTextAcrossClues.Margin = new System.Windows.Forms.Padding(0);
 			TbRichTextAcrossClues.Name = "TbRichTextAcrossClues";
 			TbRichTextAcrossClues.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.Vertical;
-			TbRichTextAcrossClues.Size = new System.Drawing.Size(183, 465);
+			TbRichTextAcrossClues.Size = new System.Drawing.Size(183, 454);
 			TbRichTextAcrossClues.TabIndex = 26;
 			TbRichTextAcrossClues.Text = "";
 			TbRichTextAcrossClues.Click += TbRichTextClues_Click;
 			// 
 			// BtnScreenAcross
 			// 
-			BtnScreenAcross.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-			BtnScreenAcross.Location = new System.Drawing.Point(43, 2);
+			BtnScreenAcross.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+			BtnScreenAcross.Location = new System.Drawing.Point(32, 2);
 			BtnScreenAcross.Name = "BtnScreenAcross";
-			BtnScreenAcross.Size = new System.Drawing.Size(75, 23);
+			BtnScreenAcross.Size = new System.Drawing.Size(136, 33);
 			BtnScreenAcross.TabIndex = 29;
-			BtnScreenAcross.Text = "Across";
+			BtnScreenAcross.Text = "Across OCR";
 			toolTip1.SetToolTip(BtnScreenAcross, "Select for scaning the Across List. Exclude any heading");
 			BtnScreenAcross.UseVisualStyleBackColor = true;
 			BtnScreenAcross.Click += BtnScreenAcross_Click;
 			// 
 			// BtnScreenDown
 			// 
-			BtnScreenDown.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-			BtnScreenDown.Location = new System.Drawing.Point(428, 2);
+			BtnScreenDown.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+			BtnScreenDown.Location = new System.Drawing.Point(419, 2);
 			BtnScreenDown.Name = "BtnScreenDown";
-			BtnScreenDown.Size = new System.Drawing.Size(75, 23);
+			BtnScreenDown.Size = new System.Drawing.Size(126, 33);
 			BtnScreenDown.TabIndex = 30;
-			BtnScreenDown.Text = "Down";
+			BtnScreenDown.Text = "Down OCR";
 			toolTip1.SetToolTip(BtnScreenDown, "Select Down List. Exclude any heading");
 			BtnScreenDown.UseVisualStyleBackColor = true;
 			BtnScreenDown.Click += BtnScreenDown_Click;
@@ -198,9 +197,10 @@
 			// 
 			// CbBracket
 			// 
+			CbBracket.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			CbBracket.AutoSize = true;
 			CbBracket.Font = new System.Drawing.Font("Segoe UI", 9F);
-			CbBracket.Location = new System.Drawing.Point(126, 0);
+			CbBracket.Location = new System.Drawing.Point(128, 0);
 			CbBracket.Margin = new System.Windows.Forms.Padding(0);
 			CbBracket.Name = "CbBracket";
 			CbBracket.Size = new System.Drawing.Size(68, 19);
@@ -212,7 +212,7 @@
 			// BtnReset
 			// 
 			BtnReset.Font = new System.Drawing.Font("Segoe UI", 9F);
-			BtnReset.Location = new System.Drawing.Point(6, 288);
+			BtnReset.Location = new System.Drawing.Point(13, 288);
 			BtnReset.Name = "BtnReset";
 			BtnReset.Size = new System.Drawing.Size(59, 23);
 			BtnReset.TabIndex = 71;
@@ -269,7 +269,7 @@
 			trackScale.Maximum = 300;
 			trackScale.Minimum = 100;
 			trackScale.Name = "trackScale";
-			trackScale.Size = new System.Drawing.Size(174, 45);
+			trackScale.Size = new System.Drawing.Size(202, 45);
 			trackScale.SmallChange = 20;
 			trackScale.TabIndex = 72;
 			toolTip1.SetToolTip(trackScale, "Block pixel size for calculating the threshld. \r\nSmaller means more sensitive");
@@ -280,7 +280,7 @@
 			trackBlockSize.BackColor = System.Drawing.Color.FromArgb(192, 255, 255);
 			trackBlockSize.Location = new System.Drawing.Point(6, 258);
 			trackBlockSize.Name = "trackBlockSize";
-			trackBlockSize.Size = new System.Drawing.Size(174, 45);
+			trackBlockSize.Size = new System.Drawing.Size(202, 45);
 			trackBlockSize.TabIndex = 73;
 			toolTip1.SetToolTip(trackBlockSize, "Block pixel size for calculating the threshld.\r\nSmaller means more sensitive");
 			// 
@@ -289,7 +289,7 @@
 			trackC.BackColor = System.Drawing.Color.FromArgb(192, 255, 255);
 			trackC.Location = new System.Drawing.Point(6, 216);
 			trackC.Name = "trackC";
-			trackC.Size = new System.Drawing.Size(174, 45);
+			trackC.Size = new System.Drawing.Size(202, 45);
 			trackC.TabIndex = 74;
 			toolTip1.SetToolTip(trackC, "Subtracts from the adaptive threshold for the final threshold value.\r\nA positive c is higher threshold and more pixels black. Neg more pixels white");
 			// 
@@ -298,7 +298,7 @@
 			trackSharpen.BackColor = System.Drawing.Color.FromArgb(192, 255, 255);
 			trackSharpen.Location = new System.Drawing.Point(6, 156);
 			trackSharpen.Name = "trackSharpen";
-			trackSharpen.Size = new System.Drawing.Size(174, 45);
+			trackSharpen.Size = new System.Drawing.Size(202, 45);
 			trackSharpen.TabIndex = 75;
 			toolTip1.SetToolTip(trackSharpen, "Higher creates halos");
 			// 
@@ -327,7 +327,7 @@
 			// BtnSetDefault
 			// 
 			BtnSetDefault.Font = new System.Drawing.Font("Segoe UI", 9F);
-			BtnSetDefault.Location = new System.Drawing.Point(66, 288);
+			BtnSetDefault.Location = new System.Drawing.Point(73, 288);
 			BtnSetDefault.Name = "BtnSetDefault";
 			BtnSetDefault.Size = new System.Drawing.Size(59, 23);
 			BtnSetDefault.TabIndex = 86;
@@ -339,7 +339,7 @@
 			// BtnLoadDefault
 			// 
 			BtnLoadDefault.Font = new System.Drawing.Font("Segoe UI", 9F);
-			BtnLoadDefault.Location = new System.Drawing.Point(126, 288);
+			BtnLoadDefault.Location = new System.Drawing.Point(133, 288);
 			BtnLoadDefault.Name = "BtnLoadDefault";
 			BtnLoadDefault.Size = new System.Drawing.Size(59, 23);
 			BtnLoadDefault.TabIndex = 87;
@@ -361,20 +361,20 @@
 			// 
 			// PictureBoxDown
 			// 
-			PictureBoxDown.Location = new System.Drawing.Point(580, 27);
+			PictureBoxDown.Location = new System.Drawing.Point(580, 38);
 			PictureBoxDown.Margin = new System.Windows.Forms.Padding(0);
 			PictureBoxDown.Name = "PictureBoxDown";
-			PictureBoxDown.Size = new System.Drawing.Size(183, 465);
+			PictureBoxDown.Size = new System.Drawing.Size(183, 454);
 			PictureBoxDown.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
 			PictureBoxDown.TabIndex = 42;
 			PictureBoxDown.TabStop = false;
 			// 
 			// PictureBoxAcross
 			// 
-			PictureBoxAcross.Location = new System.Drawing.Point(198, 27);
+			PictureBoxAcross.Location = new System.Drawing.Point(198, 38);
 			PictureBoxAcross.Margin = new System.Windows.Forms.Padding(0);
 			PictureBoxAcross.Name = "PictureBoxAcross";
-			PictureBoxAcross.Size = new System.Drawing.Size(183, 465);
+			PictureBoxAcross.Size = new System.Drawing.Size(183, 454);
 			PictureBoxAcross.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
 			PictureBoxAcross.TabIndex = 43;
 			PictureBoxAcross.TabStop = false;
@@ -402,48 +402,25 @@
 			chkAdaptive.Text = "AdaptiveThreshold";
 			chkAdaptive.UseVisualStyleBackColor = true;
 			// 
-			// label3
-			// 
-			label3.AutoSize = true;
-			label3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-			label3.ForeColor = System.Drawing.SystemColors.HotTrack;
-			label3.Location = new System.Drawing.Point(120, 5);
-			label3.Name = "label3";
-			label3.Size = new System.Drawing.Size(31, 15);
-			label3.TabIndex = 45;
-			label3.Text = "OCR";
-			label3.Click += label3_Click;
-			// 
-			// label4
-			// 
-			label4.AutoSize = true;
-			label4.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-			label4.ForeColor = System.Drawing.Color.Brown;
-			label4.Location = new System.Drawing.Point(506, 5);
-			label4.Name = "label4";
-			label4.Size = new System.Drawing.Size(31, 15);
-			label4.TabIndex = 46;
-			label4.Text = "OCR";
-			// 
 			// label5
 			// 
 			label5.AutoSize = true;
-			label5.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+			label5.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
 			label5.ForeColor = System.Drawing.Color.Brown;
-			label5.Location = new System.Drawing.Point(602, 5);
+			label5.Location = new System.Drawing.Point(602, 12);
 			label5.Name = "label5";
-			label5.Size = new System.Drawing.Size(118, 15);
+			label5.Size = new System.Drawing.Size(132, 17);
 			label5.TabIndex = 47;
 			label5.Text = "Down Clues - Image";
 			// 
 			// label6
 			// 
 			label6.AutoSize = true;
-			label6.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+			label6.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
 			label6.ForeColor = System.Drawing.SystemColors.HotTrack;
-			label6.Location = new System.Drawing.Point(215, 5);
+			label6.Location = new System.Drawing.Point(218, 11);
 			label6.Name = "label6";
-			label6.Size = new System.Drawing.Size(121, 15);
+			label6.Size = new System.Drawing.Size(136, 17);
 			label6.TabIndex = 48;
 			label6.Text = "Across Clues - Image";
 			// 
@@ -460,14 +437,15 @@
 			// 
 			// LabMissingA
 			// 
-			LabMissingA.Anchor = System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
 			LabMissingA.BackColor = System.Drawing.Color.White;
 			LabMissingA.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+			tableLayoutPanel2.SetColumnSpan(LabMissingA, 8);
+			LabMissingA.Dock = System.Windows.Forms.DockStyle.Bottom;
 			LabMissingA.Font = new System.Drawing.Font("Segoe UI", 9F);
 			LabMissingA.ForeColor = System.Drawing.Color.Black;
-			LabMissingA.Location = new System.Drawing.Point(213, 517);
+			LabMissingA.Location = new System.Drawing.Point(3, 24);
 			LabMissingA.Name = "LabMissingA";
-			LabMissingA.Size = new System.Drawing.Size(358, 18);
+			LabMissingA.Size = new System.Drawing.Size(391, 18);
 			LabMissingA.TabIndex = 57;
 			LabMissingA.Text = "Missing: None";
 			LabMissingA.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -486,30 +464,32 @@
 			// 
 			// tableLayoutPanel1
 			// 
-			tableLayoutPanel1.AutoSize = true;
-			tableLayoutPanel1.ColumnCount = 2;
-			tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 65F));
-			tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 35F));
+			tableLayoutPanel1.ColumnCount = 3;
+			tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 60F));
+			tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 15F));
+			tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
 			tableLayoutPanel1.Controls.Add(RadioWinOCR, 0, 3);
 			tableLayoutPanel1.Controls.Add(RadioPSMBlock, 0, 0);
 			tableLayoutPanel1.Controls.Add(RadioPSMColumn, 0, 1);
 			tableLayoutPanel1.Controls.Add(RadioPSMAuto, 0, 2);
-			tableLayoutPanel1.Controls.Add(CbBracket, 1, 0);
-			tableLayoutPanel1.Location = new System.Drawing.Point(8, 18);
+			tableLayoutPanel1.Controls.Add(CbBracket, 2, 0);
+			tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
+			tableLayoutPanel1.Location = new System.Drawing.Point(3, 19);
 			tableLayoutPanel1.Name = "tableLayoutPanel1";
 			tableLayoutPanel1.RowCount = 4;
 			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
 			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
 			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
 			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
-			tableLayoutPanel1.Size = new System.Drawing.Size(194, 78);
+			tableLayoutPanel1.Size = new System.Drawing.Size(204, 81);
 			tableLayoutPanel1.TabIndex = 97;
 			// 
 			// RadioWinOCR
 			// 
+			RadioWinOCR.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			RadioWinOCR.AutoSize = true;
 			RadioWinOCR.Font = new System.Drawing.Font("Segoe UI", 9F);
-			RadioWinOCR.Location = new System.Drawing.Point(0, 57);
+			RadioWinOCR.Location = new System.Drawing.Point(0, 59);
 			RadioWinOCR.Margin = new System.Windows.Forms.Padding(0);
 			RadioWinOCR.Name = "RadioWinOCR";
 			RadioWinOCR.Size = new System.Drawing.Size(101, 19);
@@ -522,12 +502,13 @@
 			// 
 			// RadioPSMBlock
 			// 
+			RadioPSMBlock.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			RadioPSMBlock.AutoSize = true;
 			RadioPSMBlock.Font = new System.Drawing.Font("Segoe UI", 9F);
 			RadioPSMBlock.Location = new System.Drawing.Point(0, 0);
 			RadioPSMBlock.Margin = new System.Windows.Forms.Padding(0);
 			RadioPSMBlock.Name = "RadioPSMBlock";
-			RadioPSMBlock.Size = new System.Drawing.Size(114, 19);
+			RadioPSMBlock.Size = new System.Drawing.Size(113, 19);
 			RadioPSMBlock.TabIndex = 69;
 			RadioPSMBlock.TabStop = true;
 			RadioPSMBlock.Text = "Tess Single Block";
@@ -535,6 +516,7 @@
 			// 
 			// RadioPSMColumn
 			// 
+			RadioPSMColumn.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			RadioPSMColumn.AutoSize = true;
 			RadioPSMColumn.Font = new System.Drawing.Font("Segoe UI", 9F);
 			RadioPSMColumn.Location = new System.Drawing.Point(0, 19);
@@ -549,6 +531,7 @@
 			// 
 			// RadioPSMAuto
 			// 
+			RadioPSMAuto.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			RadioPSMAuto.AutoSize = true;
 			RadioPSMAuto.Checked = true;
 			RadioPSMAuto.Font = new System.Drawing.Font("Segoe UI", 9F);
@@ -606,7 +589,7 @@
 			// 
 			BtnInfo5.BackgroundImage = Properties.Resources.information_348__1_;
 			BtnInfo5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-			BtnInfo5.Font = new System.Drawing.Font("Script MT Bold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+			BtnInfo5.Font = new System.Drawing.Font("Script MT Bold", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
 			BtnInfo5.Location = new System.Drawing.Point(154, 75);
 			BtnInfo5.Margin = new System.Windows.Forms.Padding(0);
 			BtnInfo5.Name = "BtnInfo5";
@@ -620,8 +603,8 @@
 			// 
 			BtnInfo4.BackgroundImage = Properties.Resources.information_348__1_;
 			BtnInfo4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-			BtnInfo4.Font = new System.Drawing.Font("Script MT Bold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-			BtnInfo4.Location = new System.Drawing.Point(46, 348);
+			BtnInfo4.Font = new System.Drawing.Font("Script MT Bold", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+			BtnInfo4.Location = new System.Drawing.Point(53, 348);
 			BtnInfo4.Margin = new System.Windows.Forms.Padding(0);
 			BtnInfo4.Name = "BtnInfo4";
 			BtnInfo4.Size = new System.Drawing.Size(24, 20);
@@ -632,8 +615,8 @@
 			// 
 			// BtnIPUpdate
 			// 
-			BtnIPUpdate.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-			BtnIPUpdate.Location = new System.Drawing.Point(98, 320);
+			BtnIPUpdate.Font = new System.Drawing.Font("Segoe UI", 9F);
+			BtnIPUpdate.Location = new System.Drawing.Point(105, 320);
 			BtnIPUpdate.Name = "BtnIPUpdate";
 			BtnIPUpdate.Size = new System.Drawing.Size(74, 23);
 			BtnIPUpdate.TabIndex = 88;
@@ -643,8 +626,8 @@
 			// 
 			// BtnUpdateIP
 			// 
-			BtnUpdateIP.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-			BtnUpdateIP.Location = new System.Drawing.Point(9, 320);
+			BtnUpdateIP.Font = new System.Drawing.Font("Segoe UI", 9F);
+			BtnUpdateIP.Location = new System.Drawing.Point(16, 320);
 			BtnUpdateIP.Name = "BtnUpdateIP";
 			BtnUpdateIP.Size = new System.Drawing.Size(83, 23);
 			BtnUpdateIP.TabIndex = 85;
@@ -655,7 +638,7 @@
 			// BtnPreProcessing
 			// 
 			BtnPreProcessing.Font = new System.Drawing.Font("Segoe UI", 9F);
-			BtnPreProcessing.Location = new System.Drawing.Point(73, 348);
+			BtnPreProcessing.Location = new System.Drawing.Point(80, 348);
 			BtnPreProcessing.Name = "BtnPreProcessing";
 			BtnPreProcessing.Size = new System.Drawing.Size(69, 23);
 			BtnPreProcessing.TabIndex = 70;
@@ -725,7 +708,7 @@
 			// 
 			BtnInfo2.BackgroundImage = Properties.Resources.information_348__1_;
 			BtnInfo2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-			BtnInfo2.Font = new System.Drawing.Font("Script MT Bold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+			BtnInfo2.Font = new System.Drawing.Font("Script MT Bold", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
 			BtnInfo2.Location = new System.Drawing.Point(327, 543);
 			BtnInfo2.Margin = new System.Windows.Forms.Padding(0);
 			BtnInfo2.Name = "BtnInfo2";
@@ -739,7 +722,7 @@
 			// 
 			BtnInfo1.BackgroundImage = Properties.Resources.information_348__1_;
 			BtnInfo1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-			BtnInfo1.Font = new System.Drawing.Font("Script MT Bold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+			BtnInfo1.Font = new System.Drawing.Font("Script MT Bold", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
 			BtnInfo1.Location = new System.Drawing.Point(708, 493);
 			BtnInfo1.Margin = new System.Windows.Forms.Padding(0);
 			BtnInfo1.Name = "BtnInfo1";
@@ -753,22 +736,26 @@
 			// 
 			LblSpellChkA.BackColor = System.Drawing.Color.White;
 			LblSpellChkA.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-			LblSpellChkA.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-			LblSpellChkA.Location = new System.Drawing.Point(287, 498);
+			LblSpellChkA.Dock = System.Windows.Forms.DockStyle.Left;
+			LblSpellChkA.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+			LblSpellChkA.Location = new System.Drawing.Point(83, 0);
+			LblSpellChkA.Margin = new System.Windows.Forms.Padding(0);
 			LblSpellChkA.Name = "LblSpellChkA";
-			LblSpellChkA.Size = new System.Drawing.Size(23, 17);
+			LblSpellChkA.Size = new System.Drawing.Size(23, 20);
 			LblSpellChkA.TabIndex = 75;
-			LblSpellChkA.Text = "0";
+			LblSpellChkA.Text = "00";
 			LblSpellChkA.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			// 
 			// LblMissingQtyA
 			// 
 			LblMissingQtyA.BackColor = System.Drawing.Color.White;
 			LblMissingQtyA.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-			LblMissingQtyA.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-			LblMissingQtyA.Location = new System.Drawing.Point(378, 498);
+			LblMissingQtyA.Dock = System.Windows.Forms.DockStyle.Left;
+			LblMissingQtyA.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+			LblMissingQtyA.Location = new System.Drawing.Point(177, 0);
+			LblMissingQtyA.Margin = new System.Windows.Forms.Padding(0);
 			LblMissingQtyA.Name = "LblMissingQtyA";
-			LblMissingQtyA.Size = new System.Drawing.Size(23, 17);
+			LblMissingQtyA.Size = new System.Drawing.Size(23, 20);
 			LblMissingQtyA.TabIndex = 76;
 			LblMissingQtyA.Text = "0";
 			LblMissingQtyA.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -777,10 +764,12 @@
 			// 
 			LblMissingWdLenA.BackColor = System.Drawing.Color.White;
 			LblMissingWdLenA.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-			LblMissingWdLenA.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-			LblMissingWdLenA.Location = new System.Drawing.Point(464, 498);
+			LblMissingWdLenA.Dock = System.Windows.Forms.DockStyle.Left;
+			LblMissingWdLenA.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
+			LblMissingWdLenA.Location = new System.Drawing.Point(272, 0);
+			LblMissingWdLenA.Margin = new System.Windows.Forms.Padding(0);
 			LblMissingWdLenA.Name = "LblMissingWdLenA";
-			LblMissingWdLenA.Size = new System.Drawing.Size(23, 17);
+			LblMissingWdLenA.Size = new System.Drawing.Size(23, 20);
 			LblMissingWdLenA.TabIndex = 77;
 			LblMissingWdLenA.Text = "0";
 			LblMissingWdLenA.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -789,10 +778,12 @@
 			// 
 			LblLFErrorA.BackColor = System.Drawing.Color.White;
 			LblLFErrorA.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-			LblLFErrorA.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-			LblLFErrorA.Location = new System.Drawing.Point(554, 498);
+			LblLFErrorA.Dock = System.Windows.Forms.DockStyle.Left;
+			LblLFErrorA.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
+			LblLFErrorA.Location = new System.Drawing.Point(367, 0);
+			LblLFErrorA.Margin = new System.Windows.Forms.Padding(0);
 			LblLFErrorA.Name = "LblLFErrorA";
-			LblLFErrorA.Size = new System.Drawing.Size(23, 17);
+			LblLFErrorA.Size = new System.Drawing.Size(23, 20);
 			LblLFErrorA.TabIndex = 78;
 			LblLFErrorA.Text = "0";
 			LblLFErrorA.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -801,11 +792,12 @@
 			// 
 			label2.AutoSize = true;
 			label2.BackColor = System.Drawing.Color.FromArgb(0, 192, 192);
+			label2.Dock = System.Windows.Forms.DockStyle.Right;
 			label2.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
 			label2.ForeColor = System.Drawing.Color.Yellow;
-			label2.Location = new System.Drawing.Point(207, 498);
+			label2.Location = new System.Drawing.Point(3, 0);
 			label2.Name = "label2";
-			label2.Size = new System.Drawing.Size(77, 15);
+			label2.Size = new System.Drawing.Size(77, 20);
 			label2.TabIndex = 79;
 			label2.Text = "Word Errors:";
 			// 
@@ -813,11 +805,12 @@
 			// 
 			label7.AutoSize = true;
 			label7.BackColor = System.Drawing.Color.FromArgb(0, 192, 192);
+			label7.Dock = System.Windows.Forms.DockStyle.Right;
 			label7.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
 			label7.ForeColor = System.Drawing.Color.Yellow;
-			label7.Location = new System.Drawing.Point(317, 498);
+			label7.Location = new System.Drawing.Point(116, 0);
 			label7.Name = "label7";
-			label7.Size = new System.Drawing.Size(58, 15);
+			label7.Size = new System.Drawing.Size(58, 20);
 			label7.TabIndex = 80;
 			label7.Text = "Clue Nos:";
 			// 
@@ -825,11 +818,12 @@
 			// 
 			label8.AutoSize = true;
 			label8.BackColor = System.Drawing.Color.FromArgb(0, 192, 192);
+			label8.Dock = System.Windows.Forms.DockStyle.Right;
 			label8.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
 			label8.ForeColor = System.Drawing.Color.Yellow;
-			label8.Location = new System.Drawing.Point(405, 498);
+			label8.Location = new System.Drawing.Point(210, 0);
 			label8.Name = "label8";
-			label8.Size = new System.Drawing.Size(59, 15);
+			label8.Size = new System.Drawing.Size(59, 20);
 			label8.TabIndex = 81;
 			label8.Text = "Brackets:";
 			// 
@@ -837,21 +831,14 @@
 			// 
 			label9.AutoSize = true;
 			label9.BackColor = System.Drawing.Color.FromArgb(0, 192, 192);
+			label9.Dock = System.Windows.Forms.DockStyle.Left;
 			label9.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
 			label9.ForeColor = System.Drawing.Color.Yellow;
-			label9.Location = new System.Drawing.Point(495, 498);
+			label9.Location = new System.Drawing.Point(305, 0);
 			label9.Name = "label9";
-			label9.Size = new System.Drawing.Size(59, 15);
+			label9.Size = new System.Drawing.Size(59, 20);
 			label9.TabIndex = 82;
 			label9.Text = "Extra LFs:";
-			// 
-			// label15
-			// 
-			label15.BackColor = System.Drawing.Color.FromArgb(0, 192, 192);
-			label15.Location = new System.Drawing.Point(205, 495);
-			label15.Name = "label15";
-			label15.Size = new System.Drawing.Size(375, 44);
-			label15.TabIndex = 93;
 			// 
 			// BtnCheckAllErrors
 			// 
@@ -863,33 +850,51 @@
 			BtnCheckAllErrors.UseVisualStyleBackColor = true;
 			BtnCheckAllErrors.Click += BtnCheckAllErrors_Click;
 			// 
+			// tableLayoutPanel2
+			// 
+			tableLayoutPanel2.ColumnCount = 8;
+			tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+			tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 30F));
+			tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+			tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 30F));
+			tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+			tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 30F));
+			tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+			tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+			tableLayoutPanel2.Controls.Add(label2, 0, 0);
+			tableLayoutPanel2.Controls.Add(LblSpellChkA, 1, 0);
+			tableLayoutPanel2.Controls.Add(label7, 2, 0);
+			tableLayoutPanel2.Controls.Add(LblMissingQtyA, 3, 0);
+			tableLayoutPanel2.Controls.Add(LblLFErrorA, 7, 0);
+			tableLayoutPanel2.Controls.Add(label9, 6, 0);
+			tableLayoutPanel2.Controls.Add(label8, 4, 0);
+			tableLayoutPanel2.Controls.Add(LblMissingWdLenA, 5, 0);
+			tableLayoutPanel2.Controls.Add(LabMissingA, 0, 1);
+			tableLayoutPanel2.Location = new System.Drawing.Point(190, 498);
+			tableLayoutPanel2.Name = "tableLayoutPanel2";
+			tableLayoutPanel2.RowCount = 2;
+			tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 47.61905F));
+			tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 52.38095F));
+			tableLayoutPanel2.Size = new System.Drawing.Size(397, 42);
+			tableLayoutPanel2.TabIndex = 97;
+			// 
 			// OCRClues
 			// 
 			AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 			AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-			ClientSize = new System.Drawing.Size(980, 570);
+			ClientSize = new System.Drawing.Size(977, 570);
+			Controls.Add(tableLayoutPanel2);
 			Controls.Add(BtnCheckAllErrors);
 			Controls.Add(groupBox2);
 			Controls.Add(BtnWordLengths);
-			Controls.Add(label9);
-			Controls.Add(label8);
-			Controls.Add(label7);
-			Controls.Add(label2);
-			Controls.Add(LblLFErrorA);
-			Controls.Add(LblMissingWdLenA);
-			Controls.Add(LblMissingQtyA);
-			Controls.Add(LblSpellChkA);
 			Controls.Add(BtnRemoveLF);
 			Controls.Add(BtnShowLF);
 			Controls.Add(BtnInfo1);
 			Controls.Add(BtnInfo2);
 			Controls.Add(BtnNumbers);
 			Controls.Add(groupBox1);
-			Controls.Add(LabMissingA);
 			Controls.Add(label6);
 			Controls.Add(label5);
-			Controls.Add(label4);
-			Controls.Add(label3);
 			Controls.Add(BtnFinalFormat);
 			Controls.Add(BtnClear);
 			Controls.Add(BtnClose);
@@ -900,7 +905,6 @@
 			Controls.Add(TbRichTextAcrossClues);
 			Controls.Add(PictureBoxDown);
 			Controls.Add(PictureBoxAcross);
-			Controls.Add(label15);
 			Controls.Add(label1);
 			FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
 			MaximizeBox = false;
@@ -917,13 +921,14 @@
 			((System.ComponentModel.ISupportInitialize)PictureBoxDown).EndInit();
 			((System.ComponentModel.ISupportInitialize)PictureBoxAcross).EndInit();
 			groupBox1.ResumeLayout(false);
-			groupBox1.PerformLayout();
 			tableLayoutPanel1.ResumeLayout(false);
 			tableLayoutPanel1.PerformLayout();
 			groupBox2.ResumeLayout(false);
 			groupBox2.PerformLayout();
 			flowLayoutPanel1.ResumeLayout(false);
 			flowLayoutPanel1.PerformLayout();
+			tableLayoutPanel2.ResumeLayout(false);
+			tableLayoutPanel2.PerformLayout();
 			ResumeLayout(false);
 			PerformLayout();
 
@@ -942,8 +947,6 @@
 		private System.Windows.Forms.ToolTip toolTip1;
 		private System.Windows.Forms.PictureBox PictureBoxDown;
 		private System.Windows.Forms.PictureBox PictureBoxAcross;
-		private System.Windows.Forms.Label label3;
-		private System.Windows.Forms.Label label4;
 		private System.Windows.Forms.Label label5;
 		private System.Windows.Forms.Label label6;
 		private System.Windows.Forms.Label label1;
@@ -981,7 +984,6 @@
 		private System.Windows.Forms.Label label7;
 		private System.Windows.Forms.Label label8;
 		private System.Windows.Forms.Label label9;
-		private System.Windows.Forms.Label label15;
 		private System.Windows.Forms.Button BtnLoadDefault;
 		private System.Windows.Forms.Button BtnSetDefault;
 		private System.Windows.Forms.Button BtnIPUpdate;
@@ -995,5 +997,6 @@
 		private System.Windows.Forms.RadioButton RadioPSMAuto;
 		private System.Windows.Forms.RadioButton RadioPSMBlock;
 		private System.Windows.Forms.RadioButton RadioPSMColumn;
+		private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
 	}
 }

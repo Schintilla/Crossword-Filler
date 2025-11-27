@@ -18,7 +18,6 @@ namespace Crossword_Filler
 		public PictureBox MyPictureBoxClues => PictureBoxClues;
 		private DataManager dataManager;
 		private Form1 mainForm;
-		//private CrosswordForm crosswordForm;
 		public CrosswordPuzzle puzzle;
 		private string filePathName;
 		public bool mouseClk = false;
@@ -39,14 +38,9 @@ namespace Crossword_Filler
 		private static int rowCnt = Form1.rowCnt;
 
 		// Define Arrays
-
-		// Holds the clue numbers for each cell
 		private string[,] clueNo = new string[rowCnt, colCnt];
-		// Dictionary list of values, border sides and cell fill for each cell.
 		private Dictionary<Tuple<int, int>, List<BorderSide>> cellsWithBorders = new Dictionary<Tuple<int, int>, List<BorderSide>>();
-		// JSON Export
 		private List<CellDataRecord> items;
-		// Define ticks, array, image and image scaling
 		private Dictionary<string, List<Line>> _linesDictionary = new Dictionary<string, List<Line>>();
 		private float _scaleX;
 		private float _scaleY;
@@ -76,6 +70,43 @@ namespace Crossword_Filler
 		private void ImportSelect_Load(object sender, EventArgs e)
 		{
 			// CrosswordGridSetup();
+			FormEdgeControl();
+		}
+		private int ScalePixelValue(int value)
+		{
+			return this.LogicalToDeviceUnits(new System.Drawing.Size(value, 0)).Width;
+		}
+		private void FormEdgeControl()
+		{
+			Screen currentScreen = Screen.FromControl(this);
+			if (this.Right > currentScreen.WorkingArea.Right)
+			{
+				this.Left = currentScreen.WorkingArea.Right - this.Width;
+			}
+			if (this.Left < currentScreen.WorkingArea.Left)
+			{
+				this.Left = currentScreen.WorkingArea.Left;
+			}
+			if (this.Bottom > currentScreen.WorkingArea.Bottom)
+			{
+				this.Top = currentScreen.WorkingArea.Bottom - this.Height;
+			}
+			if (this.Top < currentScreen.WorkingArea.Top)
+			{
+				this.Top = currentScreen.WorkingArea.Top;
+				this.SizeGripStyle = SizeGripStyle.Show;
+				this.FormBorderStyle = FormBorderStyle.Sizable;
+			}
+			if (this.Bottom > currentScreen.WorkingArea.Bottom)
+			{
+				this.Top = currentScreen.WorkingArea.Bottom - this.Height;
+				if (this.Top < currentScreen.WorkingArea.Top)
+				{
+					this.Top = currentScreen.WorkingArea.Top;
+					this.SizeGripStyle = SizeGripStyle.Show;
+					this.FormBorderStyle = FormBorderStyle.Sizable;
+				}
+			}
 		}
 
 		public void CrosswordGridSetup(int rowCnt, int colCnt)
@@ -92,8 +123,8 @@ namespace Crossword_Filler
 			dg.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
 			dg.RowsDefaultCellStyle.BackColor = Color.White;
 			dg.RowsDefaultCellStyle.ForeColor = Color.Black;
-			int colWid = 36 * this.DeviceDpi / 96;
-			int rowHt = 27 * this.DeviceDpi / 96;
+			int colWid = ScalePixelValue(36);
+			int rowHt = ScalePixelValue(27);
 			if (rowCnt < 15)
 			{
 				colWid = colWid + 5;
@@ -156,7 +187,14 @@ namespace Crossword_Filler
 				}
 			}
 		}
-
+		private void ImportSelect_SizeChanged(object sender, EventArgs e)
+		{
+			SetDpiAwareButtonIcons();
+			if (NoCrossword.Visible == false)
+			{
+				ReLoad();
+			}
+		}
 
 		private void dataGridView1_EditingControlShowing(object sender, DataGridViewEditingControlShowingEventArgs e)
 		{
@@ -385,6 +423,13 @@ namespace Crossword_Filler
 		{
 			ReplaceCurrentCW();
 		}
+		public void ReLoad()
+		{
+			dataManager.LoadSame();
+			ChangeCrossword();
+		}
+
+
 		private void BtnImportCurrent_Click(object sender, EventArgs e)
 		{
 			MergeCurrentJSON();
@@ -1262,5 +1307,7 @@ namespace Crossword_Filler
 			int startCWNo = 0;
 			dataManager.CurrentIndex = dataManager.Records.Count > 0 ? startCWNo : -1;
 		}
+
+
 	}
 }

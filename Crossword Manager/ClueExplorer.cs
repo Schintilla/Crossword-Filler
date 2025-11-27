@@ -20,7 +20,6 @@ namespace Crossword_Filler
 		private System.Windows.Forms.Label label4;
 		private System.Windows.Forms.Button BtnMeaning;
 		private System.Windows.Forms.Button BtnSynonym;
-		private System.Windows.Forms.Button BtnClose;
 		private System.Windows.Forms.Button BtnAnagram;
 		private System.Windows.Forms.Button BtnSet;
 		private System.Windows.Forms.Button BtnMatch;
@@ -80,7 +79,6 @@ namespace Crossword_Filler
 			TbSolution = new TextBox();
 			BtnMeaning = new Button();
 			BtnSynonym = new Button();
-			BtnClose = new Button();
 			BtnAnagram = new Button();
 			BtnSet = new Button();
 			BtnMatch = new Button();
@@ -120,21 +118,23 @@ namespace Crossword_Filler
 			// 
 			// TbClueExplore
 			// 
-			TbClueExplore.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-			TbClueExplore.Location = new Point(60, 159);
+			TbClueExplore.Dock = DockStyle.Fill;
+			TbClueExplore.Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+			TbClueExplore.Location = new Point(61, 0);
+			TbClueExplore.Margin = new Padding(0);
 			TbClueExplore.Multiline = true;
 			TbClueExplore.Name = "TbClueExplore";
-			TbClueExplore.Size = new Size(185, 20);
+			TbClueExplore.Size = new Size(211, 23);
 			TbClueExplore.TabIndex = 0;
 			toolTip1.SetToolTip(TbClueExplore, "Enter clue word play or anagram etc");
 			TbClueExplore.Click += LetterBox_Click;
 			// 
 			// TbSolution
 			// 
-			TbSolution.Font = new Font("Microsoft Sans Serif", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+			TbSolution.Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			TbSolution.Location = new Point(60, 63);
 			TbSolution.Name = "TbSolution";
-			TbSolution.Size = new Size(185, 22);
+			TbSolution.Size = new Size(185, 21);
 			TbSolution.TabIndex = 1;
 			toolTip1.SetToolTip(TbSolution, "Enter likely solution or guesses");
 			TbSolution.Click += LetterBox_Click;
@@ -161,17 +161,6 @@ namespace Crossword_Filler
 			BtnSynonym.UseVisualStyleBackColor = true;
 			BtnSynonym.Click += BtnSynonym_Click;
 			// 
-			// BtnClose
-			// 
-			BtnClose.Anchor = AnchorStyles.Bottom;
-			BtnClose.Location = new Point(504, 105);
-			BtnClose.Name = "BtnClose";
-			BtnClose.Size = new Size(75, 23);
-			BtnClose.TabIndex = 4;
-			BtnClose.Text = "Close";
-			BtnClose.UseVisualStyleBackColor = true;
-			BtnClose.Click += BtnClose_Click;
-			// 
 			// BtnAnagram
 			// 
 			BtnAnagram.Location = new Point(313, 19);
@@ -196,9 +185,10 @@ namespace Crossword_Filler
 			// 
 			// BtnMatch
 			// 
-			BtnMatch.Location = new Point(251, 159);
+			BtnMatch.Location = new Point(275, 0);
+			BtnMatch.Margin = new Padding(3, 0, 0, 0);
 			BtnMatch.Name = "BtnMatch";
-			BtnMatch.Size = new Size(75, 23);
+			BtnMatch.Size = new Size(54, 23);
 			BtnMatch.TabIndex = 7;
 			BtnMatch.Text = "Match";
 			toolTip1.SetToolTip(BtnMatch, "Will display each letter and indicate match with the likely solution");
@@ -207,9 +197,11 @@ namespace Crossword_Filler
 			// 
 			// BtnScramble
 			// 
-			BtnScramble.Location = new Point(332, 159);
+			BtnScramble.Dock = DockStyle.Top;
+			BtnScramble.Location = new Point(332, 0);
+			BtnScramble.Margin = new Padding(0);
 			BtnScramble.Name = "BtnScramble";
-			BtnScramble.Size = new Size(75, 23);
+			BtnScramble.Size = new Size(80, 23);
 			BtnScramble.TabIndex = 8;
 			BtnScramble.Text = "Scramble";
 			toolTip1.SetToolTip(BtnScramble, "Will scramble the letters that have yet to be matched. Can only use with single words. Need to be the same length as the Likely Solution");
@@ -276,17 +268,17 @@ namespace Crossword_Filler
 			// 
 			// TbClueNo
 			// 
-			TbClueNo.Font = new Font("Microsoft Sans Serif", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			TbClueNo.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
 			TbClueNo.ForeColor = Color.Red;
 			TbClueNo.Location = new Point(51, 3);
 			TbClueNo.Name = "TbClueNo";
-			TbClueNo.Size = new Size(44, 24);
+			TbClueNo.Size = new Size(44, 26);
 			TbClueNo.TabIndex = 14;
 			TbClueNo.TextAlign = HorizontalAlignment.Center;
 			// 
 			// label1
 			// 
-			label1.Location = new Point(3, 0);
+			label1.Location = new Point(3, 23);
 			label1.Name = "label1";
 			label1.Size = new Size(49, 37);
 			label1.TabIndex = 15;
@@ -304,7 +296,7 @@ namespace Crossword_Filler
 			// 
 			label3.Location = new Point(6, 3);
 			label3.Name = "label3";
-			label3.Size = new Size(42, 35);
+			label3.Size = new Size(42, 32);
 			label3.TabIndex = 17;
 			label3.Text = "Clue No.";
 			// 
@@ -346,26 +338,26 @@ namespace Crossword_Filler
 			// 
 			// TbCurSoln
 			// 
-			TbCurSoln.Font = new Font("Microsoft Sans Serif", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+			TbCurSoln.Font = new Font("Microsoft Sans Serif", 14.625F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			TbCurSoln.Location = new Point(570, 8);
 			TbCurSoln.Name = "TbCurSoln";
-			TbCurSoln.Size = new Size(82, 22);
+			TbCurSoln.Size = new Size(82, 30);
 			TbCurSoln.TabIndex = 34;
 			// 
 			// TbRowNo
 			// 
-			TbRowNo.Font = new Font("Microsoft Sans Serif", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+			TbRowNo.Font = new Font("Microsoft Sans Serif", 14.625F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			TbRowNo.Location = new Point(570, 36);
 			TbRowNo.Name = "TbRowNo";
-			TbRowNo.Size = new Size(45, 22);
+			TbRowNo.Size = new Size(45, 30);
 			TbRowNo.TabIndex = 35;
 			// 
 			// TbColNo
 			// 
-			TbColNo.Font = new Font("Microsoft Sans Serif", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+			TbColNo.Font = new Font("Microsoft Sans Serif", 14.625F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			TbColNo.Location = new Point(570, 64);
 			TbColNo.Name = "TbColNo";
-			TbColNo.Size = new Size(45, 22);
+			TbColNo.Size = new Size(45, 30);
 			TbColNo.TabIndex = 36;
 			// 
 			// BtnRefVew
@@ -383,7 +375,7 @@ namespace Crossword_Filler
 			// 
 			label10.Image = Properties.Resources.UpDown;
 			label10.ImageAlign = ContentAlignment.MiddleLeft;
-			label10.Location = new Point(130, 110);
+			label10.Location = new Point(130, 112);
 			label10.Name = "label10";
 			label10.Size = new Size(21, 18);
 			label10.TabIndex = 38;
@@ -392,21 +384,24 @@ namespace Crossword_Filler
 			// label12
 			// 
 			label12.AutoSize = true;
+			label12.Font = new Font("Segoe UI", 9F, FontStyle.Italic, GraphicsUnit.Point, 0);
 			label12.ImageAlign = ContentAlignment.MiddleLeft;
 			label12.Location = new Point(157, 112);
 			label12.Name = "label12";
-			label12.Size = new Size(239, 15);
+			label12.Size = new Size(236, 15);
 			label12.TabIndex = 39;
 			label12.Text = "Select below and move into the above gaps ";
 			label12.TextAlign = ContentAlignment.MiddleLeft;
 			// 
 			// TBClueReview
 			// 
-			TBClueReview.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-			TBClueReview.Location = new Point(58, 3);
+			TBClueReview.Dock = DockStyle.Fill;
+			TBClueReview.Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+			TBClueReview.Location = new Point(61, 23);
+			TBClueReview.Margin = new Padding(0);
 			TBClueReview.Multiline = true;
 			TBClueReview.Name = "TBClueReview";
-			TBClueReview.Size = new Size(181, 40);
+			TBClueReview.Size = new Size(211, 52);
 			TBClueReview.TabIndex = 44;
 			toolTip1.SetToolTip(TBClueReview, "Dissect the clue for anagrams, word play etc and copy to the above text box to check for a match. A process of elimination");
 			// 
@@ -434,9 +429,11 @@ namespace Crossword_Filler
 			// 
 			// BtnClueCopy
 			// 
-			BtnClueCopy.Location = new Point(413, 159);
+			BtnClueCopy.Dock = DockStyle.Top;
+			BtnClueCopy.Location = new Point(412, 0);
+			BtnClueCopy.Margin = new Padding(0);
 			BtnClueCopy.Name = "BtnClueCopy";
-			BtnClueCopy.Size = new Size(75, 23);
+			BtnClueCopy.Size = new Size(71, 22);
 			BtnClueCopy.TabIndex = 43;
 			BtnClueCopy.Text = "Clue";
 			toolTip1.SetToolTip(BtnClueCopy, "Copy the clue text for review. Does not apply to clues in image format");
@@ -445,15 +442,18 @@ namespace Crossword_Filler
 			// 
 			// label14
 			// 
-			label14.Location = new Point(248, 0);
+			tableLayoutPanel1.SetColumnSpan(label14, 3);
+			label14.Dock = DockStyle.Fill;
+			label14.Font = new Font("Segoe UI", 8.25F, FontStyle.Italic, GraphicsUnit.Point, 0);
+			label14.Location = new Point(275, 23);
 			label14.Name = "label14";
-			label14.Size = new Size(234, 46);
+			label14.Size = new Size(205, 52);
 			label14.TabIndex = 47;
 			label14.Text = "Look for anagram, synonyms, word play, reversals, containers, abbreviations etc. Paste words above to check the match";
 			// 
 			// label5
 			// 
-			label5.Location = new Point(6, 162);
+			label5.Location = new Point(3, 0);
 			label5.Name = "label5";
 			label5.Size = new Size(49, 16);
 			label5.TabIndex = 48;
@@ -484,33 +484,41 @@ namespace Crossword_Filler
 			tbWordLengths.Name = "tbWordLengths";
 			tbWordLengths.Size = new Size(44, 25);
 			tbWordLengths.TabIndex = 50;
+			tbWordLengths.TextAlign = HorizontalAlignment.Center;
 			// 
 			// tableLayoutPanel1
 			// 
 			tableLayoutPanel1.AutoSize = true;
-			tableLayoutPanel1.ColumnCount = 3;
-			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 11.41079F));
-			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 39.2116165F));
-			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 49.377594F));
-			tableLayoutPanel1.Controls.Add(label1, 0, 0);
-			tableLayoutPanel1.Controls.Add(TBClueReview, 1, 0);
-			tableLayoutPanel1.Controls.Add(label14, 2, 0);
-			tableLayoutPanel1.Location = new Point(6, 181);
+			tableLayoutPanel1.ColumnCount = 5;
+			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 22.54099F));
+			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 77.45901F));
+			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 60F));
+			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 80F));
+			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 70F));
+			tableLayoutPanel1.Controls.Add(label1, 0, 1);
+			tableLayoutPanel1.Controls.Add(TBClueReview, 1, 1);
+			tableLayoutPanel1.Controls.Add(BtnClueCopy, 4, 0);
+			tableLayoutPanel1.Controls.Add(label5, 0, 0);
+			tableLayoutPanel1.Controls.Add(BtnScramble, 3, 0);
+			tableLayoutPanel1.Controls.Add(BtnMatch, 2, 0);
+			tableLayoutPanel1.Controls.Add(TbClueExplore, 1, 0);
+			tableLayoutPanel1.Controls.Add(label14, 2, 1);
+			tableLayoutPanel1.Location = new Point(5, 156);
 			tableLayoutPanel1.Name = "tableLayoutPanel1";
-			tableLayoutPanel1.RowCount = 1;
-			tableLayoutPanel1.RowStyles.Add(new RowStyle());
-			tableLayoutPanel1.Size = new Size(486, 48);
+			tableLayoutPanel1.RowCount = 2;
+			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 23F));
+			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 45F));
+			tableLayoutPanel1.Size = new Size(483, 75);
 			tableLayoutPanel1.TabIndex = 51;
 			// 
 			// ClueExplorer
 			// 
 			AutoScaleDimensions = new SizeF(96F, 96F);
 			AutoScaleMode = AutoScaleMode.Dpi;
-			ClientSize = new Size(496, 303);
+			ClientSize = new Size(492, 305);
 			Controls.Add(tableLayoutPanel1);
 			Controls.Add(tbWordLengths);
 			Controls.Add(groupBox1);
-			Controls.Add(BtnClueCopy);
 			Controls.Add(label12);
 			Controls.Add(label10);
 			Controls.Add(TbColNo);
@@ -523,13 +531,8 @@ namespace Crossword_Filler
 			Controls.Add(RadioAcross);
 			Controls.Add(BtnEnterSoln);
 			Controls.Add(BtnReset);
-			Controls.Add(BtnScramble);
-			Controls.Add(BtnMatch);
 			Controls.Add(BtnSet);
-			Controls.Add(BtnClose);
 			Controls.Add(TbSolution);
-			Controls.Add(TbClueExplore);
-			Controls.Add(label5);
 			Controls.Add(label4);
 			Controls.Add(label2);
 			Controls.Add(label3);
@@ -550,40 +553,58 @@ namespace Crossword_Filler
 			PerformLayout();
 
 		}
-
+		private void ClueExplorer_Load(object sender, EventArgs e)
+		{
+			//AdjustControlsForDPI();
+			label12.SendToBack();
+			label14.SendToBack();
+			posSoln =label3.Bottom-4;
+			posGuess=label2.Bottom-5;
+			posClueGuess=label4.Bottom - 2;
+			FormEdgeControl();
+			AddTextBoxes(19, posSoln, "TbSoln");
+			AddTextBoxes(19, posGuess, "TbGuess");
+			AddTextBoxes(19, posClueGuess, "TbClueGuess");
+		}
 		private int ScalePixelValue(int value)
 		{
 			// LogicalToDeviceUnits requires a Size or Point object.
 			// We create a Size with the value in the width, use the method, and return the scaled Width.
 			return this.LogicalToDeviceUnits(new Size(value, 0)).Width;
 		}
-		private void ClueExplorer_Load(object sender, EventArgs e)
+		private void FormEdgeControl()
 		{
-			//AdjustControlsForDPI();
-			label12.SendToBack();
-			label14.SendToBack();
-			posSoln =label3.Bottom-5;
-			posGuess=label2.Bottom-5;
-			posClueGuess=label4.Bottom - 2;
-
-			AddTextBoxes(19, posSoln, "TbSoln");
-			AddTextBoxes(19, posGuess, "TbGuess");
-			AddTextBoxes(19, posClueGuess, "TbClueGuess");
-		}
-		private void AdjustControlsForDPI()
-		{
-			foreach (Control control in this.Controls)
+			Screen currentScreen = Screen.FromControl(this);
+			if (this.Right > currentScreen.WorkingArea.Right)
 			{
-				if (control is Label label)
+				this.Left = currentScreen.WorkingArea.Right - this.Width;
+			}
+			if (this.Left < currentScreen.WorkingArea.Left)
+			{
+				this.Left = currentScreen.WorkingArea.Left;
+			}
+			if (this.Bottom > currentScreen.WorkingArea.Bottom)
+			{
+				this.Top = currentScreen.WorkingArea.Bottom - this.Height;
+			}
+			if (this.Top < currentScreen.WorkingArea.Top)
+			{
+				this.Top = currentScreen.WorkingArea.Top;
+				this.SizeGripStyle = SizeGripStyle.Show;
+				this.FormBorderStyle = FormBorderStyle.Sizable;
+			}
+			if (this.Bottom > currentScreen.WorkingArea.Bottom)
+			{
+				this.Top = currentScreen.WorkingArea.Bottom - this.Height;
+				if (this.Top < currentScreen.WorkingArea.Top)
 				{
-					LoadSVG.LblHeightTextForDPI(label);
-				}
-				else if (control is Button button)
-				{
-					LoadSVG.BtnHeightTextForDPI(button);
+					this.Top = currentScreen.WorkingArea.Top;
+					this.SizeGripStyle = SizeGripStyle.Show;
+					this.FormBorderStyle = FormBorderStyle.Sizable;
 				}
 			}
 		}
+
 		private void AddTextBoxes(int qty, int pos, string tbName)
 		{
 			Font boldFont = new Font("Microsoft Sans Serif", 10F, FontStyle.Bold);

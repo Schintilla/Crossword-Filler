@@ -154,7 +154,6 @@
 			// 
 			// PictureBoxClues
 			// 
-			PictureBoxClues.Anchor = System.Windows.Forms.AnchorStyles.Top;
 			PictureBoxClues.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
 			PictureBoxClues.Location = new System.Drawing.Point(797, 44);
 			PictureBoxClues.Margin = new System.Windows.Forms.Padding(0);
@@ -592,7 +591,7 @@
 			DataGridScratchPad.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnEnter;
 			DataGridScratchPad.EnableHeadersVisualStyles = false;
 			DataGridScratchPad.GridColor = System.Drawing.SystemColors.ActiveBorder;
-			DataGridScratchPad.Location = new System.Drawing.Point(8, 30);
+			DataGridScratchPad.Location = new System.Drawing.Point(10, 31);
 			DataGridScratchPad.MultiSelect = false;
 			DataGridScratchPad.Name = "DataGridScratchPad";
 			DataGridScratchPad.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
@@ -725,7 +724,7 @@
 			// 
 			BtnCWKeys.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
 			BtnCWKeys.Font = new System.Drawing.Font("Script MT Bold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-			BtnCWKeys.Location = new System.Drawing.Point(130, 142);
+			BtnCWKeys.Location = new System.Drawing.Point(130, 139);
 			BtnCWKeys.Margin = new System.Windows.Forms.Padding(0);
 			BtnCWKeys.Name = "BtnCWKeys";
 			BtnCWKeys.Size = new System.Drawing.Size(24, 20);
@@ -831,6 +830,8 @@
 			StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
 			Text = "Crossword Manager";
 			Load += Form1_Load;
+			DpiChanged += Form1_DpiChanged;
+			SizeChanged += Form1_SizeChanged;
 			KeyDown += Form1_KeyDown;
 			((System.ComponentModel.ISupportInitialize)PictureBoxClues).EndInit();
 			menuStrip1.ResumeLayout(false);

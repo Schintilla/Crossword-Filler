@@ -42,6 +42,8 @@
 			TbColNo = new System.Windows.Forms.TextBox();
 			toolTip1 = new System.Windows.Forms.ToolTip(components);
 			label1 = new System.Windows.Forms.Label();
+			tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
+			tableLayoutPanel1.SuspendLayout();
 			SuspendLayout();
 			// 
 			// TbSolution
@@ -94,10 +96,11 @@
 			// 
 			RadioAcross.AutoSize = true;
 			RadioAcross.Checked = true;
-			RadioAcross.Location = new System.Drawing.Point(51, 8);
+			RadioAcross.Dock = System.Windows.Forms.DockStyle.Fill;
+			RadioAcross.Location = new System.Drawing.Point(4, 3);
 			RadioAcross.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
 			RadioAcross.Name = "RadioAcross";
-			RadioAcross.Size = new System.Drawing.Size(69, 19);
+			RadioAcross.Size = new System.Drawing.Size(79, 16);
 			RadioAcross.TabIndex = 4;
 			RadioAcross.TabStop = true;
 			RadioAcross.Text = "ACROSS";
@@ -107,10 +110,11 @@
 			// RadioDown
 			// 
 			RadioDown.AutoSize = true;
-			RadioDown.Location = new System.Drawing.Point(139, 8);
+			RadioDown.Dock = System.Windows.Forms.DockStyle.Fill;
+			RadioDown.Location = new System.Drawing.Point(91, 3);
 			RadioDown.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
 			RadioDown.Name = "RadioDown";
-			RadioDown.Size = new System.Drawing.Size(62, 19);
+			RadioDown.Size = new System.Drawing.Size(80, 16);
 			RadioDown.TabIndex = 5;
 			RadioDown.TabStop = true;
 			RadioDown.Text = "DOWN";
@@ -119,7 +123,7 @@
 			// 
 			// BtnOK
 			// 
-			BtnOK.Location = new System.Drawing.Point(306, 25);
+			BtnOK.Location = new System.Drawing.Point(341, 12);
 			BtnOK.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
 			BtnOK.Name = "BtnOK";
 			BtnOK.Size = new System.Drawing.Size(88, 27);
@@ -131,7 +135,7 @@
 			// 
 			// BtnClose
 			// 
-			BtnClose.Location = new System.Drawing.Point(306, 59);
+			BtnClose.Location = new System.Drawing.Point(341, 45);
 			BtnClose.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
 			BtnClose.Name = "BtnClose";
 			BtnClose.Size = new System.Drawing.Size(88, 27);
@@ -143,7 +147,7 @@
 			// 
 			// textBox1
 			// 
-			textBox1.Location = new System.Drawing.Point(475, 25);
+			textBox1.Location = new System.Drawing.Point(526, 12);
 			textBox1.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
 			textBox1.Name = "textBox1";
 			textBox1.Size = new System.Drawing.Size(69, 23);
@@ -151,7 +155,7 @@
 			// 
 			// TbRowNo
 			// 
-			TbRowNo.Location = new System.Drawing.Point(476, 28);
+			TbRowNo.Location = new System.Drawing.Point(449, 12);
 			TbRowNo.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
 			TbRowNo.Name = "TbRowNo";
 			TbRowNo.Size = new System.Drawing.Size(69, 23);
@@ -159,7 +163,7 @@
 			// 
 			// TbColNo
 			// 
-			TbColNo.Location = new System.Drawing.Point(475, 62);
+			TbColNo.Location = new System.Drawing.Point(449, 45);
 			TbColNo.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
 			TbColNo.Name = "TbColNo";
 			TbColNo.Size = new System.Drawing.Size(69, 23);
@@ -176,6 +180,21 @@
 			label1.TabIndex = 9;
 			label1.Text = "SPACE to separate words";
 			// 
+			// tableLayoutPanel1
+			// 
+			tableLayoutPanel1.ColumnCount = 3;
+			tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 49.72973F));
+			tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+			tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50.27027F));
+			tableLayoutPanel1.Controls.Add(RadioAcross, 0, 0);
+			tableLayoutPanel1.Controls.Add(RadioDown, 2, 0);
+			tableLayoutPanel1.Location = new System.Drawing.Point(41, 6);
+			tableLayoutPanel1.Name = "tableLayoutPanel1";
+			tableLayoutPanel1.RowCount = 1;
+			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+			tableLayoutPanel1.Size = new System.Drawing.Size(175, 22);
+			tableLayoutPanel1.TabIndex = 10;
+			// 
 			// EnterSolution
 			// 
 			AcceptButton = BtnOK;
@@ -183,14 +202,13 @@
 			AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
 			CancelButton = BtnClose;
 			ClientSize = new System.Drawing.Size(253, 162);
+			Controls.Add(tableLayoutPanel1);
 			Controls.Add(label1);
 			Controls.Add(TbColNo);
 			Controls.Add(TbRowNo);
 			Controls.Add(textBox1);
 			Controls.Add(BtnClose);
 			Controls.Add(BtnOK);
-			Controls.Add(RadioDown);
-			Controls.Add(RadioAcross);
 			Controls.Add(LabExist);
 			Controls.Add(TbExisting);
 			Controls.Add(LabSoln);
@@ -204,6 +222,8 @@
 			StartPosition = System.Windows.Forms.FormStartPosition.Manual;
 			Text = "Clue No 24 Solution";
 			FormClosing += EnterSolution_FormClosing;
+			tableLayoutPanel1.ResumeLayout(false);
+			tableLayoutPanel1.PerformLayout();
 			ResumeLayout(false);
 			PerformLayout();
 
@@ -224,5 +244,6 @@
 		public System.Windows.Forms.TextBox TbColNo;
 		private System.Windows.Forms.ToolTip toolTip1;
 		private System.Windows.Forms.Label label1;
+		private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
 	}
 }

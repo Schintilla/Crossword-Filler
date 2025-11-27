@@ -44,13 +44,15 @@
 			CbAnswers = new System.Windows.Forms.CheckBox();
 			CbSolution = new System.Windows.Forms.CheckBox();
 			CbHints = new System.Windows.Forms.CheckBox();
-			timer1 = new System.Windows.Forms.Timer(components);
+			tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
+			tableLayoutPanel1.SuspendLayout();
 			SuspendLayout();
 			// 
 			// RadioCurrent
 			// 
 			RadioCurrent.AutoSize = true;
-			RadioCurrent.Location = new System.Drawing.Point(15, 17);
+			RadioCurrent.Location = new System.Drawing.Point(0, 0);
+			RadioCurrent.Margin = new System.Windows.Forms.Padding(0);
 			RadioCurrent.Name = "RadioCurrent";
 			RadioCurrent.Size = new System.Drawing.Size(120, 19);
 			RadioCurrent.TabIndex = 0;
@@ -62,7 +64,8 @@
 			// RadioAll
 			// 
 			RadioAll.AutoSize = true;
-			RadioAll.Location = new System.Drawing.Point(15, 71);
+			RadioAll.Location = new System.Drawing.Point(0, 46);
+			RadioAll.Margin = new System.Windows.Forms.Padding(0);
 			RadioAll.Name = "RadioAll";
 			RadioAll.Size = new System.Drawing.Size(103, 19);
 			RadioAll.TabIndex = 1;
@@ -72,7 +75,8 @@
 			// RadioFromCurrent
 			// 
 			RadioFromCurrent.AutoSize = true;
-			RadioFromCurrent.Location = new System.Drawing.Point(15, 47);
+			RadioFromCurrent.Location = new System.Drawing.Point(0, 23);
+			RadioFromCurrent.Margin = new System.Windows.Forms.Padding(0);
 			RadioFromCurrent.Name = "RadioFromCurrent";
 			RadioFromCurrent.Size = new System.Drawing.Size(129, 19);
 			RadioFromCurrent.TabIndex = 2;
@@ -82,7 +86,8 @@
 			// RadioCustom
 			// 
 			RadioCustom.AutoSize = true;
-			RadioCustom.Location = new System.Drawing.Point(15, 96);
+			RadioCustom.Location = new System.Drawing.Point(0, 69);
+			RadioCustom.Margin = new System.Windows.Forms.Padding(0);
 			RadioCustom.Name = "RadioCustom";
 			RadioCustom.Size = new System.Drawing.Size(103, 19);
 			RadioCustom.TabIndex = 3;
@@ -93,20 +98,24 @@
 			// TbCurCW1
 			// 
 			TbCurCW1.BackColor = System.Drawing.SystemColors.InactiveCaption;
-			TbCurCW1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold);
-			TbCurCW1.Location = new System.Drawing.Point(147, 15);
+			TbCurCW1.Dock = System.Windows.Forms.DockStyle.Fill;
+			TbCurCW1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+			TbCurCW1.Location = new System.Drawing.Point(129, 0);
+			TbCurCW1.Margin = new System.Windows.Forms.Padding(0);
 			TbCurCW1.Name = "TbCurCW1";
-			TbCurCW1.Size = new System.Drawing.Size(44, 20);
+			TbCurCW1.Size = new System.Drawing.Size(46, 23);
 			TbCurCW1.TabIndex = 4;
 			TbCurCW1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
 			// 
 			// TbStart
 			// 
 			TbStart.BackColor = System.Drawing.SystemColors.InactiveCaption;
-			TbStart.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold);
-			TbStart.Location = new System.Drawing.Point(147, 69);
+			TbStart.Dock = System.Windows.Forms.DockStyle.Fill;
+			TbStart.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+			TbStart.Location = new System.Drawing.Point(129, 46);
+			TbStart.Margin = new System.Windows.Forms.Padding(0);
 			TbStart.Name = "TbStart";
-			TbStart.Size = new System.Drawing.Size(46, 20);
+			TbStart.Size = new System.Drawing.Size(46, 23);
 			TbStart.TabIndex = 5;
 			TbStart.Text = "1";
 			TbStart.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -114,83 +123,102 @@
 			// TbEnd1
 			// 
 			TbEnd1.BackColor = System.Drawing.SystemColors.InactiveCaption;
-			TbEnd1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold);
-			TbEnd1.Location = new System.Drawing.Point(215, 69);
+			TbEnd1.Dock = System.Windows.Forms.DockStyle.Fill;
+			TbEnd1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+			TbEnd1.Location = new System.Drawing.Point(193, 46);
+			TbEnd1.Margin = new System.Windows.Forms.Padding(0);
 			TbEnd1.Name = "TbEnd1";
-			TbEnd1.Size = new System.Drawing.Size(44, 20);
+			TbEnd1.Size = new System.Drawing.Size(58, 23);
 			TbEnd1.TabIndex = 6;
 			TbEnd1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
 			// 
 			// TBCurCW2
 			// 
 			TBCurCW2.BackColor = System.Drawing.SystemColors.InactiveCaption;
-			TBCurCW2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold);
-			TBCurCW2.Location = new System.Drawing.Point(147, 45);
+			TBCurCW2.Dock = System.Windows.Forms.DockStyle.Fill;
+			TBCurCW2.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+			TBCurCW2.Location = new System.Drawing.Point(129, 23);
+			TBCurCW2.Margin = new System.Windows.Forms.Padding(0);
 			TBCurCW2.Name = "TBCurCW2";
-			TBCurCW2.Size = new System.Drawing.Size(46, 20);
+			TBCurCW2.Size = new System.Drawing.Size(46, 23);
 			TBCurCW2.TabIndex = 7;
 			TBCurCW2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
 			// 
 			// TBEnd2
 			// 
 			TBEnd2.BackColor = System.Drawing.SystemColors.InactiveCaption;
-			TBEnd2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold);
-			TBEnd2.Location = new System.Drawing.Point(215, 45);
+			TBEnd2.Dock = System.Windows.Forms.DockStyle.Fill;
+			TBEnd2.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+			TBEnd2.Location = new System.Drawing.Point(193, 23);
+			TBEnd2.Margin = new System.Windows.Forms.Padding(0);
 			TBEnd2.Name = "TBEnd2";
-			TBEnd2.Size = new System.Drawing.Size(44, 20);
+			TBEnd2.Size = new System.Drawing.Size(58, 23);
 			TBEnd2.TabIndex = 8;
 			TBEnd2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
 			// 
 			// label1
 			// 
 			label1.AutoSize = true;
-			label1.Location = new System.Drawing.Point(195, 48);
+			label1.Dock = System.Windows.Forms.DockStyle.Fill;
+			label1.Location = new System.Drawing.Point(175, 23);
+			label1.Margin = new System.Windows.Forms.Padding(0);
 			label1.Name = "label1";
-			label1.Size = new System.Drawing.Size(18, 15);
+			label1.Size = new System.Drawing.Size(18, 23);
 			label1.TabIndex = 9;
 			label1.Text = "to";
+			label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			// 
 			// label2
 			// 
 			label2.AutoSize = true;
-			label2.Location = new System.Drawing.Point(195, 72);
+			label2.Dock = System.Windows.Forms.DockStyle.Fill;
+			label2.Location = new System.Drawing.Point(175, 46);
+			label2.Margin = new System.Windows.Forms.Padding(0);
 			label2.Name = "label2";
-			label2.Size = new System.Drawing.Size(18, 15);
+			label2.Size = new System.Drawing.Size(18, 23);
 			label2.TabIndex = 10;
 			label2.Text = "to";
+			label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			// 
 			// label3
 			// 
 			label3.AutoSize = true;
-			label3.Location = new System.Drawing.Point(195, 98);
+			label3.Dock = System.Windows.Forms.DockStyle.Fill;
+			label3.Location = new System.Drawing.Point(175, 69);
+			label3.Margin = new System.Windows.Forms.Padding(0);
 			label3.Name = "label3";
-			label3.Size = new System.Drawing.Size(18, 15);
+			label3.Size = new System.Drawing.Size(18, 23);
 			label3.TabIndex = 13;
 			label3.Text = "to";
+			label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			// 
 			// TBCustomEnd
 			// 
-			TBCustomEnd.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold);
-			TBCustomEnd.Location = new System.Drawing.Point(215, 94);
+			TBCustomEnd.Dock = System.Windows.Forms.DockStyle.Fill;
+			TBCustomEnd.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+			TBCustomEnd.Location = new System.Drawing.Point(193, 69);
+			TBCustomEnd.Margin = new System.Windows.Forms.Padding(0);
 			TBCustomEnd.Name = "TBCustomEnd";
-			TBCustomEnd.Size = new System.Drawing.Size(44, 20);
+			TBCustomEnd.Size = new System.Drawing.Size(58, 23);
 			TBCustomEnd.TabIndex = 12;
 			TBCustomEnd.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
 			TBCustomEnd.Enter += TBCustomEnd_Enter;
 			// 
 			// TBCustomStart
 			// 
-			TBCustomStart.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold);
-			TBCustomStart.Location = new System.Drawing.Point(147, 94);
+			TBCustomStart.Dock = System.Windows.Forms.DockStyle.Fill;
+			TBCustomStart.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+			TBCustomStart.Location = new System.Drawing.Point(129, 69);
+			TBCustomStart.Margin = new System.Windows.Forms.Padding(0);
 			TBCustomStart.Name = "TBCustomStart";
-			TBCustomStart.Size = new System.Drawing.Size(46, 20);
+			TBCustomStart.Size = new System.Drawing.Size(46, 23);
 			TBCustomStart.TabIndex = 11;
 			TBCustomStart.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
 			TBCustomStart.Enter += TBCustomStart_Enter;
 			// 
 			// BtnOK
 			// 
-			BtnOK.Location = new System.Drawing.Point(52, 156);
+			BtnOK.Location = new System.Drawing.Point(52, 135);
 			BtnOK.Name = "BtnOK";
 			BtnOK.Size = new System.Drawing.Size(75, 23);
 			BtnOK.TabIndex = 14;
@@ -200,7 +228,7 @@
 			// 
 			// BtnCancel
 			// 
-			BtnCancel.Location = new System.Drawing.Point(141, 156);
+			BtnCancel.Location = new System.Drawing.Point(141, 135);
 			BtnCancel.Name = "BtnCancel";
 			BtnCancel.Size = new System.Drawing.Size(75, 23);
 			BtnCancel.TabIndex = 15;
@@ -211,9 +239,11 @@
 			// CheckBoxPUZ
 			// 
 			CheckBoxPUZ.AutoSize = true;
-			CheckBoxPUZ.Location = new System.Drawing.Point(210, 10);
+			CheckBoxPUZ.Dock = System.Windows.Forms.DockStyle.Fill;
+			CheckBoxPUZ.Location = new System.Drawing.Point(193, 0);
+			CheckBoxPUZ.Margin = new System.Windows.Forms.Padding(0);
 			CheckBoxPUZ.Name = "CheckBoxPUZ";
-			CheckBoxPUZ.Size = new System.Drawing.Size(48, 19);
+			CheckBoxPUZ.Size = new System.Drawing.Size(58, 23);
 			CheckBoxPUZ.TabIndex = 16;
 			CheckBoxPUZ.Text = ".puz";
 			CheckBoxPUZ.UseVisualStyleBackColor = true;
@@ -222,9 +252,11 @@
 			// CheckBoxIPUZ
 			// 
 			CheckBoxIPUZ.AutoSize = true;
-			CheckBoxIPUZ.Location = new System.Drawing.Point(210, 26);
+			CheckBoxIPUZ.Dock = System.Windows.Forms.DockStyle.Fill;
+			CheckBoxIPUZ.Location = new System.Drawing.Point(251, 0);
+			CheckBoxIPUZ.Margin = new System.Windows.Forms.Padding(0);
 			CheckBoxIPUZ.Name = "CheckBoxIPUZ";
-			CheckBoxIPUZ.Size = new System.Drawing.Size(51, 19);
+			CheckBoxIPUZ.Size = new System.Drawing.Size(53, 23);
 			CheckBoxIPUZ.TabIndex = 17;
 			CheckBoxIPUZ.Text = ".ipuz";
 			CheckBoxIPUZ.UseVisualStyleBackColor = true;
@@ -235,7 +267,7 @@
 			CbAnswers.AutoSize = true;
 			CbAnswers.Checked = true;
 			CbAnswers.CheckState = System.Windows.Forms.CheckState.Checked;
-			CbAnswers.Location = new System.Drawing.Point(38, 127);
+			CbAnswers.Location = new System.Drawing.Point(50, 111);
 			CbAnswers.Name = "CbAnswers";
 			CbAnswers.Size = new System.Drawing.Size(70, 19);
 			CbAnswers.TabIndex = 18;
@@ -247,7 +279,7 @@
 			CbSolution.AutoSize = true;
 			CbSolution.Checked = true;
 			CbSolution.CheckState = System.Windows.Forms.CheckState.Checked;
-			CbSolution.Location = new System.Drawing.Point(110, 127);
+			CbSolution.Location = new System.Drawing.Point(122, 111);
 			CbSolution.Name = "CbSolution";
 			CbSolution.Size = new System.Drawing.Size(70, 19);
 			CbSolution.TabIndex = 19;
@@ -259,48 +291,72 @@
 			CbHints.AutoSize = true;
 			CbHints.Checked = true;
 			CbHints.CheckState = System.Windows.Forms.CheckState.Checked;
-			CbHints.Location = new System.Drawing.Point(180, 127);
+			CbHints.Location = new System.Drawing.Point(192, 111);
 			CbHints.Name = "CbHints";
 			CbHints.Size = new System.Drawing.Size(54, 19);
 			CbHints.TabIndex = 20;
 			CbHints.Text = "Hints";
 			CbHints.UseVisualStyleBackColor = true;
 			// 
+			// tableLayoutPanel1
+			// 
+			tableLayoutPanel1.AutoSize = true;
+			tableLayoutPanel1.ColumnCount = 5;
+			tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+			tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+			tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+			tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+			tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+			tableLayoutPanel1.Controls.Add(RadioCurrent, 0, 0);
+			tableLayoutPanel1.Controls.Add(RadioFromCurrent, 0, 1);
+			tableLayoutPanel1.Controls.Add(RadioAll, 0, 2);
+			tableLayoutPanel1.Controls.Add(CheckBoxIPUZ, 4, 0);
+			tableLayoutPanel1.Controls.Add(TbCurCW1, 1, 0);
+			tableLayoutPanel1.Controls.Add(CheckBoxPUZ, 3, 0);
+			tableLayoutPanel1.Controls.Add(TBCurCW2, 1, 1);
+			tableLayoutPanel1.Controls.Add(TbStart, 1, 2);
+			tableLayoutPanel1.Controls.Add(TBCustomStart, 1, 3);
+			tableLayoutPanel1.Controls.Add(TBCustomEnd, 3, 3);
+			tableLayoutPanel1.Controls.Add(label3, 2, 3);
+			tableLayoutPanel1.Controls.Add(TbEnd1, 3, 2);
+			tableLayoutPanel1.Controls.Add(TBEnd2, 3, 1);
+			tableLayoutPanel1.Controls.Add(label1, 2, 1);
+			tableLayoutPanel1.Controls.Add(label2, 2, 2);
+			tableLayoutPanel1.Controls.Add(RadioCustom, 0, 3);
+			tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Top;
+			tableLayoutPanel1.Location = new System.Drawing.Point(10, 5);
+			tableLayoutPanel1.Name = "tableLayoutPanel1";
+			tableLayoutPanel1.RowCount = 4;
+			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+			tableLayoutPanel1.Size = new System.Drawing.Size(304, 92);
+			tableLayoutPanel1.TabIndex = 21;
+			// 
 			// ExportCrossword
 			// 
 			AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 			AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-			ClientSize = new System.Drawing.Size(272, 189);
+			ClientSize = new System.Drawing.Size(314, 170);
+			Controls.Add(tableLayoutPanel1);
 			Controls.Add(CbHints);
 			Controls.Add(CbSolution);
 			Controls.Add(CbAnswers);
-			Controls.Add(CheckBoxIPUZ);
-			Controls.Add(CheckBoxPUZ);
 			Controls.Add(BtnCancel);
 			Controls.Add(BtnOK);
-			Controls.Add(label3);
-			Controls.Add(TBCustomEnd);
-			Controls.Add(TBCustomStart);
-			Controls.Add(label2);
-			Controls.Add(label1);
-			Controls.Add(TBEnd2);
-			Controls.Add(TBCurCW2);
-			Controls.Add(TbEnd1);
-			Controls.Add(TbStart);
-			Controls.Add(TbCurCW1);
-			Controls.Add(RadioCustom);
-			Controls.Add(RadioFromCurrent);
-			Controls.Add(RadioAll);
-			Controls.Add(RadioCurrent);
 			FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
 			MaximizeBox = false;
 			MinimizeBox = false;
 			Name = "ExportCrossword";
+			Padding = new System.Windows.Forms.Padding(10, 5, 0, 0);
 			ShowInTaskbar = false;
 			SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
 			StartPosition = System.Windows.Forms.FormStartPosition.Manual;
 			Text = "Export Options";
 			Load += ExportCrossword_Load;
+			tableLayoutPanel1.ResumeLayout(false);
+			tableLayoutPanel1.PerformLayout();
 			ResumeLayout(false);
 			PerformLayout();
 
@@ -330,5 +386,6 @@
 		private System.Windows.Forms.CheckBox CbSolution;
 		private System.Windows.Forms.CheckBox CbHints;
 		private System.Windows.Forms.Timer timer1;
+		private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
 	}
 }

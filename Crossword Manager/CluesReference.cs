@@ -19,6 +19,7 @@ namespace Crossword_Filler
 			LbClueSelect.SelectedIndexChanged += LbClueSelect_SelectedIndexChanged;
 			LoadCsvData();
 			PopulateComboBox();
+			this.FormBorderStyle = FormBorderStyle.FixedSingle;
 		}
 
 		private void LoadCsvData()
@@ -47,6 +48,8 @@ namespace Crossword_Filler
 		{
 			var uniqueIndices = dataRecords.Keys.OrderBy(i => i).ToList();
 			LbClueSelect.DataSource = uniqueIndices;
+			//LbClueSelect.Height= this.ClientSize.Height- LbClueSelect.Top;
+			//LbClueSelect.Height = this.Bottom- LbClueSelect.Top;
 		}
 		private void btnAdd_Click(object sender, EventArgs e)
 		{
@@ -170,6 +173,16 @@ namespace Crossword_Filler
 			Close();
 		}
 
+		private void CluesReference_Load(object sender, EventArgs e)
+		{
 
+		}
+
+		private void CluesReference_SizeChanged(object sender, EventArgs e)
+		{
+			this.Refresh();
+			//this.Close();
+			//this.Load;
+		}
 	}
 }

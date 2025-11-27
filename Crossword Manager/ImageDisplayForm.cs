@@ -42,7 +42,6 @@ namespace Crossword_Filler
 		public Bitmap originalCluesImage;
 		private Bitmap whiteBackground;
 		public Image snippedImage;
-		public PictureBox pictureBoxNewCW;
 		private System.Drawing.Point topLeftCorner;
 		private System.Drawing.Point bottomRightCorner;
 		private bool isSelectingCorners = true;
@@ -56,17 +55,24 @@ namespace Crossword_Filler
 		private Button BtnImageData;
 		private float _scaleY;
 		private float scaleFactor;
+		public PictureBox pictureBoxNewCW;
+		private TableLayoutPanel tableLayoutPanel1;
+		private bool newImage;
 
 		public ImageDisplayForm(Form1 form1)
 		{
 			InitializeComponent();
 			this.AutoScaleMode = AutoScaleMode.Dpi;
-			mainForm = form1; // Assign the reference to the main form
-			pictureBoxNewCW.SizeMode = PictureBoxSizeMode.AutoSize;
-			pictureBoxNewCW.MouseDown += PictureBox_MouseDown; // Subscribe to MouseDown event
+			mainForm = form1;
+			pictureBoxNewCW.SizeMode =PictureBoxSizeMode.AutoSize;
+			pictureBoxNewCW.Dock = DockStyle.Top;
+			pictureBoxNewCW.Anchor = AnchorStyles.None;
+			pictureBoxNewCW.MouseDown += PictureBox_MouseDown;
 			this.Text = "Crossword Image Extract";
 			newGridLoaded = false;
 			newCluesLoaded = false;
+			this.AutoSize = false;
+			this.AutoSizeMode = AutoSizeMode.GrowAndShrink;
 			InitializeTrackBar();
 		}
 		private void ImageDisplayForm_Load(object sender, EventArgs e)
@@ -78,13 +84,15 @@ namespace Crossword_Filler
 			this.StartPosition = FormStartPosition.Manual; // Center this form relative to the main form
 			this.Left = mainForm.Right - ScalePixelValue(400);
 			this.Top = mainForm.Top + ScalePixelValue(20);
+			pictureBoxNewCW.SendToBack();
 			PositionControls();
+			label6.BringToFront();
+			label6.Left = (this.Width - label6.Width) / 2;
 		}
 
 		private void InitializeComponent()
 		{
 			components = new System.ComponentModel.Container();
-			pictureBoxNewCW = new PictureBox();
 			BtnClose = new Button();
 			BtnNew = new Button();
 			BtnFillGrid = new Button();
@@ -112,25 +120,18 @@ namespace Crossword_Filler
 			GridSizeSelect = new NumericUpDown();
 			label10 = new Label();
 			toolTip1 = new ToolTip(components);
-			((System.ComponentModel.ISupportInitialize)pictureBoxNewCW).BeginInit();
+			pictureBoxNewCW = new PictureBox();
+			tableLayoutPanel1 = new TableLayoutPanel();
 			((System.ComponentModel.ISupportInitialize)trackBar1).BeginInit();
 			panel3.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)GridSizeSelect).BeginInit();
+			((System.ComponentModel.ISupportInitialize)pictureBoxNewCW).BeginInit();
+			tableLayoutPanel1.SuspendLayout();
 			SuspendLayout();
-			// 
-			// pictureBoxNewCW
-			// 
-			pictureBoxNewCW.BorderStyle = BorderStyle.FixedSingle;
-			pictureBoxNewCW.Location = new Point(10, 2);
-			pictureBoxNewCW.Name = "pictureBoxNewCW";
-			pictureBoxNewCW.Size = new Size(692, 424);
-			pictureBoxNewCW.TabIndex = 0;
-			pictureBoxNewCW.TabStop = false;
 			// 
 			// BtnClose
 			// 
-			BtnClose.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-			BtnClose.Location = new Point(637, 56);
+			BtnClose.Location = new Point(638, 63);
 			BtnClose.Name = "BtnClose";
 			BtnClose.Size = new Size(63, 23);
 			BtnClose.TabIndex = 1;
@@ -141,8 +142,7 @@ namespace Crossword_Filler
 			// 
 			// BtnNew
 			// 
-			BtnNew.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-			BtnNew.Location = new Point(183, 56);
+			BtnNew.Location = new Point(184, 63);
 			BtnNew.Name = "BtnNew";
 			BtnNew.Size = new Size(63, 23);
 			BtnNew.TabIndex = 2;
@@ -153,8 +153,7 @@ namespace Crossword_Filler
 			// 
 			// BtnFillGrid
 			// 
-			BtnFillGrid.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-			BtnFillGrid.Location = new Point(255, 2);
+			BtnFillGrid.Location = new Point(256, 9);
 			BtnFillGrid.Name = "BtnFillGrid";
 			BtnFillGrid.Size = new Size(63, 23);
 			BtnFillGrid.TabIndex = 2;
@@ -165,8 +164,7 @@ namespace Crossword_Filler
 			// 
 			// BtnCopyClues
 			// 
-			BtnCopyClues.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-			BtnCopyClues.Location = new Point(450, 2);
+			BtnCopyClues.Location = new Point(451, 9);
 			BtnCopyClues.Name = "BtnCopyClues";
 			BtnCopyClues.Size = new Size(73, 23);
 			BtnCopyClues.TabIndex = 2;
@@ -177,8 +175,7 @@ namespace Crossword_Filler
 			// 
 			// BtnResetSelection
 			// 
-			BtnResetSelection.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-			BtnResetSelection.Location = new Point(383, 56);
+			BtnResetSelection.Location = new Point(384, 63);
 			BtnResetSelection.Name = "BtnResetSelection";
 			BtnResetSelection.Size = new Size(63, 23);
 			BtnResetSelection.TabIndex = 2;
@@ -189,9 +186,8 @@ namespace Crossword_Filler
 			// 
 			// TbTopLeftCoord
 			// 
-			TbTopLeftCoord.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
 			TbTopLeftCoord.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-			TbTopLeftCoord.Location = new Point(337, 5);
+			TbTopLeftCoord.Location = new Point(338, 12);
 			TbTopLeftCoord.Name = "TbTopLeftCoord";
 			TbTopLeftCoord.Size = new Size(52, 22);
 			TbTopLeftCoord.TabIndex = 3;
@@ -200,9 +196,8 @@ namespace Crossword_Filler
 			// 
 			// TbBottomRightCoord
 			// 
-			TbBottomRightCoord.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
 			TbBottomRightCoord.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-			TbBottomRightCoord.Location = new Point(394, 5);
+			TbBottomRightCoord.Location = new Point(395, 12);
 			TbBottomRightCoord.Name = "TbBottomRightCoord";
 			TbBottomRightCoord.Size = new Size(52, 22);
 			TbBottomRightCoord.TabIndex = 4;
@@ -211,9 +206,8 @@ namespace Crossword_Filler
 			// 
 			// label1
 			// 
-			label1.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
 			label1.AutoSize = true;
-			label1.Location = new Point(124, 38);
+			label1.Location = new Point(87, 62);
 			label1.Name = "label1";
 			label1.Size = new Size(35, 15);
 			label1.TabIndex = 8;
@@ -221,30 +215,27 @@ namespace Crossword_Filler
 			// 
 			// panel1
 			// 
-			panel1.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
 			panel1.BorderStyle = BorderStyle.FixedSingle;
-			panel1.Location = new Point(124, 13);
+			panel1.Location = new Point(39, 58);
 			panel1.Name = "panel1";
 			panel1.Size = new Size(39, 22);
 			panel1.TabIndex = 7;
 			// 
 			// trackBar1
 			// 
-			trackBar1.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
 			trackBar1.BackColor = SystemColors.ActiveCaption;
-			trackBar1.Location = new Point(8, -5);
+			trackBar1.Location = new Point(9, 7);
 			trackBar1.Maximum = 255;
 			trackBar1.Name = "trackBar1";
-			trackBar1.Size = new Size(111, 45);
+			trackBar1.Size = new Size(137, 45);
 			trackBar1.TabIndex = 6;
 			toolTip1.SetToolTip(trackBar1, "Adjus the threshold for non-white. May need to change if it does map black and white squares due to the contrast in the image");
 			trackBar1.Scroll += trackBar1_Scroll;
 			// 
 			// label2
 			// 
-			label2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
 			label2.AutoSize = true;
-			label2.Location = new Point(348, 29);
+			label2.Location = new Point(349, 36);
 			label2.Name = "label2";
 			label2.Size = new Size(36, 15);
 			label2.TabIndex = 9;
@@ -253,9 +244,8 @@ namespace Crossword_Filler
 			// 
 			// label3
 			// 
-			label3.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
 			label3.AutoSize = true;
-			label3.Location = new Point(391, 29);
+			label3.Location = new Point(392, 36);
 			label3.Name = "label3";
 			label3.Size = new Size(57, 15);
 			label3.TabIndex = 10;
@@ -264,9 +254,8 @@ namespace Crossword_Filler
 			// 
 			// label4
 			// 
-			label4.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
 			label4.Font = new Font("Segoe UI", 8.25F, FontStyle.Italic, GraphicsUnit.Point, 0);
-			label4.Location = new Point(166, 24);
+			label4.Location = new Point(167, 31);
 			label4.Name = "label4";
 			label4.Size = new Size(176, 35);
 			label4.TabIndex = 11;
@@ -275,9 +264,8 @@ namespace Crossword_Filler
 			// 
 			// label5
 			// 
-			label5.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
 			label5.Font = new Font("Segoe UI", 8.25F, FontStyle.Italic, GraphicsUnit.Point, 0);
-			label5.Location = new Point(461, 24);
+			label5.Location = new Point(462, 31);
 			label5.Name = "label5";
 			label5.Size = new Size(180, 32);
 			label5.TabIndex = 12;
@@ -286,10 +274,9 @@ namespace Crossword_Filler
 			// 
 			// BtnAddCW
 			// 
-			BtnAddCW.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
 			BtnAddCW.BackgroundImage = Properties.Resources.add;
 			BtnAddCW.BackgroundImageLayout = ImageLayout.Stretch;
-			BtnAddCW.Location = new Point(640, 3);
+			BtnAddCW.Location = new Point(641, 10);
 			BtnAddCW.Name = "BtnAddCW";
 			BtnAddCW.Size = new Size(63, 46);
 			BtnAddCW.TabIndex = 13;
@@ -299,8 +286,7 @@ namespace Crossword_Filler
 			// 
 			// BtnPaste
 			// 
-			BtnPaste.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-			BtnPaste.Location = new Point(248, 56);
+			BtnPaste.Location = new Point(249, 63);
 			BtnPaste.Name = "BtnPaste";
 			BtnPaste.Size = new Size(69, 23);
 			BtnPaste.TabIndex = 15;
@@ -311,8 +297,7 @@ namespace Crossword_Filler
 			// 
 			// BtnScreen
 			// 
-			BtnScreen.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-			BtnScreen.Location = new Point(317, 56);
+			BtnScreen.Location = new Point(318, 63);
 			BtnScreen.Name = "BtnScreen";
 			BtnScreen.Size = new Size(63, 23);
 			BtnScreen.TabIndex = 16;
@@ -323,11 +308,10 @@ namespace Crossword_Filler
 			// 
 			// label7
 			// 
-			label7.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
 			label7.AutoSize = true;
 			label7.BackColor = SystemColors.ActiveCaption;
 			label7.Font = new Font("Segoe UI", 9F);
-			label7.Location = new Point(96, 26);
+			label7.Location = new Point(125, 36);
 			label7.Name = "label7";
 			label7.Size = new Size(18, 15);
 			label7.TabIndex = 18;
@@ -335,12 +319,11 @@ namespace Crossword_Filler
 			// 
 			// label8
 			// 
-			label8.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
 			label8.AutoSize = true;
 			label8.BackColor = SystemColors.ActiveCaption;
 			label8.FlatStyle = FlatStyle.Flat;
 			label8.Font = new Font("Segoe UI", 9F);
-			label8.Location = new Point(15, 25);
+			label8.Location = new Point(17, 35);
 			label8.Name = "label8";
 			label8.Size = new Size(14, 15);
 			label8.TabIndex = 19;
@@ -360,7 +343,6 @@ namespace Crossword_Filler
 			// 
 			// panel3
 			// 
-			panel3.Anchor = AnchorStyles.Bottom;
 			panel3.Controls.Add(label8);
 			panel3.Controls.Add(label7);
 			panel3.Controls.Add(BtnImageData);
@@ -385,15 +367,14 @@ namespace Crossword_Filler
 			panel3.Controls.Add(label2);
 			panel3.Controls.Add(label5);
 			panel3.Controls.Add(label10);
-			panel3.Location = new Point(-1, 439);
+			panel3.Location = new Point(14, 3);
 			panel3.Name = "panel3";
-			panel3.Size = new Size(711, 83);
+			panel3.Size = new Size(713, 90);
 			panel3.TabIndex = 21;
 			// 
 			// BtnImageData
 			// 
-			BtnImageData.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-			BtnImageData.Location = new Point(527, 56);
+			BtnImageData.Location = new Point(528, 63);
 			BtnImageData.Name = "BtnImageData";
 			BtnImageData.Size = new Size(63, 23);
 			BtnImageData.TabIndex = 25;
@@ -404,8 +385,7 @@ namespace Crossword_Filler
 			// 
 			// BtnOCRScreen
 			// 
-			BtnOCRScreen.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-			BtnOCRScreen.Location = new Point(565, 2);
+			BtnOCRScreen.Location = new Point(566, 9);
 			BtnOCRScreen.Name = "BtnOCRScreen";
 			BtnOCRScreen.Size = new Size(73, 23);
 			BtnOCRScreen.TabIndex = 23;
@@ -416,9 +396,8 @@ namespace Crossword_Filler
 			// 
 			// label9
 			// 
-			label9.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
 			label9.AutoSize = true;
-			label9.Location = new Point(172, 8);
+			label9.Location = new Point(173, 15);
 			label9.Name = "label9";
 			label9.Size = new Size(30, 15);
 			label9.TabIndex = 21;
@@ -427,7 +406,7 @@ namespace Crossword_Filler
 			// 
 			// GridSizeSelect
 			// 
-			GridSizeSelect.Location = new Point(206, 3);
+			GridSizeSelect.Location = new Point(213, 10);
 			GridSizeSelect.Maximum = new decimal(new int[] { 16, 0, 0, 0 });
 			GridSizeSelect.Minimum = new decimal(new int[] { 10, 0, 0, 0 });
 			GridSizeSelect.Name = "GridSizeSelect";
@@ -439,35 +418,64 @@ namespace Crossword_Filler
 			// 
 			// label10
 			// 
-			label10.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
 			label10.AutoSize = true;
 			label10.Font = new Font("Segoe UI", 9F);
-			label10.Location = new Point(524, 4);
+			label10.Location = new Point(525, 11);
 			label10.Name = "label10";
 			label10.Size = new Size(39, 15);
 			label10.TabIndex = 24;
 			label10.Text = "- OR -";
 			label10.TextAlign = ContentAlignment.MiddleCenter;
 			// 
+			// pictureBoxNewCW
+			// 
+			pictureBoxNewCW.BorderStyle = BorderStyle.FixedSingle;
+			pictureBoxNewCW.Dock = DockStyle.Fill;
+			pictureBoxNewCW.Location = new Point(0, 0);
+			pictureBoxNewCW.Name = "pictureBoxNewCW";
+			pictureBoxNewCW.Size = new Size(742, 522);
+			pictureBoxNewCW.SizeMode = PictureBoxSizeMode.CenterImage;
+			pictureBoxNewCW.TabIndex = 0;
+			pictureBoxNewCW.TabStop = false;
+			// 
+			// tableLayoutPanel1
+			// 
+			tableLayoutPanel1.ColumnCount = 3;
+			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle());
+			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+			tableLayoutPanel1.Controls.Add(panel3, 1, 0);
+			tableLayoutPanel1.Dock = DockStyle.Bottom;
+			tableLayoutPanel1.Location = new Point(0, 422);
+			tableLayoutPanel1.Name = "tableLayoutPanel1";
+			tableLayoutPanel1.RowCount = 1;
+			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+			tableLayoutPanel1.Size = new Size(742, 100);
+			tableLayoutPanel1.TabIndex = 26;
+			// 
 			// ImageDisplayForm
 			// 
 			AutoScaleDimensions = new SizeF(96F, 96F);
 			AutoScaleMode = AutoScaleMode.Dpi;
-			ClientSize = new Size(710, 523);
-			Controls.Add(label6);
+			AutoSizeMode = AutoSizeMode.GrowAndShrink;
+			ClientSize = new Size(742, 522);
+			Controls.Add(tableLayoutPanel1);
 			Controls.Add(pictureBoxNewCW);
-			Controls.Add(panel3);
+			Controls.Add(label6);
 			FormBorderStyle = FormBorderStyle.FixedSingle;
 			MaximizeBox = false;
 			Name = "ImageDisplayForm";
 			SizeGripStyle = SizeGripStyle.Hide;
 			Text = "Import and Define Crossword";
 			Load += ImageDisplayForm_Load;
-			((System.ComponentModel.ISupportInitialize)pictureBoxNewCW).EndInit();
+			SizeChanged += ImageDisplayForm_SizeChanged;
+			Layout += ImageDisplayForm_Layout;
 			((System.ComponentModel.ISupportInitialize)trackBar1).EndInit();
 			panel3.ResumeLayout(false);
 			panel3.PerformLayout();
 			((System.ComponentModel.ISupportInitialize)GridSizeSelect).EndInit();
+			((System.ComponentModel.ISupportInitialize)pictureBoxNewCW).EndInit();
+			tableLayoutPanel1.ResumeLayout(false);
 			ResumeLayout(false);
 			PerformLayout();
 
@@ -478,21 +486,43 @@ namespace Crossword_Filler
 			trackBar1.Value = blacklvl;
 			trackBar1_Scroll(null, EventArgs.Empty);
 		}
+		private void ImageDisplayForm_SizeChanged(object sender, EventArgs e)
+		{
+			if (newImage)
+			{
+				return;
+			}
+			PositionControls();
+		}
+		private void ImageDisplayForm_Layout(object sender, LayoutEventArgs e)
+		{
+
+		}
 		private void PositionControls()
 		{
-			//int ScaleValue(int value) => (int)(value * scaleFactor);
-			int formWidth = pictureBoxNewCW.Width + ScalePixelValue(40);
-			int formWidthMin= ScalePixelValue(750);
-			formWidth = formWidth < formWidthMin ? formWidthMin : formWidth;
-			// formWidth = 1100;
-			//int width = Convert.ToInt32(processedImage.Width * scaleFactor);
-			int fmDPIHeight = ScalePixelValue(125);
-			this.Size = new System.Drawing.Size(formWidth, pictureBoxNewCW.Height + fmDPIHeight); // Set desired size
-			pictureBoxNewCW.Left = (this.Width - pictureBoxNewCW.Width) / 2;
+			newImage = true;
+			int panelW = BtnAddCW.Left + BtnAddCW.Width;
+			int fmWidth = Math.Max(pictureBoxNewCW.Width, panelW);// + ScalePixelValue(20);
+			int fmHeight = panel3.Height + pictureBoxNewCW.Height; // + ScalePixelValue(20); //125 Original
+			this.ClientSize = new Size(fmWidth, fmHeight);
+			int pbX = (this.ClientSize.Width - pictureBoxNewCW.Width) / 2;
+			pictureBoxNewCW.Location = new Point(pbX, 0);
+			FormEdgeControl();
+			pictureBoxNewCW.BringToFront();
+			label6.SendToBack();
+			this.BackColor = Color.LightGray;
+			newImage = false;
+		}
+		private void FormEdgeControl()
+		{
 			Screen currentScreen = Screen.FromControl(this);
 			if (this.Right > currentScreen.WorkingArea.Right)
 			{
 				this.Left = currentScreen.WorkingArea.Right - this.Width;
+			}
+			if (this.Left < currentScreen.WorkingArea.Left)
+			{
+				this.Left = currentScreen.WorkingArea.Left;
 			}
 			if (this.Bottom > currentScreen.WorkingArea.Bottom)
 			{
@@ -502,18 +532,18 @@ namespace Crossword_Filler
 			{
 				this.Top = currentScreen.WorkingArea.Top;
 				this.SizeGripStyle = SizeGripStyle.Show;
+				this.FormBorderStyle = FormBorderStyle.Sizable;
 			}
 			if (this.Bottom > currentScreen.WorkingArea.Bottom)
 			{
 				this.Top = currentScreen.WorkingArea.Bottom - this.Height;
+				if (this.Top < currentScreen.WorkingArea.Top)
+				{
+					this.Top = currentScreen.WorkingArea.Top;
+					this.SizeGripStyle = SizeGripStyle.Show;
+					this.FormBorderStyle = FormBorderStyle.Sizable;
+				}
 			}
-
-			// pictureBoxNewCW.BringToFront();
-			pictureBoxNewCW.SendToBack();
-			label6.SendToBack();
-			this.BackColor = Color.LightGray;
-			panel3.Left = (this.Width - panel3.Width) / 2;
-			//panel3.Top = panel3.Top
 		}
 		private int ScalePixelValue(int value)
 		{
@@ -531,8 +561,7 @@ namespace Crossword_Filler
 					filePathName = openFileDialog.FileName; // Store the selected file path
 					Bitmap image = new Bitmap(filePathName); // Load the image
 					pictureBoxNewCW.Image = image;
-					pictureBoxNewCW.SizeMode = PictureBoxSizeMode.AutoSize;
-					this.Location = new System.Drawing.Point(mainForm.Right - 400, mainForm.Top + 20);
+					this.Location = new System.Drawing.Point(mainForm.Right - ScalePixelValue(400), mainForm.Top + ScalePixelValue(20));
 					snippedImage = image;
 					PositionControls();
 					ResetSelectedBox();
@@ -543,16 +572,10 @@ namespace Crossword_Filler
 		}
 		private void BtnPaste_Click(object sender, EventArgs e)
 		{
-			// Check if the clipboard contains an image
 			if (Clipboard.ContainsImage())
 			{
-				// mainForm.ReLoad();
-				// Retrieve the image from the clipboard
 				System.Drawing.Image clipboardImage = Clipboard.GetImage();
-
-				// Assign the image to the PictureBox
 				pictureBoxNewCW.Image = clipboardImage;
-				pictureBoxNewCW.SizeMode = PictureBoxSizeMode.AutoSize;
 				this.Location = new System.Drawing.Point(mainForm.Right - ScalePixelValue(400), mainForm.Top + ScalePixelValue(20));
 				PositionControls();
 				ResetSelectedBox();
@@ -566,7 +589,6 @@ namespace Crossword_Filler
 		}
 		private void BtnScreen_Click(object sender, EventArgs e)
 		{
-			// mainForm.ReLoad();
 			this.Opacity = 0.0;
 			mainForm.Opacity = 0.0;
 			System.Windows.Forms.Application.DoEvents();
@@ -577,14 +599,11 @@ namespace Crossword_Filler
 			{
 				g.CopyFromScreen(screenBounds.X, screenBounds.Y, 0, 0, screenBounds.Size, CopyPixelOperation.SourceCopy);
 			}
-			// Pass the screenshot to the snipping form.
 			using (SnippingForm snipper = new SnippingForm(screenCapture))
 			{
 				if (snipper.ShowDialog() == DialogResult.OK)
 				{
-					// Get the cropped image from the snipping tool.
 					// Bitmap croppedImage = snipper.CroppedImage;
-					pictureBoxNewCW.SizeMode = PictureBoxSizeMode.AutoSize;
 					pictureBoxNewCW.Image = snipper.CroppedImage;
 					snippedImage = snipper.CroppedImage;
 				}
@@ -819,7 +838,7 @@ namespace Crossword_Filler
 				Bitmap bitmapImage = pictureBoxNewCW.Image as Bitmap;
 				if (bitmapImage != null)
 				{
-					this.Left = mainForm.Right - this.Width - 380;
+					this.Left = mainForm.Right - this.Width - ScalePixelValue(380);
 					int width = bottomRight.X - topLeft.X;
 					int height = bottomRight.Y - topLeft.Y;
 
@@ -1067,7 +1086,6 @@ namespace Crossword_Filler
 				}
 			}
 		}
-
 
 	}
 }

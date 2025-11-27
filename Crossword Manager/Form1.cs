@@ -10,11 +10,12 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Numerics;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
-using System.Runtime.InteropServices;
+using static Crossword_Filler.ScreenResolutionChanger;
 using Application = System.Windows.Forms.Application;
 using Image = System.Drawing.Image;
 
@@ -22,11 +23,10 @@ namespace Crossword_Filler
 {
 	public partial class Form1 : Form
 	{
+		// RTB Line Spacing constants and struct
 		private const int PFM_LINESPACING = 0x00000100;
 		private const int EM_SETPARAFORMAT = 1095;
 		private const int SCF_SELECTION = 1;
-
-		// Use explicit CharSet for consistency
 		[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto, Pack = 1, Size = 72)]
 		private struct PARAFORMAT2
 		{
@@ -56,6 +56,7 @@ namespace Crossword_Filler
 			public short wEffects;
 			public short wWidth;
 		}
+		// Define variables etc
 		private const int PFM_STARTINDENT = 0x00000001; // Add this constant
 		public PictureBox MyPictureBoxClues => PictureBoxClues;
 		private DataManager dataManager;
@@ -78,6 +79,7 @@ namespace Crossword_Filler
 		private string appNameVersion;
 		private int initialDpi;
 		private int fmWidth;
+		private bool sidePanelChange;
 		private float scaleFactor;
 		public enum BorderSide
 		{
@@ -86,24 +88,15 @@ namespace Crossword_Filler
 			Right = 2
 		}
 		private readonly JsonSerializerOptions jsonOptions;
-
 		private List<string> recentFiles;
 		private UserSettings userSettings;
-
 		// Define Arrays
-
-		//private List<string> recentFiles = new List<string>();
-		// Holds the clue numbers for each cell
 		public string[,] clueNo;
-		// Dictionary list of values, border sides and cell fill for each cell.
 		private Dictionary<Tuple<int, int>, List<BorderSide>> cellsWithBorders = new Dictionary<Tuple<int, int>, List<BorderSide>>();
-		// JSON Export
 		private List<CellDataRecord> items;
-		// Define ticks, array and image
 		private Dictionary<string, List<Line>> _linesDictionary = new Dictionary<string, List<Line>>();
-		// Array for clue
 		public Dictionary<string, ClueData> clueData = new Dictionary<string, ClueData>();
-
+		// Startup
 		public Form1(string[] args)
 		{
 			InitializeComponent();
@@ -147,8 +140,8 @@ namespace Crossword_Filler
 		private void Form1_Load(object sender, EventArgs e)
 		{
 			initialDpi = this.DeviceDpi;
-			scaleFactor = (float)this.DeviceDpi / 96f;
-			MessageBox.Show($"Loaded Width: {this.Width}, Initial DPI: {initialDpi}");
+			//scaleFactor = (float)this.DeviceDpi / 96f;
+			// MessageBox.Show($"Loaded Width: {this.Width}, Initial DPI: {initialDpi}");
 			fmWidth = this.Width;
 			//Form1_DpiChanged(this, new DpiChangedEventArgs(new Rectangle(), initialDpi, initialDpi));
 			SetDpiAwareMenuIcons();
@@ -196,13 +189,9 @@ namespace Crossword_Filler
 			}
 		}
 
-
-		// Select Icon size
+		// Select image size
 		private void SetDpiAwareButtonIcons()
 		{
-			//DpiChangedBeforeParent 
-			//DpiChangedAfterParent 
-			//DpiChanged 
 			int height;
 			int width;
 			string svgString = "";
@@ -235,7 +224,6 @@ namespace Crossword_Filler
 		}
 		private void SetDpiAwareMenuIcons()
 		{
-			// Get the system's DPI scale factor
 			float dpiScale = (float)this.DeviceDpi / 96.0f;
 			int targetSize;
 			if (dpiScale > 1.5)
@@ -286,18 +274,25 @@ namespace Crossword_Filler
 			// We create a Size with the value in the width, use the method, and return the scaled Width.
 			return this.LogicalToDeviceUnits(new System.Drawing.Size(value, 0)).Width;
 		}
+		private void Form1_DpiChanged(object sender, DpiChangedEventArgs e)
+		{
+		}
+		private void Form1_SizeChanged(object sender, EventArgs e)
+		{
+			if (sidePanelChange == true)
+			{
+				sidePanelChange = false;
+				return;
+			}
+			fmWidth = this.Width;
+			SetDpiAwareButtonIcons();
+			ScratchpadSetup();
+			ReLoad();
+		}
 
+		// RTB Line spacing
 		[DllImport("user32.dll", CharSet = CharSet.Auto)]
 		private static extern IntPtr SendMessage(IntPtr hWnd, int msg, int wParam, ref PARAFORMAT2 lParam);
-
-		// --- Extension Method to apply line spacing ---
-
-		/// <summary>
-		/// Sets the line spacing for the RichTextBox.
-		/// </summary>
-		/// <param name="rtb">The RichTextBox control.</param>
-		/// <param name="lineSpacingTwips">The exact spacing in twips (1/20 of a point). 
-		/// To reduce spacing below default single, use a smaller value.</param>
 		private bool SetRichTextBoxLineSpacing(RichTextBox rtb, int lineSpacingTwips)
 		{
 			int structSize = Marshal.SizeOf(typeof(PARAFORMAT2));
@@ -333,7 +328,7 @@ namespace Crossword_Filler
 
 			// Note: This method bypasses the need for the P/Invoke code entirely.
 		}
-		private void LoadTextAndApplySpacing(RichTextBox rtb,int newSpacing)
+		private void LoadTextAndApplySpacing(RichTextBox rtb, int newSpacing)
 		{
 			string newTextContent = rtb.Text;
 			// 1. Ensure the control is in RTF mode before manipulating formats
@@ -380,8 +375,11 @@ namespace Crossword_Filler
 			dg.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
 			dg.RowsDefaultCellStyle.BackColor = System.Drawing.Color.White;
 			dg.RowsDefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+			// int colWid = LoadSVG.ScaleDPIPixel(40);
+			// int rowHt = LoadSVG.ScaleDPIPixel(30);
 			int colWid = ScalePixelValue(40);
 			int rowHt = ScalePixelValue(30);
+			// MessageBox.Show($"Row: {rowHt}, Col: {colWid}");
 			// max size width/height 15x40=600, 15x30=450
 			// min size width/height 11x45=495, 11x33=363
 			if (rowCnt < 15)
@@ -420,7 +418,7 @@ namespace Crossword_Filler
 			dg.Size = new System.Drawing.Size(colCnt * colWid + 3, rowCnt * rowHt + 3);
 			if (panel1.Visible)
 			{
-				dg.Left = (panel1.Width - 10 + PictureBoxClues.Left - dg.Width) / 2;
+				dg.Left = (panel1.Width - ScalePixelValue(10) + PictureBoxClues.Left - dg.Width) / 2;
 				this.Text = appNameVersion + " - " + Path.GetFileName(fileCWPathName);
 			}
 			else
@@ -433,11 +431,11 @@ namespace Crossword_Filler
 		private void ScratchpadSetup()
 		{
 			DataGridView dgvPad = DataGridScratchPad;
-			padHeight = 280;
+			padHeight = ScalePixelValue(280);
 			dgvPad.RowCount = 16;
 			foreach (DataGridViewRow row in dgvPad.Rows)
 			{
-				row.Height = 20;
+				row.Height = ScalePixelValue(20);
 			}
 			for (int i = 0; i < 1; i++)
 			{
@@ -454,10 +452,10 @@ namespace Crossword_Filler
 		}
 		private void SideMenuPanelOff()
 		{
-			this.Width = ScalePixelValue(1020); //Original 1185
-												//this.Width = fmWidth;
-			dataGridView1.Left = (ScalePixelValue(10) + PictureBoxClues.Left - dataGridView1.Width) / 2;
+			this.Width = ScalePixelValue(1020); //Original 1182
+			//this.Width = fmWidth;
 			PictureBoxClues.Left = this.Width - PictureBoxClues.Width - ScalePixelValue(30);
+			dataGridView1.Left = (ScalePixelValue(10) + PictureBoxClues.Left - dataGridView1.Width) / 2;
 			panel1.Visible = false;
 			TbRichTextAcrossClues.Left = PictureBoxClues.Left;
 			TbRichTextDownClues.Left = TbRichTextAcrossClues.Left + TbRichTextAcrossClues.Width + 5;
@@ -468,12 +466,12 @@ namespace Crossword_Filler
 		}
 		private void SideMenuPanelOn()
 		{
-			//this.Width = 1185*initialDpi/96; //Original 1185
+			//this.Width = 1182*initialDpi/96; //Original 1182
 			this.Width = fmWidth;
 			panel1.Visible = true;
-			dataGridView1.Left = (panel1.Width - ScalePixelValue(10) + PictureBoxClues.Left - dataGridView1.Width) / 2;
-			RichTextBox rtb = TbRichTextAcrossClues;
 			PictureBoxClues.Left = this.Width - PictureBoxClues.Width - ScalePixelValue(30);
+			dataGridView1.Left = (PictureBoxClues.Left - panel1.Width - dataGridView1.Width) / 2;
+			RichTextBox rtb = TbRichTextAcrossClues;
 			rtb.Left = PictureBoxClues.Left;
 			TbRichTextDownClues.Left = rtb.Left + rtb.Width + ScalePixelValue(5);
 			label14.Left = rtb.Left;
@@ -500,6 +498,7 @@ namespace Crossword_Filler
 			}
 			else if (e.Control && e.KeyCode == Keys.M)
 			{
+				sidePanelChange = true;
 				if (panel1.Visible == false)
 				{
 					SideMenuPanelOn();
@@ -518,12 +517,24 @@ namespace Crossword_Filler
 			{
 				//gray text
 			}
-			else if (e.Control && e.KeyCode == Keys.A)
+			else if (e.Control && e.KeyCode == Keys.R)
 			{
+				//var displayChanger = new ScreenResolutionChanger();
+				//displayChanger.ChangeResolution(@"\\.\DISPLAY2", 1920, 1080); 
+				//string monitorKey = @"DEL41E789XMY83_1F_07E5_96^AC77D8EDF735A9F003A5C7B1682A9DE3";
+				//int dpi = 120;
+				//DisplayScaling.SetMonitorScale(monitorKey, dpi);
+				//DisplayScaling.RestartExplorerMinimized();
+				//MessageBox.Show($"{dpi} Scale applied. Explorer restarted.");
 				//across separator
 			}
-			else if (e.Control && e.KeyCode == Keys.D)
+			else if (e.Control && e.KeyCode == Keys.T)
 			{
+				//string monitorKey = @"DEL41E789XMY83_1F_07E5_96^AC77D8EDF735A9F003A5C7B1682A9DE3";
+				//int dpi = 100;
+				//DisplayScaling.SetMonitorScale(monitorKey, dpi);
+				//DisplayScaling.RestartExplorerMinimized();
+				//MessageBox.Show($"{dpi} Scale applied. Explorer restarted.");
 				//down separator
 			}
 			else if (e.Control && e.KeyCode == Keys.U)
@@ -1449,11 +1460,6 @@ namespace Crossword_Filler
 				ClueLines(TbRichTextAcrossClues);
 				ClueLines(TbRichTextDownClues);
 				UpdateClueStatus();
-				//TbRichTextAcrossClues.SelectAll();
-				// TbRichTextAcrossClues.SelectionCharOffset = 0;
-				//SetRichTextBoxLineSpacing(TbRichTextAcrossClues, 200);
-				//LoadTextAndApplySpacing(TbRichTextAcrossClues,200);
-				//LoadTextAndApplyRtfSpacing(TbRichTextAcrossClues);
 				//bool success = SetRichTextBoxLineSpacing(TbRichTextAcrossClues, 180);
 				RadioPen.Checked = true;
 				dataGridView1.Focus();
@@ -1527,7 +1533,7 @@ namespace Crossword_Filler
 					TbRichTextAcrossClues.Visible = true;
 					TbRichTextDownClues.Visible = true;
 					PictureBoxClues.Visible = false;
-					
+
 				}
 				else
 				{
@@ -3333,5 +3339,7 @@ namespace Crossword_Filler
 		{
 
 		}
+
+
 	}
 }

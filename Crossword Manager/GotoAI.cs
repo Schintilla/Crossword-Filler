@@ -21,6 +21,7 @@ namespace Crossword_Filler
 		private RadioButton RadioCustom;
 		private System.Windows.Forms.TextBox TbCustomAI;
 		public RichTextBox RtbPrompt;
+		private TableLayoutPanel tableLayoutPanel1;
 		private RadioButton RadioPoe;
 
 		public GotoAI()
@@ -50,15 +51,19 @@ namespace Crossword_Filler
 			TbCustomAI = new TextBox();
 			RtbPrompt = new RichTextBox();
 			RadioCustom = new RadioButton();
+			tableLayoutPanel1 = new TableLayoutPanel();
+			tableLayoutPanel1.SuspendLayout();
 			SuspendLayout();
 			// 
 			// RadioPerplexity
 			// 
 			RadioPerplexity.AutoSize = true;
 			RadioPerplexity.Checked = true;
-			RadioPerplexity.Location = new System.Drawing.Point(71, 10);
+			RadioPerplexity.Dock = DockStyle.Fill;
+			RadioPerplexity.Location = new System.Drawing.Point(60, 0);
+			RadioPerplexity.Margin = new Padding(0);
 			RadioPerplexity.Name = "RadioPerplexity";
-			RadioPerplexity.Size = new System.Drawing.Size(76, 19);
+			RadioPerplexity.Size = new System.Drawing.Size(96, 20);
 			RadioPerplexity.TabIndex = 0;
 			RadioPerplexity.TabStop = true;
 			RadioPerplexity.Text = "Perplexity";
@@ -68,9 +73,11 @@ namespace Crossword_Filler
 			// RadioChatGPT
 			// 
 			RadioChatGPT.AutoSize = true;
-			RadioChatGPT.Location = new System.Drawing.Point(71, 26);
+			RadioChatGPT.Dock = DockStyle.Fill;
+			RadioChatGPT.Location = new System.Drawing.Point(60, 20);
+			RadioChatGPT.Margin = new Padding(0);
 			RadioChatGPT.Name = "RadioChatGPT";
-			RadioChatGPT.Size = new System.Drawing.Size(82, 19);
+			RadioChatGPT.Size = new System.Drawing.Size(96, 21);
 			RadioChatGPT.TabIndex = 1;
 			RadioChatGPT.TabStop = true;
 			RadioChatGPT.Text = "Chapt GPT";
@@ -80,9 +87,11 @@ namespace Crossword_Filler
 			// RadioGemini
 			// 
 			RadioGemini.AutoSize = true;
-			RadioGemini.Location = new System.Drawing.Point(71, 42);
+			RadioGemini.Dock = DockStyle.Fill;
+			RadioGemini.Location = new System.Drawing.Point(60, 41);
+			RadioGemini.Margin = new Padding(0);
 			RadioGemini.Name = "RadioGemini";
-			RadioGemini.Size = new System.Drawing.Size(63, 19);
+			RadioGemini.Size = new System.Drawing.Size(96, 19);
 			RadioGemini.TabIndex = 2;
 			RadioGemini.TabStop = true;
 			RadioGemini.Text = "Gemini";
@@ -92,9 +101,11 @@ namespace Crossword_Filler
 			// RadioPoe
 			// 
 			RadioPoe.AutoSize = true;
-			RadioPoe.Location = new System.Drawing.Point(71, 58);
+			RadioPoe.Dock = DockStyle.Fill;
+			RadioPoe.Location = new System.Drawing.Point(60, 60);
+			RadioPoe.Margin = new Padding(0);
 			RadioPoe.Name = "RadioPoe";
-			RadioPoe.Size = new System.Drawing.Size(45, 19);
+			RadioPoe.Size = new System.Drawing.Size(96, 20);
 			RadioPoe.TabIndex = 3;
 			RadioPoe.TabStop = true;
 			RadioPoe.Text = "Poe";
@@ -103,7 +114,7 @@ namespace Crossword_Filler
 			// 
 			// BtnKnown
 			// 
-			BtnKnown.Location = new System.Drawing.Point(22, 203);
+			BtnKnown.Location = new System.Drawing.Point(22, 224);
 			BtnKnown.Name = "BtnKnown";
 			BtnKnown.Size = new System.Drawing.Size(79, 24);
 			BtnKnown.TabIndex = 4;
@@ -114,7 +125,7 @@ namespace Crossword_Filler
 			// 
 			// BtnGoto
 			// 
-			BtnGoto.Location = new System.Drawing.Point(105, 203);
+			BtnGoto.Location = new System.Drawing.Point(114, 224);
 			BtnGoto.Name = "BtnGoto";
 			BtnGoto.Size = new System.Drawing.Size(63, 24);
 			BtnGoto.TabIndex = 5;
@@ -125,7 +136,7 @@ namespace Crossword_Filler
 			// 
 			// tnCancel
 			// 
-			tnCancel.Location = new System.Drawing.Point(173, 203);
+			tnCancel.Location = new System.Drawing.Point(197, 224);
 			tnCancel.Name = "tnCancel";
 			tnCancel.Size = new System.Drawing.Size(63, 24);
 			tnCancel.TabIndex = 6;
@@ -136,16 +147,16 @@ namespace Crossword_Filler
 			// label1
 			// 
 			label1.AutoSize = true;
-			label1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, 0);
-			label1.Location = new System.Drawing.Point(63, 185);
+			label1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, 0);
+			label1.Location = new System.Drawing.Point(58, 201);
 			label1.Name = "label1";
-			label1.Size = new System.Drawing.Size(204, 15);
+			label1.Size = new System.Drawing.Size(218, 17);
 			label1.TabIndex = 8;
 			label1.Text = "At the AI Prompt press Ctrl-V to paste";
 			// 
 			// label2
 			// 
-			label2.Location = new System.Drawing.Point(3, 99);
+			label2.Location = new System.Drawing.Point(3, 115);
 			label2.Name = "label2";
 			label2.Size = new System.Drawing.Size(55, 65);
 			label2.TabIndex = 9;
@@ -154,17 +165,21 @@ namespace Crossword_Filler
 			// label3
 			// 
 			label3.AutoEllipsis = true;
-			label3.Location = new System.Drawing.Point(5, 12);
+			label3.Dock = DockStyle.Left;
+			label3.Location = new System.Drawing.Point(3, 0);
 			label3.Name = "label3";
-			label3.Size = new System.Drawing.Size(55, 32);
+			tableLayoutPanel1.SetRowSpan(label3, 2);
+			label3.Size = new System.Drawing.Size(54, 41);
 			label3.TabIndex = 10;
 			label3.Text = "Select LLM AI:";
 			// 
 			// TbCustomAI
 			// 
-			TbCustomAI.Location = new System.Drawing.Point(156, 70);
+			TbCustomAI.Dock = DockStyle.Fill;
+			TbCustomAI.Location = new System.Drawing.Point(156, 80);
+			TbCustomAI.Margin = new Padding(0);
 			TbCustomAI.Name = "TbCustomAI";
-			TbCustomAI.Size = new System.Drawing.Size(121, 23);
+			TbCustomAI.Size = new System.Drawing.Size(122, 23);
 			TbCustomAI.TabIndex = 12;
 			toolTip1.SetToolTip(TbCustomAI, "Enter URL fr custom AI");
 			TbCustomAI.Click += TbCustomAI_Click;
@@ -172,9 +187,9 @@ namespace Crossword_Filler
 			// RtbPrompt
 			// 
 			RtbPrompt.BorderStyle = BorderStyle.FixedSingle;
-			RtbPrompt.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+			RtbPrompt.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
 			RtbPrompt.ForeColor = System.Drawing.Color.Black;
-			RtbPrompt.Location = new System.Drawing.Point(64, 95);
+			RtbPrompt.Location = new System.Drawing.Point(64, 111);
 			RtbPrompt.Name = "RtbPrompt";
 			RtbPrompt.Size = new System.Drawing.Size(213, 87);
 			RtbPrompt.TabIndex = 13;
@@ -184,32 +199,52 @@ namespace Crossword_Filler
 			// RadioCustom
 			// 
 			RadioCustom.AutoSize = true;
-			RadioCustom.Location = new System.Drawing.Point(71, 75);
+			RadioCustom.Dock = DockStyle.Fill;
+			RadioCustom.Location = new System.Drawing.Point(60, 80);
+			RadioCustom.Margin = new Padding(0);
 			RadioCustom.Name = "RadioCustom";
-			RadioCustom.Size = new System.Drawing.Size(81, 19);
+			RadioCustom.Size = new System.Drawing.Size(96, 20);
 			RadioCustom.TabIndex = 11;
 			RadioCustom.TabStop = true;
 			RadioCustom.Text = "Custom AI";
 			RadioCustom.UseVisualStyleBackColor = true;
 			// 
+			// tableLayoutPanel1
+			// 
+			tableLayoutPanel1.ColumnCount = 3;
+			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 21.5827332F));
+			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 34.5323753F));
+			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 43.88489F));
+			tableLayoutPanel1.Controls.Add(RadioPerplexity, 1, 0);
+			tableLayoutPanel1.Controls.Add(RadioChatGPT, 1, 1);
+			tableLayoutPanel1.Controls.Add(label3, 0, 0);
+			tableLayoutPanel1.Controls.Add(TbCustomAI, 2, 4);
+			tableLayoutPanel1.Controls.Add(RadioGemini, 1, 2);
+			tableLayoutPanel1.Controls.Add(RadioCustom, 1, 4);
+			tableLayoutPanel1.Controls.Add(RadioPoe, 1, 3);
+			tableLayoutPanel1.Location = new System.Drawing.Point(3, 7);
+			tableLayoutPanel1.Name = "tableLayoutPanel1";
+			tableLayoutPanel1.RowCount = 5;
+			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
+			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 21F));
+			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 19F));
+			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
+			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
+			tableLayoutPanel1.Size = new System.Drawing.Size(278, 100);
+			tableLayoutPanel1.TabIndex = 14;
+			// 
 			// GotoAI
 			// 
 			AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 			AutoScaleMode = AutoScaleMode.Dpi;
-			ClientSize = new System.Drawing.Size(289, 233);
+			ClientSize = new System.Drawing.Size(286, 254);
+			Controls.Add(tableLayoutPanel1);
 			Controls.Add(RtbPrompt);
-			Controls.Add(TbCustomAI);
-			Controls.Add(RadioCustom);
-			Controls.Add(label3);
 			Controls.Add(label2);
 			Controls.Add(label1);
 			Controls.Add(tnCancel);
 			Controls.Add(BtnGoto);
 			Controls.Add(BtnKnown);
-			Controls.Add(RadioPoe);
-			Controls.Add(RadioGemini);
-			Controls.Add(RadioChatGPT);
-			Controls.Add(RadioPerplexity);
 			FormBorderStyle = FormBorderStyle.FixedDialog;
 			MaximizeBox = false;
 			MinimizeBox = false;
@@ -219,6 +254,8 @@ namespace Crossword_Filler
 			StartPosition = FormStartPosition.Manual;
 			Text = "Select AI";
 			Load += GotoAI_Load;
+			tableLayoutPanel1.ResumeLayout(false);
+			tableLayoutPanel1.PerformLayout();
 			ResumeLayout(false);
 			PerformLayout();
 

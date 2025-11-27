@@ -58,6 +58,8 @@ namespace Crossword_Filler
 			Icon sizedIcon = new Icon(sourceIcon, new Size(size, size));
 			return sizedIcon.ToBitmap();
 		}
+		
+		// Called by OCRParsing Static Class
 		public static int ScaleDPIPixel(int value)
 		{
 			// Simple DPI scaling using the current graphics DPI.
@@ -67,6 +69,8 @@ namespace Crossword_Filler
 				return (int)(value * dpiScale);
 			}
 		}
+
+		// Not called currently
 		public static void LblHeightTextForDPI(System.Windows.Forms.Label label)
 		{
 			float scaleFactor;

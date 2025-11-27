@@ -99,6 +99,7 @@ namespace Crossword_Filler
 			scaleFactor = this.DeviceDpi / 96f;
 			// ScaleValue(int value) => (int)(value * scaleFactor);
 			rtbSelected = System.Drawing.Color.LightYellow;
+			FormEdgeControl();
 			activeProcessingForm = "0";
 			lastProcessedA = "0";
 			lastProcessedD = "0";
@@ -195,6 +196,44 @@ namespace Crossword_Filler
 
 				}
 			}
+		}
+		private void FormEdgeControl()
+		{
+			Screen currentScreen = Screen.FromControl(this);
+			if (this.Right > currentScreen.WorkingArea.Right)
+			{
+				this.Left = currentScreen.WorkingArea.Right - this.Width;
+			}
+			if (this.Left < currentScreen.WorkingArea.Left)
+			{
+				this.Left = currentScreen.WorkingArea.Left;
+			}
+			if (this.Bottom > currentScreen.WorkingArea.Bottom)
+			{
+				this.Top = currentScreen.WorkingArea.Bottom - this.Height;
+			}
+			if (this.Top < currentScreen.WorkingArea.Top)
+			{
+				this.Top = currentScreen.WorkingArea.Top;
+				this.SizeGripStyle = SizeGripStyle.Show;
+				this.FormBorderStyle = FormBorderStyle.Sizable;
+			}
+			if (this.Bottom > currentScreen.WorkingArea.Bottom)
+			{
+				this.Top = currentScreen.WorkingArea.Bottom - this.Height;
+				if (this.Top < currentScreen.WorkingArea.Top)
+				{
+					this.Top = currentScreen.WorkingArea.Top;
+					this.SizeGripStyle = SizeGripStyle.Show;
+					this.FormBorderStyle = FormBorderStyle.Sizable;
+				}
+			}
+		}
+		private int ScalePixelValue(int value)
+		{
+			// LogicalToDeviceUnits requires a Size or Point object.
+			// We create a Size with the value in the width, use the method, and return the scaled Width.
+			return this.LogicalToDeviceUnits(new System.Drawing.Size(value, 0)).Width;
 		}
 
 		// AI
@@ -421,11 +460,6 @@ namespace Crossword_Filler
 				MessageBox.Show("Preprocessing failed: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 			}
 		}
-		private int ScalePixelValue(int value)
-		{
-			// LogicalToDeviceUnits requires a Size or Point object.
-			return this.LogicalToDeviceUnits(new Size(value, 0)).Width;
-		}
 		private void ProcessedImageForm(System.Drawing.Image processedImage, string title, int fmNo)
 		{
 			if (processedImage == null) return;
@@ -433,11 +467,14 @@ namespace Crossword_Filler
 			Size scaledSize = this.LogicalToDeviceUnits(originalSize);
 			int width = scaledSize.Width;
 			int height = scaledSize.Height;
+
+			// int width = ScalePixelValue(processedImage.Width);
+			// int height = ScalePixelValue(processedImage.Height);
 			RichTextBox rtb = TbRichTextAcrossClues.BackColor == rtbSelected ? TbRichTextAcrossClues : TbRichTextDownClues;
 			string direction = TbRichTextAcrossClues.BackColor == rtbSelected ? "Across" : "Down";
 			int x = this.Left + rtb.Left;
 			x = direction == "Across" ? x + ScalePixelValue(190) : x - ScalePixelValue(350);
-			int y = this.Top + rtb.Top + LoadSVG.ScaleDPIPixel(80);
+			int y = this.Top + rtb.Top + ScalePixelValue(80);
 			Form processedForm = new Form
 			{
 				FormBorderStyle = FormBorderStyle.FixedDialog,
@@ -456,7 +493,7 @@ namespace Crossword_Filler
 			};
 			PbProcessed.Click += ProcessingForm_Click;
 			processedForm.Controls.Add(PbProcessed);
-			processedForm.AutoScaleMode = AutoScaleMode.Dpi;
+			//processedForm.AutoScaleMode = AutoScaleMode.Dpi;
 			processedForm.Width = PbProcessed.Width + ScalePixelValue(40);
 			processedForm.Height = ScalePixelValue(250);
 			processedForm.Text = $"{direction}: {title} - {width}x{height}";
@@ -466,7 +503,7 @@ namespace Crossword_Filler
 			string fmIndex = "0";
 			if (title == "Original")
 			{
-				processedForm.Location = new Point(x - 10 * this.DeviceDpi / 96, y - 55 * this.DeviceDpi / 96);
+				processedForm.Location = new Point(x - ScalePixelValue(10), y - ScalePixelValue(55) * this.DeviceDpi / 96);
 				processedForm.Text = processedForm.Text + " #0";
 				//processedForm.FormClosed += (s, args) => processedImageData.Remove(((Form)s).Text[0].ToString() + "0");
 			}
@@ -1413,7 +1450,7 @@ namespace Crossword_Filler
 			{
 				OCRText = OCRText.Replace("\n", "\r\n\u200B");
 				System.Drawing.Font defaultFont = rtb.Font;
-				int maxWidth = rtb.Width - LoadSVG.ScaleDPIPixel(20);
+				int maxWidth = rtb.Width - ScalePixelValue(20);
 				// Font font = new Font("Arial", 10, System.Drawing.FontStyle.Regular);
 				//int maxWidth = ScalePixelValue(195);
 				rtb.Text = OCRWordWrapListSpacing(OCRText, maxWidth, defaultFont);
@@ -1515,13 +1552,9 @@ namespace Crossword_Filler
 			mainForm.TbRichTextAcrossClues.Visible = true;
 			mainForm.TbRichTextDownClues.Visible = true;
 			imageForm.newCluesLoaded = true;
-			this.Left = mainForm.Right - this.Width - 420;
-			Screen currentScreen = Screen.FromControl(this);
-			if (this.Left < currentScreen.WorkingArea.Left)
-			{
-				this.Left = currentScreen.WorkingArea.Left;
-			}
-			imageForm.Left = mainForm.Right - this.Width - 600 * this.DeviceDpi / 96;
+			this.Left = mainForm.Right - this.Width - ScalePixelValue(420);
+			imageForm.Left = mainForm.Right - this.Width - ScalePixelValue(600);
+			FormEdgeControl();
 			// this.Close();
 		}
 
@@ -1632,31 +1665,32 @@ namespace Crossword_Filler
 		// Info
 		private void BtnInfo1_Click(object sender, EventArgs e)
 		{
-			string message = "Fully check OCR against the raw. Repeat as necessary. " +
-							"Use OCR PSM options to reduce errors. Then try Pre-Processing. " +
-							"Start with Scaling and Sharpening. " +
-							"Once largely optimised proceed to manual correction. " +
-							"Add Word lengths if scan has none. Only add after all the corrections. " +
-							"When all is corect proceed to Format for final layout";
+			string message = "* Fully check OCR against the raw. Repeat as necessary. " +Environment.NewLine+
+							"* Use OCR PSM options to reduce errors. Then try Pre-Processing. " + Environment.NewLine +
+							"* Start with Scaling and Sharpening. " + Environment.NewLine +
+							"* Once largely optimised proceed to manual correction. " + Environment.NewLine +
+							"* Add Word lengths if scan has none. Only add after all the corrections. " + Environment.NewLine +
+							"* When all is corect proceed to Format for final layout";
 			InfoForms(message, "Overview");
 		}
 		private void BtnInfo2_Click(object sender, EventArgs e)
 		{
-			string message = "Word errors will show joined up words. Re-check after edits. " +
-							"Clue errors will show Clue Numbers not detected by the OCR. " +
-							"Manually edit. Add number, newline etc. It will then show Bracket Errors. " +
-							"LF Error will show incorrect LF detection and may mean Bracket Errors. " +
-							"Can remove LF with Show/Remove. Re-check and re-edit. " +
-							"Click Format for the final layout.";
+			string message = "* Word errors will show joined up words. Re-check after edits. " + Environment.NewLine +
+							"* Clue errors will show Clue Numbers not detected by the OCR. " + Environment.NewLine +
+							"* Manually edit. Add number, newline etc. It will then show Bracket Errors. " + Environment.NewLine +
+							"* LF Error will show incorrect LF detection and may mean Bracket Errors. " + Environment.NewLine +
+							"* Can remove LF with Show/Remove. Re-check and re-edit. " + Environment.NewLine +
+							"* Click Format for the final layout.";
 			InfoForms(message, "Manual editing");
 		}
 		private void BtnInfo4_Click(object sender, EventArgs e)
 		{
-			string message = "Start with PSM Options and also ' ( '  for poor paragraph detection. " +
-						"Then try the Pre-processing options. Can have up to 3 separate profiles. " +
-						"Can update each to fine-tune. Can switch between each. " +
-						"Original will show no pre-processing. Can still use PSM Mode. " +
-						"Once largely optimised proceed to manual correction. ";
+			string message = "* Start with Tesseract PSM Options and also ' ( '  for poor paragraph detection. " + Environment.NewLine +
+						"* Win OCR uses '(' as delimiter. May be better than Tesseract" + Environment.NewLine+
+						"* Then try the Pre-processing options. Can have up to 3 separate profiles. " + Environment.NewLine +
+						"* Can update each to fine-tune. Can switch between each. " + Environment.NewLine +
+						"* Original will show no pre-processing. Can still use PSM Mode. " + Environment.NewLine +
+						"* Once largely optimised proceed to manual correction. +Environment.NewLine";
 			InfoForms(message, "OCR and Pre-processing");
 		}
 		private void BtnInfo5_Click(object sender, EventArgs e)
@@ -1675,8 +1709,8 @@ namespace Crossword_Filler
 		}
 		private void InfoForms(string message, string title)
 		{
-			int formWidth = LoadSVG.ScaleDPIPixel(200);
-			int formHeight = LoadSVG.ScaleDPIPixel(220);
+			int formWidth = ScalePixelValue(350);
+			int formHeight = ScalePixelValue(220);
 			int x = this.Location.X + (this.Width - formWidth) / 2;
 			int y = this.Location.Y + (this.Height - formHeight) / 2;
 			var infoForm = new Form
@@ -1687,6 +1721,7 @@ namespace Crossword_Filler
 				MinimizeBox = false,
 				MaximizeBox = false,
 				AutoScaleMode = AutoScaleMode.Dpi,
+				//AutoSize=;
 				StartPosition = FormStartPosition.Manual,
 				Location = new System.Drawing.Point(x, y),
 			};
