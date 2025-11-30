@@ -58,6 +58,7 @@ namespace Crossword_Filler
 		public PictureBox pictureBoxNewCW;
 		private TableLayoutPanel tableLayoutPanel1;
 		private bool newImage;
+		private bool startupDPI;
 
 		public ImageDisplayForm(Form1 form1)
 		{
@@ -77,17 +78,16 @@ namespace Crossword_Filler
 		}
 		private void ImageDisplayForm_Load(object sender, EventArgs e)
 		{
-			// canvas = new Bitmap(PictureBoxOCRClues.Width, PictureBoxOCRClues.Height);
-			// PictureBoxOCRClues.Image = canvas;
-			scaleFactor = (float)this.DeviceDpi / 96f;
-
+			// scaleFactor = (float)this.DeviceDpi / 96f;
 			this.StartPosition = FormStartPosition.Manual; // Center this form relative to the main form
 			this.Left = mainForm.Right - ScalePixelValue(400);
 			this.Top = mainForm.Top + ScalePixelValue(20);
-			pictureBoxNewCW.SendToBack();
+			this.BackColor = Color.LightGray;
 			PositionControls();
-			label6.BringToFront();
+			pictureBoxNewCW.Visible=false;
+			label6.Text = "Click File, Clipboard or Screen";
 			label6.Left = (this.Width - label6.Width) / 2;
+			label6.Visible=true;
 		}
 
 		private void InitializeComponent()
@@ -223,6 +223,7 @@ namespace Crossword_Filler
 			// 
 			// trackBar1
 			// 
+			trackBar1.AutoSize = false;
 			trackBar1.BackColor = SystemColors.ActiveCaption;
 			trackBar1.Location = new Point(9, 7);
 			trackBar1.Maximum = 255;
@@ -430,13 +431,15 @@ namespace Crossword_Filler
 			// pictureBoxNewCW
 			// 
 			pictureBoxNewCW.BorderStyle = BorderStyle.FixedSingle;
-			pictureBoxNewCW.Dock = DockStyle.Fill;
+			pictureBoxNewCW.Dock = DockStyle.Top;
 			pictureBoxNewCW.Location = new Point(0, 0);
+			pictureBoxNewCW.Margin = new Padding(3, 0, 3, 0);
 			pictureBoxNewCW.Name = "pictureBoxNewCW";
 			pictureBoxNewCW.Size = new Size(742, 522);
 			pictureBoxNewCW.SizeMode = PictureBoxSizeMode.CenterImage;
 			pictureBoxNewCW.TabIndex = 0;
 			pictureBoxNewCW.TabStop = false;
+			pictureBoxNewCW.Visible = false;
 			// 
 			// tableLayoutPanel1
 			// 
@@ -459,9 +462,9 @@ namespace Crossword_Filler
 			AutoScaleMode = AutoScaleMode.Dpi;
 			AutoSizeMode = AutoSizeMode.GrowAndShrink;
 			ClientSize = new Size(742, 522);
+			Controls.Add(label6);
 			Controls.Add(tableLayoutPanel1);
 			Controls.Add(pictureBoxNewCW);
-			Controls.Add(label6);
 			FormBorderStyle = FormBorderStyle.FixedSingle;
 			MaximizeBox = false;
 			Name = "ImageDisplayForm";
@@ -488,8 +491,10 @@ namespace Crossword_Filler
 		}
 		private void ImageDisplayForm_SizeChanged(object sender, EventArgs e)
 		{
-			if (newImage)
+			if (newImage) return;
+			if (startupDPI == false) //startup DPI change
 			{
+				startupDPI = true;
 				return;
 			}
 			PositionControls();
@@ -502,15 +507,17 @@ namespace Crossword_Filler
 		{
 			newImage = true;
 			int panelW = BtnAddCW.Left + BtnAddCW.Width;
-			int fmWidth = Math.Max(pictureBoxNewCW.Width, panelW);// + ScalePixelValue(20);
-			int fmHeight = panel3.Height + pictureBoxNewCW.Height; // + ScalePixelValue(20); //125 Original
+			int fmWidth = Math.Max(pictureBoxNewCW.Width, panelW+ScalePixelValue(20));
+			int fmHeight = panel3.Height + pictureBoxNewCW.Height + ScalePixelValue(10); //125 Original
 			this.ClientSize = new Size(fmWidth, fmHeight);
 			int pbX = (this.ClientSize.Width - pictureBoxNewCW.Width) / 2;
-			pictureBoxNewCW.Location = new Point(pbX, 0);
+			pictureBoxNewCW.Location = new Point(pbX, -10);
 			FormEdgeControl();
-			pictureBoxNewCW.BringToFront();
-			label6.SendToBack();
-			this.BackColor = Color.LightGray;
+			pictureBoxNewCW.Visible=true;
+			label6.Visible=false;
+			trackBar1.Height = ScalePixelValue(45);
+			label7.Top = trackBar1.Bottom- ScalePixelValue(20);
+			label8.Top = trackBar1.Bottom - ScalePixelValue(20);
 			newImage = false;
 		}
 		private void FormEdgeControl()
@@ -547,7 +554,8 @@ namespace Crossword_Filler
 		}
 		private int ScalePixelValue(int value)
 		{
-			return this.LogicalToDeviceUnits(new Size(value, 0)).Width;
+			float scale = this.DeviceDpi / 96f;
+			return (int)(value * scale);
 		}
 
 		private void BtnNew_Click(object sender, EventArgs e)  // File import

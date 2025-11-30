@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
@@ -20,8 +21,42 @@ namespace Crossword_Filler
 			LoadCsvData();
 			PopulateComboBox();
 			this.FormBorderStyle = FormBorderStyle.FixedSingle;
-		}
+			LbClueSelect.Dock = DockStyle.None;
+			//LbClueSelect.Anchor = AnchorStyles.Top;
+			//LbClueSelect.Anchor = AnchorStyles.Left;
+			//LbClueSelect.Anchor = AnchorStyles.Right;
+			//this.tableLayoutPanel2.DpiChangedAfterParent += new System.EventHandler(this.Control_DpiChangedRefreshLayout);
+			//this.LbClueSelect.DpiChangedAfterParent += new System.EventHandler(this.Control_DpiChangedRefreshLayout);
 
+		}
+		private void Control_DpiChangedRefreshLayout(object sender, EventArgs e)
+		{
+			int closeButtonBottom = BtnClose.PointToScreen(new Point(0, BtnClose.Height)).Y;
+			// Calculate the target height for the ListBox so its bottom matches the button's bottom
+			// We need the ListBox's current screen location to figure out how tall it needs to be.
+			Point listBoxScreenTop = LbClueSelect.PointToScreen(Point.Empty);
+			// The new required height in pixels
+			int newListBoxHeight = closeButtonBottom - listBoxScreenTop.Y;
+			// Apply the new height to the ListBox
+			if (LbClueSelect.Height != newListBoxHeight)
+			{
+				LbClueSelect.Height = newListBoxHeight;
+				// Because we manually changed size outside of TLP logic, 
+				// force the parent TLP to re-layout just in case margins were affected.
+				tableLayoutPanel2.PerformLayout();
+			}
+		}
+		private void CluesReference_DpiChangedAfterParent(object sender, EventArgs e)
+		{
+
+		}
+		private void CluesReference_Load(object sender, EventArgs e)
+		{
+
+		}
+		private void CluesReference_SizeChanged(object sender, EventArgs e)
+		{
+		}
 		private void LoadCsvData()
 		{
 			if (!System.IO.File.Exists(csvFilePath))
@@ -173,16 +208,6 @@ namespace Crossword_Filler
 			Close();
 		}
 
-		private void CluesReference_Load(object sender, EventArgs e)
-		{
 
-		}
-
-		private void CluesReference_SizeChanged(object sender, EventArgs e)
-		{
-			this.Refresh();
-			//this.Close();
-			//this.Load;
-		}
 	}
 }

@@ -155,7 +155,7 @@
 			// PictureBoxClues
 			// 
 			PictureBoxClues.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-			PictureBoxClues.Location = new System.Drawing.Point(797, 44);
+			PictureBoxClues.Location = new System.Drawing.Point(797, 50);
 			PictureBoxClues.Margin = new System.Windows.Forms.Padding(0);
 			PictureBoxClues.Name = "PictureBoxClues";
 			PictureBoxClues.Size = new System.Drawing.Size(358, 432);
@@ -663,7 +663,7 @@
 			// TbRichTextDownClues
 			// 
 			TbRichTextDownClues.BorderStyle = System.Windows.Forms.BorderStyle.None;
-			TbRichTextDownClues.Location = new System.Drawing.Point(979, 44);
+			TbRichTextDownClues.Location = new System.Drawing.Point(979, 50);
 			TbRichTextDownClues.Margin = new System.Windows.Forms.Padding(0);
 			TbRichTextDownClues.Name = "TbRichTextDownClues";
 			TbRichTextDownClues.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.Vertical;
@@ -674,7 +674,7 @@
 			// TbRichTextAcrossClues
 			// 
 			TbRichTextAcrossClues.BorderStyle = System.Windows.Forms.BorderStyle.None;
-			TbRichTextAcrossClues.Location = new System.Drawing.Point(794, 44);
+			TbRichTextAcrossClues.Location = new System.Drawing.Point(794, 50);
 			TbRichTextAcrossClues.Margin = new System.Windows.Forms.Padding(0);
 			TbRichTextAcrossClues.Name = "TbRichTextAcrossClues";
 			TbRichTextAcrossClues.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.Vertical;
@@ -689,7 +689,7 @@
 			label13.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
 			label13.Location = new System.Drawing.Point(977, 27);
 			label13.Name = "label13";
-			label13.Size = new System.Drawing.Size(180, 16);
+			label13.Size = new System.Drawing.Size(180, 18);
 			label13.TabIndex = 65;
 			label13.Text = "DOWN";
 			label13.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -702,7 +702,7 @@
 			label14.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
 			label14.Location = new System.Drawing.Point(792, 27);
 			label14.Name = "label14";
-			label14.Size = new System.Drawing.Size(180, 16);
+			label14.Size = new System.Drawing.Size(180, 18);
 			label14.TabIndex = 65;
 			label14.Text = "ACROSS";
 			label14.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;

@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection.Emit;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 using Label = System.Windows.Forms.Label;
 
 namespace Crossword_Filler
@@ -28,8 +29,8 @@ namespace Crossword_Filler
 		private System.Windows.Forms.Button BtnMissing;
 		private System.Windows.Forms.Button BtnReset;
 		private System.Windows.Forms.Button BtnEnterSoln;
-		public RadioButton RadioAcross;
-		public RadioButton RadioDown;
+		public System.Windows.Forms.RadioButton RadioAcross;
+		public System.Windows.Forms.RadioButton RadioDown;
 		public System.Windows.Forms.TextBox TbSolution;
 		private Dictionary<string, List<string>> dataRecords = new Dictionary<string, List<string>>();
 		public System.Windows.Forms.Label labWordLen;
@@ -52,17 +53,20 @@ namespace Crossword_Filler
 		private Button BtnHint;
 		private System.Windows.Forms.Label label14;
 		private System.Windows.Forms.Label label5;
-		private GroupBox groupBox1;
+		private System.Windows.Forms.GroupBox groupBox1;
 		private int posSoln;
 		private int posGuess;
 		private int posClueGuess;
 		public TextBox tbWordLengths;
 		private TableLayoutPanel tableLayoutPanel1;
+		private TableLayoutPanel tableLayoutPanel2;
 		private float scaleFactor;
+		private bool _isAdjustingLayout = false;
 
 		public ClueExplorer(Form1 form1)
 		{
 			InitializeComponent();
+			//this.DpiChangedAfterParent += ClueExplorer_DpiChangedAfterParent;
 			this.AutoScaleMode = AutoScaleMode.Dpi;
 			scaleFactor = this.DeviceDpi / 96.0f;
 			mainForm = form1; // Assign the reference to the main form
@@ -70,6 +74,7 @@ namespace Crossword_Filler
 			this.FormClosing += ClueExplorer_FormClosing;
 			dgv3 = mainForm.dataGridView1;
 		}
+
 
 		private void InitializeComponent()
 		{
@@ -86,8 +91,8 @@ namespace Crossword_Filler
 			BtnAI = new Button();
 			BtnReset = new Button();
 			BtnEnterSoln = new Button();
-			RadioAcross = new RadioButton();
-			RadioDown = new RadioButton();
+			RadioAcross = new System.Windows.Forms.RadioButton();
+			RadioDown = new System.Windows.Forms.RadioButton();
 			TbClueNo = new TextBox();
 			label1 = new Label();
 			label2 = new Label();
@@ -109,11 +114,13 @@ namespace Crossword_Filler
 			BtnClueCopy = new Button();
 			label14 = new Label();
 			label5 = new Label();
-			groupBox1 = new GroupBox();
+			groupBox1 = new System.Windows.Forms.GroupBox();
 			tbWordLengths = new TextBox();
 			tableLayoutPanel1 = new TableLayoutPanel();
+			tableLayoutPanel2 = new TableLayoutPanel();
 			groupBox1.SuspendLayout();
 			tableLayoutPanel1.SuspendLayout();
+			tableLayoutPanel2.SuspendLayout();
 			SuspendLayout();
 			// 
 			// TbClueExplore
@@ -245,9 +252,11 @@ namespace Crossword_Filler
 			// 
 			RadioAcross.AutoSize = true;
 			RadioAcross.Checked = true;
-			RadioAcross.Location = new Point(195, 4);
+			RadioAcross.Dock = DockStyle.Right;
+			RadioAcross.Location = new Point(208, 6);
+			RadioAcross.Margin = new Padding(0, 6, 3, 0);
 			RadioAcross.Name = "RadioAcross";
-			RadioAcross.Size = new Size(69, 19);
+			RadioAcross.Size = new Size(69, 26);
 			RadioAcross.TabIndex = 12;
 			RadioAcross.TabStop = true;
 			RadioAcross.Text = "ACROSS";
@@ -257,9 +266,11 @@ namespace Crossword_Filler
 			// RadioDown
 			// 
 			RadioDown.AutoSize = true;
-			RadioDown.Location = new Point(270, 4);
+			RadioDown.Dock = DockStyle.Right;
+			RadioDown.Location = new Point(280, 6);
+			RadioDown.Margin = new Padding(0, 6, 3, 0);
 			RadioDown.Name = "RadioDown";
-			RadioDown.Size = new Size(62, 19);
+			RadioDown.Size = new Size(62, 26);
 			RadioDown.TabIndex = 13;
 			RadioDown.TabStop = true;
 			RadioDown.Text = "DOWN";
@@ -270,7 +281,8 @@ namespace Crossword_Filler
 			// 
 			TbClueNo.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
 			TbClueNo.ForeColor = Color.Red;
-			TbClueNo.Location = new Point(51, 3);
+			TbClueNo.Location = new Point(62, 3);
+			TbClueNo.Margin = new Padding(3, 3, 0, 3);
 			TbClueNo.Name = "TbClueNo";
 			TbClueNo.Size = new Size(44, 26);
 			TbClueNo.TabIndex = 14;
@@ -294,11 +306,14 @@ namespace Crossword_Filler
 			// 
 			// label3
 			// 
-			label3.Location = new Point(6, 3);
+			label3.AutoSize = true;
+			label3.Dock = DockStyle.Left;
+			label3.Location = new Point(3, 0);
 			label3.Name = "label3";
-			label3.Size = new Size(42, 32);
+			label3.Size = new Size(53, 32);
 			label3.TabIndex = 17;
 			label3.Text = "Clue No.";
+			label3.TextAlign = ContentAlignment.MiddleLeft;
 			// 
 			// label4
 			// 
@@ -321,20 +336,28 @@ namespace Crossword_Filler
 			// 
 			// labWordLen
 			// 
-			labWordLen.Location = new Point(343, 5);
+			labWordLen.AutoSize = true;
+			labWordLen.Dock = DockStyle.Right;
+			labWordLen.Location = new Point(351, 0);
+			labWordLen.Margin = new Padding(6, 0, 0, 0);
 			labWordLen.Name = "labWordLen";
-			labWordLen.Size = new Size(53, 18);
+			labWordLen.Size = new Size(44, 32);
 			labWordLen.TabIndex = 31;
 			labWordLen.Text = "Words:";
+			labWordLen.TextAlign = ContentAlignment.MiddleRight;
 			// 
 			// label11
 			// 
+			label11.AutoSize = true;
+			label11.Dock = DockStyle.Left;
 			label11.Font = new Font("Segoe UI", 9F, FontStyle.Italic, GraphicsUnit.Point, 0);
-			label11.Location = new Point(97, 8);
+			label11.Location = new Point(106, 0);
+			label11.Margin = new Padding(0, 0, 12, 0);
 			label11.Name = "label11";
-			label11.Size = new Size(90, 15);
+			label11.Size = new Size(90, 32);
 			label11.TabIndex = 32;
 			label11.Text = "Click a Clue No.";
+			label11.TextAlign = ContentAlignment.MiddleLeft;
 			// 
 			// TbCurSoln
 			// 
@@ -478,9 +501,10 @@ namespace Crossword_Filler
 			// 
 			// tbWordLengths
 			// 
+			tbWordLengths.Dock = DockStyle.Left;
 			tbWordLengths.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
 			tbWordLengths.ForeColor = Color.Red;
-			tbWordLengths.Location = new Point(389, 3);
+			tbWordLengths.Location = new Point(398, 3);
 			tbWordLengths.Name = "tbWordLengths";
 			tbWordLengths.Size = new Size(44, 25);
 			tbWordLengths.TabIndex = 50;
@@ -511,31 +535,51 @@ namespace Crossword_Filler
 			tableLayoutPanel1.Size = new Size(483, 75);
 			tableLayoutPanel1.TabIndex = 51;
 			// 
+			// tableLayoutPanel2
+			// 
+			tableLayoutPanel2.AutoSize = true;
+			tableLayoutPanel2.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+			tableLayoutPanel2.ColumnCount = 7;
+			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle());
+			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle());
+			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle());
+			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle());
+			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle());
+			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle());
+			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle());
+			tableLayoutPanel2.Controls.Add(label3, 0, 0);
+			tableLayoutPanel2.Controls.Add(TbClueNo, 1, 0);
+			tableLayoutPanel2.Controls.Add(tbWordLengths, 6, 0);
+			tableLayoutPanel2.Controls.Add(label11, 2, 0);
+			tableLayoutPanel2.Controls.Add(RadioAcross, 3, 0);
+			tableLayoutPanel2.Controls.Add(RadioDown, 4, 0);
+			tableLayoutPanel2.Controls.Add(labWordLen, 5, 0);
+			tableLayoutPanel2.Location = new Point(0, 0);
+			tableLayoutPanel2.Name = "tableLayoutPanel2";
+			tableLayoutPanel2.RowCount = 1;
+			tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+			tableLayoutPanel2.Size = new Size(445, 32);
+			tableLayoutPanel2.TabIndex = 52;
+			// 
 			// ClueExplorer
 			// 
 			AutoScaleDimensions = new SizeF(96F, 96F);
 			AutoScaleMode = AutoScaleMode.Dpi;
-			ClientSize = new Size(492, 305);
+			ClientSize = new Size(494, 305);
+			Controls.Add(tableLayoutPanel2);
 			Controls.Add(tableLayoutPanel1);
-			Controls.Add(tbWordLengths);
 			Controls.Add(groupBox1);
 			Controls.Add(label12);
 			Controls.Add(label10);
 			Controls.Add(TbColNo);
 			Controls.Add(TbRowNo);
 			Controls.Add(TbCurSoln);
-			Controls.Add(label11);
-			Controls.Add(labWordLen);
-			Controls.Add(TbClueNo);
-			Controls.Add(RadioDown);
-			Controls.Add(RadioAcross);
 			Controls.Add(BtnEnterSoln);
 			Controls.Add(BtnReset);
 			Controls.Add(BtnSet);
 			Controls.Add(TbSolution);
 			Controls.Add(label4);
 			Controls.Add(label2);
-			Controls.Add(label3);
 			FormBorderStyle = FormBorderStyle.FixedSingle;
 			MaximizeBox = false;
 			MinimizeBox = false;
@@ -546,31 +590,62 @@ namespace Crossword_Filler
 			Text = "Clue Explorer";
 			FormClosing += ClueExplorer_FormClosing;
 			Load += ClueExplorer_Load;
+			DpiChanged += ClueExplorer_DpiChanged;
+			DpiChangedAfterParent += ClueExplorer_DpiChangedAfterParent_1;
 			groupBox1.ResumeLayout(false);
 			tableLayoutPanel1.ResumeLayout(false);
 			tableLayoutPanel1.PerformLayout();
+			tableLayoutPanel2.ResumeLayout(false);
+			tableLayoutPanel2.PerformLayout();
 			ResumeLayout(false);
 			PerformLayout();
 
 		}
 		private void ClueExplorer_Load(object sender, EventArgs e)
 		{
-			//AdjustControlsForDPI();
 			label12.SendToBack();
 			label14.SendToBack();
-			posSoln =label3.Bottom-4;
-			posGuess=label2.Bottom-5;
-			posClueGuess=label4.Bottom - 2;
+			posSoln = label3.Bottom;
+			posGuess = label2.Bottom - 5;
+			posClueGuess = label4.Bottom - 2;
 			FormEdgeControl();
 			AddTextBoxes(19, posSoln, "TbSoln");
 			AddTextBoxes(19, posGuess, "TbGuess");
 			AddTextBoxes(19, posClueGuess, "TbClueGuess");
+			tableLayoutPanel2.PerformLayout();
+			RadioAcross.AutoSize = true;
+			RadioDown.AutoSize = true;
+			RadioAcross.Dock = DockStyle.None;
+			RadioDown.Dock = DockStyle.None;
 		}
 		private int ScalePixelValue(int value)
 		{
 			// LogicalToDeviceUnits requires a Size or Point object.
 			// We create a Size with the value in the width, use the method, and return the scaled Width.
 			return this.LogicalToDeviceUnits(new Size(value, 0)).Width;
+		}
+		private void ClueExplorer_DpiChanged(object sender, DpiChangedEventArgs e)
+		{
+			if (_isAdjustingLayout) return;
+			_isAdjustingLayout = true;
+
+			try
+			{
+				tableLayoutPanel2.PerformLayout();
+			}
+			finally
+			{
+				_isAdjustingLayout = false;
+			}
+		}
+
+		private void ClueExplorer_DpiChangedAfterParent_1(object sender, EventArgs e)
+		{
+
+		}
+		private void ClueExplorer_DpiChangedAfterParent(object sender, EventArgs e)
+		{
+
 		}
 		private void FormEdgeControl()
 		{
@@ -674,10 +749,10 @@ namespace Crossword_Filler
 				DirectionChange("A");
 			}
 		}
-		private void DirectionChange (string direction)
+		private void DirectionChange(string direction)
 		{
 			mainForm.ClearDataGridBackColor();
-			string ans = mainForm.ReadCrossword(direction+"*", dgv3.CurrentCell.RowIndex, dgv3.CurrentCell.ColumnIndex, dgv3);
+			string ans = mainForm.ReadCrossword(direction + "*", dgv3.CurrentCell.RowIndex, dgv3.CurrentCell.ColumnIndex, dgv3);
 			string cText = mainForm.HighlightClueText(TbClueNo.Text, direction);
 			TbCurSoln.Text = ans;
 			TbSolution.Text = ans.Replace("_", "?");
@@ -1052,7 +1127,7 @@ namespace Crossword_Filler
 		{
 			string searchURL;
 			string wdSearch = LookUpWd();
-			if (wdSearch == "")	{return;}
+			if (wdSearch == "") { return; }
 			if (wdSearch.IndexOf(" ") > 0)
 			{
 				searchURL = "https://www.onelook.com/thesaurus/?s=" + wdSearch;
@@ -1070,7 +1145,7 @@ namespace Crossword_Filler
 		private void BtnSynonym_Click(object sender, EventArgs e)
 		{
 			string wdSearch = LookUpWd();
-			if (wdSearch == ""){return;}
+			if (wdSearch == "") { return; }
 			string searchURL = "https://www.thesaurus.com/browse/" + wdSearch;
 			Process.Start(new ProcessStartInfo
 			{
@@ -1081,7 +1156,7 @@ namespace Crossword_Filler
 		private void BtnMissing_Click(object sender, EventArgs e)
 		{
 			string wd = WordFromLetters("TbGuess");
-			if (wd == "" || wd.IndexOf("_") < 0){return;}
+			if (wd == "" || wd.IndexOf("_") < 0) { return; }
 			string searchURL = "https://www.crosswordsolver.org/solve/" + wd;
 			Process.Start(new ProcessStartInfo
 			{
@@ -1103,7 +1178,7 @@ namespace Crossword_Filler
 		private void BtnAI_Click(object sender, EventArgs e)
 		{
 			string soln = WordFromLetters("TbSoln");
-			if (soln.IndexOf("_") < 0){return;}
+			if (soln.IndexOf("_") < 0) { return; }
 			if (Application.OpenForms["GotoAI"] == null)
 			{
 				GotoAI gotoAIForm = new GotoAI();
@@ -1192,6 +1267,7 @@ namespace Crossword_Filler
 			clueRefenceForm.Left = this.Left + ScalePixelValue(50);
 			clueRefenceForm.Show();
 		}
+
 
 	}
 }

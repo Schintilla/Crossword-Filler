@@ -18,6 +18,8 @@ using Windows.Graphics.Imaging;
 using Windows.Media.Ocr;
 using Windows.Storage;
 using Windows.Storage.Streams;
+using System.ComponentModel;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using Color = System.Drawing.Color;
 using Point = System.Drawing.Point;
 
@@ -51,18 +53,29 @@ namespace Crossword_Filler
 		private PictureBox PbProcessed;
 		private Color rtbSelected;
 		private float scaleFactor;
+		private bool newDPI;
 		// private int ScaleValue;
 		private Dictionary<string, ProcessedImageData> processedImageData = new Dictionary<string, ProcessedImageData>();
+		private Dictionary<string, object> savedState;
 
 		//private bool showingLineFeeds;
 
 		public OCRClues(Form1 form1, ImageDisplayForm imageDisplayForm)
 		{
+			//this.AutoScaleMode = AutoScaleMode.None;
 			InitializeComponent();
 			this.AutoScaleMode = AutoScaleMode.Dpi;
+
+			// Prevent runtime-only initialization while Visual Studio Designer instantiates the form.
+			if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
+
+			// If you ever call the parameterless ctor at runtime, pass real references instead.
+			// InitializeRuntime(null, null);
+
 			SetupIPControls();
 			LoadDictionaries();
 			SetDpiAwareButtonIcons();
+
 			mainForm = form1;
 			imageForm = imageDisplayForm;
 			TbRichTextAcrossClues.WordWrap = true;
@@ -77,6 +90,13 @@ namespace Crossword_Filler
 		public OCRClues()
 		{
 			InitializeComponent();
+
+			// Prevent runtime-only initialization while Visual Studio Designer instantiates the form.
+			if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
+
+			// If you ever call the parameterless ctor at runtime, pass real references instead.
+			// InitializeRuntime(null, null);
+
 			SetupIPControls();
 			LoadDictionaries();
 			TbRichTextAcrossClues.WordWrap = true;
@@ -88,6 +108,7 @@ namespace Crossword_Filler
 			PictureBoxAcross.Paint += PictureBoxAcross_Paint;
 			PictureBoxDown.Paint += PictureBoxDown_Paint;
 		}
+
 		private void OCRClues_Load(object sender, EventArgs e)
 		{
 			ImageDisplayForm imageDisplayForm = System.Windows.Forms.Application.OpenForms.OfType<ImageDisplayForm>().FirstOrDefault();
@@ -96,14 +117,20 @@ namespace Crossword_Filler
 				MessageBox.Show("Load & Scan grid first to obtain Clue Nos", "Clue Numbers");
 				Close();
 			}
-			scaleFactor = this.DeviceDpi / 96f;
-			// ScaleValue(int value) => (int)(value * scaleFactor);
+			//scaleFactor = this.DeviceDpi / 96f;
 			rtbSelected = System.Drawing.Color.LightYellow;
 			FormEdgeControl();
 			activeProcessingForm = "0";
 			lastProcessedA = "0";
 			lastProcessedD = "0";
 			ClueNosParsing();
+			//float scaleFactor = DeviceDpi / 96f;
+			//this.Scale(new SizeF(scaleFactor, scaleFactor));
+			//BtnCheckAllErrors.PerformClick();
+			//tableLayoutPanel2.AutoSize = true;
+			//tableLayoutPanel2.AutoSizeMode = AutoSizeMode.GrowAndShrink; //
+			// tableLayoutPanel2.MaximumSize = new Size(ScalePixelValue(400), 0);
+			//tableLayoutPanel2.Anchor = AnchorStyles.Top | AnchorStyles.Left;
 		}
 		private void ClueNosParsing()
 		{
@@ -144,7 +171,7 @@ namespace Crossword_Filler
 		}
 		private void SetupIPControls()
 		{
-			TrackBar tb = trackScale;
+			System.Windows.Forms.TrackBar tb = trackScale;
 			tb.Minimum = 100;
 			tb.Maximum = 300;
 			tb.Value = 200;
@@ -182,7 +209,7 @@ namespace Crossword_Filler
 		private void SetDpiAwareButtonIcons()
 		{
 			//BtnInfo1
-			foreach (Button button in this.Controls.OfType<Button>())
+			foreach (System.Windows.Forms.Button button in this.Controls.OfType<System.Windows.Forms.Button>())
 			{
 				string resourceName = LoadSVG.GetButtonResourceName(button.Name.Substring(0, button.Name.Length - 1));
 				string svgString = LoadSVG.GetSvgStringFromResource(resourceName);
@@ -234,6 +261,115 @@ namespace Crossword_Filler
 			// LogicalToDeviceUnits requires a Size or Point object.
 			// We create a Size with the value in the width, use the method, and return the scaled Width.
 			return this.LogicalToDeviceUnits(new System.Drawing.Size(value, 0)).Width;
+		}
+
+		// Reload
+
+		protected override void OnDpiChanged(DpiChangedEventArgs e)
+		{
+			base.OnDpiChanged(e);
+
+			//savedState = CaptureState();
+			newDPI = true;
+			BeginInvoke(new Action(() =>
+			{
+				//this.Scale(new SizeF(scaleFactor, scaleFactor));
+				//scaleFactor = DeviceDpi / 96f;
+				//this.Scale(new SizeF(scaleFactor, scaleFactor));
+				//this.PerformLayout();
+				return;
+
+				// Remember owner
+				Form owner = this.Owner;
+				// Location of current modal form
+				Point loc = this.Location;
+				// Hide old form (don’t close yet)
+				this.Hide();
+				// Create new form (same signature as before)
+				OCRClues newForm = new OCRClues(mainForm, imageForm);
+				newForm.StartPosition = FormStartPosition.Manual;
+				newForm.Location = loc;
+				newForm.ApplyState(savedState);
+				//
+				//  *** IMPORTANT ***
+				//  Show the new form MODALLY again
+				//
+				newForm.Shown += (s, ev) =>
+				{
+					newForm.Activate();    // ensure focus after recreation
+				};
+
+				// Show as modal dialog again
+				newForm.ShowDialog(owner);
+				
+				// After modal dialog closes, close the old form
+				this.Close();
+			}));
+		}
+		private Dictionary<string, object> CaptureState()
+		{
+			var state = new Dictionary<string, object>();
+
+			foreach (Control ctl in this.Controls)
+				CaptureRecursive(ctl, state);
+
+			return state;
+			// which highlight, activeProcessingForm, lastProcessedA, lastProcessedD
+		}
+		private void CaptureRecursive(Control ctl, Dictionary<string, object> state)
+		{
+			if (ctl is System.Windows.Forms.TextBox tb)
+				state[ctl.Name] = tb.Text;
+
+			else if (ctl is RichTextBox rtb)
+				state[ctl.Name] = rtb.Text;
+
+			else if (ctl is CheckBox cb)
+				state[ctl.Name] = cb.Checked;
+
+			else if (ctl is System.Windows.Forms.ComboBox cmb)
+				state[ctl.Name] = cmb.SelectedIndex;
+
+			else if (ctl is NumericUpDown nud)
+				state[ctl.Name] = nud.Value;
+
+			// add more types if needed
+
+			foreach (Control child in ctl.Controls)
+				CaptureRecursive(child, state);
+		}
+		private void ApplyState(Dictionary<string, object> state)
+		{
+			if (state == null) return;
+			foreach (Control ctl in this.Controls)
+				ApplyStateRecursive(ctl, state);
+		}
+		private void ApplyStateRecursive(Control ctl, Dictionary<string, object> state)
+		{
+			if (state.TryGetValue(ctl.Name, out var value))
+			{
+				switch (ctl)
+				{
+					case System.Windows.Forms.TextBox tb:
+						tb.Text = (string)value;
+						break;
+					case RichTextBox rtb:
+						rtb.Text = (string)value;
+						break;
+					case CheckBox cb:
+						cb.Checked = (bool)value;
+						break;
+					case System.Windows.Forms.ComboBox cmb:
+						cmb.SelectedIndex = (int)value;
+						break;
+					case NumericUpDown nud:
+						nud.Value = (decimal)value;
+						break;
+				}
+			}
+
+			foreach (Control child in ctl.Controls)
+				ApplyStateRecursive(child, state);
 		}
 
 		// AI
@@ -492,6 +628,7 @@ namespace Crossword_Filler
 				Image = processedImage
 			};
 			PbProcessed.Click += ProcessingForm_Click;
+			PbProcessed.Width = processedImage.Width + ScalePixelValue(5);
 			processedForm.Controls.Add(PbProcessed);
 			//processedForm.AutoScaleMode = AutoScaleMode.Dpi;
 			processedForm.Width = PbProcessed.Width + ScalePixelValue(40);
@@ -1665,7 +1802,7 @@ namespace Crossword_Filler
 		// Info
 		private void BtnInfo1_Click(object sender, EventArgs e)
 		{
-			string message = "* Fully check OCR against the raw. Repeat as necessary. " +Environment.NewLine+
+			string message = "* Fully check OCR against the raw. Repeat as necessary. " + Environment.NewLine +
 							"* Use OCR PSM options to reduce errors. Then try Pre-Processing. " + Environment.NewLine +
 							"* Start with Scaling and Sharpening. " + Environment.NewLine +
 							"* Once largely optimised proceed to manual correction. " + Environment.NewLine +
@@ -1686,7 +1823,7 @@ namespace Crossword_Filler
 		private void BtnInfo4_Click(object sender, EventArgs e)
 		{
 			string message = "* Start with Tesseract PSM Options and also ' ( '  for poor paragraph detection. " + Environment.NewLine +
-						"* Win OCR uses '(' as delimiter. May be better than Tesseract" + Environment.NewLine+
+						"* Win OCR uses '(' as delimiter. May be better than Tesseract" + Environment.NewLine +
 						"* Then try the Pre-processing options. Can have up to 3 separate profiles. " + Environment.NewLine +
 						"* Can update each to fine-tune. Can switch between each. " + Environment.NewLine +
 						"* Original will show no pre-processing. Can still use PSM Mode. " + Environment.NewLine +
@@ -1841,6 +1978,11 @@ namespace Crossword_Filler
 		}
 
 		private void label3_Click(object sender, EventArgs e)
+		{
+
+		}
+
+		private void tableLayoutPanel2_Paint(object sender, PaintEventArgs e)
 		{
 
 		}
