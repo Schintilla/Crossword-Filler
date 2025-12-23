@@ -22,5 +22,472 @@ namespace Crossword_Filler.Properties {
                 return defaultInstance;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Black")]
+        public global::System.Drawing.Color Colour_Pen {
+            get {
+                return ((global::System.Drawing.Color)(this["Colour_Pen"]));
+            }
+            set {
+                this["Colour_Pen"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("LightGray")]
+        public global::System.Drawing.Color Colour_Pencil {
+            get {
+                return ((global::System.Drawing.Color)(this["Colour_Pencil"]));
+            }
+            set {
+                this["Colour_Pencil"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Red")]
+        public global::System.Drawing.Color Colour_ClueNumber {
+            get {
+                return ((global::System.Drawing.Color)(this["Colour_ClueNumber"]));
+            }
+            set {
+                this["Colour_ClueNumber"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Red")]
+        public global::System.Drawing.Color Colour_TickMark {
+            get {
+                return ((global::System.Drawing.Color)(this["Colour_TickMark"]));
+            }
+            set {
+                this["Colour_TickMark"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("1")]
+        public string LastCrossword {
+            get {
+                return ((string)(this["LastCrossword"]));
+            }
+            set {
+                this["LastCrossword"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string LastJSON {
+            get {
+                return ((string)(this["LastJSON"]));
+            }
+            set {
+                this["LastJSON"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        public global::System.Collections.Generic.List<string> RecentFiles {
+            get {
+                return ((global::System.Collections.Generic.List<string>)(this["RecentFiles"]));
+            }
+            set {
+                this["RecentFiles"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Gray")]
+        public global::System.Drawing.Color Colour_Separators {
+            get {
+                return ((global::System.Drawing.Color)(this["Colour_Separators"]));
+            }
+            set {
+                this["Colour_Separators"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("LightGreen")]
+        public global::System.Drawing.Color Colour_Highlight {
+            get {
+                return ((global::System.Drawing.Color)(this["Colour_Highlight"]));
+            }
+            set {
+                this["Colour_Highlight"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Yellow")]
+        public global::System.Drawing.Color Colour_Selection {
+            get {
+                return ((global::System.Drawing.Color)(this["Colour_Selection"]));
+            }
+            set {
+                this["Colour_Selection"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("LightGreen")]
+        public global::System.Drawing.Color Colour_ClueSolved {
+            get {
+                return ((global::System.Drawing.Color)(this["Colour_ClueSolved"]));
+            }
+            set {
+                this["Colour_ClueSolved"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Red")]
+        public global::System.Drawing.Color Colour_ClueSelected {
+            get {
+                return ((global::System.Drawing.Color)(this["Colour_ClueSelected"]));
+            }
+            set {
+                this["Colour_ClueSelected"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("12")]
+        public int FontLetterSize {
+            get {
+                return ((int)(this["FontLetterSize"]));
+            }
+            set {
+                this["FontLetterSize"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Arial, Bold. Cannot change")]
+        public string FontLetterFont {
+            get {
+                return ((string)(this["FontLetterFont"]));
+            }
+            set {
+                this["FontLetterFont"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Crossword")]
+        public string NewCrossword_Title {
+            get {
+                return ((string)(this["NewCrossword_Title"]));
+            }
+            set {
+                this["NewCrossword_Title"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("1.0")]
+        public string NewCrossword_Version {
+            get {
+                return ((string)(this["NewCrossword_Version"]));
+            }
+            set {
+                this["NewCrossword_Version"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string NewCrossword_Author {
+            get {
+                return ((string)(this["NewCrossword_Author"]));
+            }
+            set {
+                this["NewCrossword_Author"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2026")]
+        public string NewCrossword_Copyright {
+            get {
+                return ((string)(this["NewCrossword_Copyright"]));
+            }
+            set {
+                this["NewCrossword_Copyright"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("https://www.merriam-webster.com/dictionary/")]
+        public string LookUpURL_Dictionary {
+            get {
+                return ((string)(this["LookUpURL_Dictionary"]));
+            }
+            set {
+                this["LookUpURL_Dictionary"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("https://word.tips/unscramble/")]
+        public string LookUpURL_Anagram {
+            get {
+                return ((string)(this["LookUpURL_Anagram"]));
+            }
+            set {
+                this["LookUpURL_Anagram"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("https://www.thesaurus.com/browse/")]
+        public string LookUpURL_Synonyms {
+            get {
+                return ((string)(this["LookUpURL_Synonyms"]));
+            }
+            set {
+                this["LookUpURL_Synonyms"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("https://www.crosswordsolver.org/solve/")]
+        public string LookUpURL_MissingLetters {
+            get {
+                return ((string)(this["LookUpURL_MissingLetters"]));
+            }
+            set {
+                this["LookUpURL_MissingLetters"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("https://chatgpt.com/")]
+        public string AIAssist_ChatGPT {
+            get {
+                return ((string)(this["AIAssist_ChatGPT"]));
+            }
+            set {
+                this["AIAssist_ChatGPT"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("https://gemini.google.com/app")]
+        public string AIAssist_Gemini {
+            get {
+                return ((string)(this["AIAssist_Gemini"]));
+            }
+            set {
+                this["AIAssist_Gemini"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("https://poe.com/")]
+        public string AIAssist_Poe {
+            get {
+                return ((string)(this["AIAssist_Poe"]));
+            }
+            set {
+                this["AIAssist_Poe"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("https://www.perplexity.ai/")]
+        public string AIAssist_Perplexity {
+            get {
+                return ((string)(this["AIAssist_Perplexity"]));
+            }
+            set {
+                this["AIAssist_Perplexity"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string AIAssist_Other {
+            get {
+                return ((string)(this["AIAssist_Other"]));
+            }
+            set {
+                this["AIAssist_Other"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("M")]
+        public string ShortcutKey_Menu {
+            get {
+                return ((string)(this["ShortcutKey_Menu"]));
+            }
+            set {
+                this["ShortcutKey_Menu"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("S")]
+        public string ShortcutKey_Save {
+            get {
+                return ((string)(this["ShortcutKey_Save"]));
+            }
+            set {
+                this["ShortcutKey_Save"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("G")]
+        public string ShortcutKey_PencilPen {
+            get {
+                return ((string)(this["ShortcutKey_PencilPen"]));
+            }
+            set {
+                this["ShortcutKey_PencilPen"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("D")]
+        public string ShortcutKey_DownSeparator {
+            get {
+                return ((string)(this["ShortcutKey_DownSeparator"]));
+            }
+            set {
+                this["ShortcutKey_DownSeparator"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("A")]
+        public string ShortcutKey_AcrossSeparator {
+            get {
+                return ((string)(this["ShortcutKey_AcrossSeparator"]));
+            }
+            set {
+                this["ShortcutKey_AcrossSeparator"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("U")]
+        public string ShortcutKey_UpdateSolved {
+            get {
+                return ((string)(this["ShortcutKey_UpdateSolved"]));
+            }
+            set {
+                this["ShortcutKey_UpdateSolved"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("E")]
+        public string ShortcutKey_Explorer {
+            get {
+                return ((string)(this["ShortcutKey_Explorer"]));
+            }
+            set {
+                this["ShortcutKey_Explorer"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("SHIFT-Click on numbered square")]
+        public string ShortcutKey_EnterSolution {
+            get {
+                return ((string)(this["ShortcutKey_EnterSolution"]));
+            }
+            set {
+                this["ShortcutKey_EnterSolution"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("SHIFT-Click on number")]
+        public string ShortcutKey_AddTick {
+            get {
+                return ((string)(this["ShortcutKey_AddTick"]));
+            }
+            set {
+                this["ShortcutKey_AddTick"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Left Arrow")]
+        public string ShortcutKey_ScrollLeft {
+            get {
+                return ((string)(this["ShortcutKey_ScrollLeft"]));
+            }
+            set {
+                this["ShortcutKey_ScrollLeft"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Right Arrow")]
+        public string ShortcutKey_ScrollRight {
+            get {
+                return ((string)(this["ShortcutKey_ScrollRight"]));
+            }
+            set {
+                this["ShortcutKey_ScrollRight"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("https://www.onelook.com/thesaurus/?s=")]
+        public string LookUpURL_Thesaurus {
+            get {
+                return ((string)(this["LookUpURL_Thesaurus"]));
+            }
+            set {
+                this["LookUpURL_Thesaurus"] = value;
+            }
+        }
     }
 }

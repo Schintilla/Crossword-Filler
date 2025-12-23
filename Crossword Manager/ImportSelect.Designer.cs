@@ -438,6 +438,7 @@
 			StartPosition = System.Windows.Forms.FormStartPosition.Manual;
 			Text = "Import Options";
 			Load += ImportSelect_Load;
+			DpiChanged += ImportSelect_DpiChanged;
 			SizeChanged += ImportSelect_SizeChanged;
 			((System.ComponentModel.ISupportInitialize)PictureBoxClues).EndInit();
 			((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();

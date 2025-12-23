@@ -17,45 +17,14 @@ using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using static Crossword_Filler.ScreenResolutionChanger;
 using Application = System.Windows.Forms.Application;
+using Color = System.Drawing.Color;
 using Image = System.Drawing.Image;
 
 namespace Crossword_Filler
 {
 	public partial class Form1 : Form
 	{
-		// RTB Line Spacing constants and struct
-		private const int PFM_LINESPACING = 0x00000100;
-		private const int EM_SETPARAFORMAT = 1095;
-		private const int SCF_SELECTION = 1;
-		[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto, Pack = 1, Size = 72)]
-		private struct PARAFORMAT2
-		{
-			public int cbSize;
-			public uint dwMask;
-			public short wNumbering;
-			public ushort wReserved;
-			public int dxStartIndent;
-			public int dyStartIndent;
-			public int dxRightIndent;
-			public int dyRightIndent;
-			public int dyOutdent;
-			public short wAlignment;
-			public short wShadingWeight;
-			public short wShadingStyle;
-			public short wBorderSpace;
-			public short wBorderWidth;
-			public short wBorders;
-			public short wCustomFlags;
-			public int dyLineSpacing;
-			public short sStyle;
-			public byte bLineSpacingRule;
-			public byte bOutlineLevel;
-			public short wHeadingStyle;
-			public short wReserved2;
-			public int dxOffset;
-			public short wEffects;
-			public short wWidth;
-		}
+
 		// Define variables etc
 		private const int PFM_STARTINDENT = 0x00000001; // Add this constant
 		public PictureBox MyPictureBoxClues => PictureBoxClues;
@@ -81,6 +50,8 @@ namespace Crossword_Filler
 		private int fmWidth;
 		private bool sidePanelChange;
 		private float scaleFactor;
+		private bool closedDueToDpiChange;
+		private Color squareSelected;
 		public enum BorderSide
 		{
 			None = 0,
@@ -89,7 +60,7 @@ namespace Crossword_Filler
 		}
 		private readonly JsonSerializerOptions jsonOptions;
 		private List<string> recentFiles;
-		private UserSettings userSettings;
+		//private UserSettings userSettings;
 		// Define Arrays
 		public string[,] clueNo;
 		private Dictionary<Tuple<int, int>, List<BorderSide>> cellsWithBorders = new Dictionary<Tuple<int, int>, List<BorderSide>>();
@@ -100,7 +71,6 @@ namespace Crossword_Filler
 		public Form1(string[] args)
 		{
 			InitializeComponent();
-			userSettings = SettingsManager.LoadSettings();
 
 			this.AutoScaleMode = AutoScaleMode.Dpi;
 			this.KeyPreview = true;
@@ -118,10 +88,8 @@ namespace Crossword_Filler
 				PropertyNameCaseInsensitive = true,
 				Converters = { new CellOrIntListConverter(), new ClueConverter(), new CharArray2DConverter() }
 			};
-
-			// Wire/subscribe the trigger events += or -=
+			scaleFactor = this.DeviceDpi / 96f;
 			this.FormClosing += Form1_FormClosing; // Ensure this line is present
-
 			DataGridView dg = dataGridView1;
 			dg.EditingControlShowing += dataGridView1_EditingControlShowing;
 			dg.CellMouseDown += dataGridView1_CellMouseDown;
@@ -140,10 +108,8 @@ namespace Crossword_Filler
 		private void Form1_Load(object sender, EventArgs e)
 		{
 			initialDpi = this.DeviceDpi;
-			//scaleFactor = (float)this.DeviceDpi / 96f;
 			// MessageBox.Show($"Loaded Width: {this.Width}, Initial DPI: {initialDpi}");
 			fmWidth = this.Width;
-			//Form1_DpiChanged(this, new DpiChangedEventArgs(new Rectangle(), initialDpi, initialDpi));
 			SetDpiAwareMenuIcons();
 			SetDpiAwareButtonIcons();
 			ScratchpadSetup();
@@ -160,12 +126,14 @@ namespace Crossword_Filler
 
 			// Startup methods
 			// TbRichTextAcrossClues.SelectionCharOffset = -2;
+			Color pencilColour = Properties.Settings.Default.Colour_Pencil;
+			Color penColour = Properties.Settings.Default.Colour_Pen;
 			ticksDraw = true;
 			fileCWPathName = "";
-			tbCWNo.Text = userSettings.LastCrossword.ToString();
+			tbCWNo.Text=Properties.Settings.Default.LastCrossword.ToString();
 			if (string.IsNullOrWhiteSpace(filePathName))
 			{
-				fileCWPathName = userSettings.LastJSON.ToString();
+				fileCWPathName = Properties.Settings.Default.LastJSON.ToString();
 			}
 			else
 			{
@@ -173,7 +141,6 @@ namespace Crossword_Filler
 			}
 			LoadRecentFiles();
 			UpdateRecentFilesMenu();
-			//bool success = SetRichTextBoxLineSpacing(TbRichTextAcrossClues, 200);
 			if (fileCWPathName == "" || fileCWPathName.Contains("blank") || File.Exists(fileCWPathName) == false) //check for file exist
 			{
 				fileCWPathName = "blank";
@@ -272,10 +239,12 @@ namespace Crossword_Filler
 		{
 			// LogicalToDeviceUnits requires a Size or Point object.
 			// We create a Size with the value in the width, use the method, and return the scaled Width.
-			return this.LogicalToDeviceUnits(new System.Drawing.Size(value, 0)).Width;
+			//return this.LogicalToDeviceUnits(new System.Drawing.Size(value, 0)).Width;
+			return (int)(value * scaleFactor);
 		}
 		private void Form1_DpiChanged(object sender, DpiChangedEventArgs e)
 		{
+			scaleFactor = this.DeviceDpi / 96f;
 		}
 		private void Form1_SizeChanged(object sender, EventArgs e)
 		{
@@ -284,81 +253,15 @@ namespace Crossword_Filler
 				sidePanelChange = false;
 				return;
 			}
+			scaleFactor = this.DeviceDpi / 96f;
 			fmWidth = this.Width;
 			SetDpiAwareButtonIcons();
 			ScratchpadSetup();
 			ReLoad();
 		}
 
-		// RTB Line spacing
-		[DllImport("user32.dll", CharSet = CharSet.Auto)]
-		private static extern IntPtr SendMessage(IntPtr hWnd, int msg, int wParam, ref PARAFORMAT2 lParam);
-		private bool SetRichTextBoxLineSpacing(RichTextBox rtb, int lineSpacingTwips)
-		{
-			int structSize = Marshal.SizeOf(typeof(PARAFORMAT2));
-			PARAFORMAT2 fmt = new PARAFORMAT2();
-			//fmt.cbSize = structSize;
-			fmt.cbSize = Marshal.SizeOf(fmt);
-			fmt.dwMask = (uint)(PFM_LINESPACING | PFM_STARTINDENT);
-			//fmt.dwMask = (uint)PFM_LINESPACING;
-			fmt.dyLineSpacing = lineSpacingTwips;
-			fmt.bLineSpacingRule = 4; // Rule 4 means "exact spacing"
-			rtb.SelectAll();
-			IntPtr result = SendMessage(rtb.Handle, EM_SETPARAFORMAT, SCF_SELECTION, ref fmt);
-			System.Diagnostics.Debug.WriteLine($"SendMessage result: {result}");
-			return result != IntPtr.Zero; // Returns true if successful
-		}
-		private void LoadTextAndApplyRtfSpacing(RichTextBox rtb)
-		{
-			string plainTextContent = rtb.Text;
-			int lineSpacingTwips = 120;
-			// Use RTF control words to define the spacing.
-			// \sl200 is 200 twips spacing (10pt)
-			// \slmult0 means use exactly that height, not a multiple of 1.
-			//string rtfPrefix = $@"{\rtf1\ansi\ansicpg1252\deff0\nouicompat\deflang1033{{\fonttbl{{\f0\fnil\fcharset0 Segoe UI;}}}}\pard\f0\fs18\sl{lineSpacingTwips}\slmult0 ";
-			string rtfPrefix = String.Format(@"{{\rtf1\ansi\ansicpg1252\deff0\nouicompat\deflang1033{{\fonttbl{{\f0\fnil\fcharset0 Segoe UI;}}}}\pard\f0\fs18\sl{0}\slmult0 ", lineSpacingTwips);
-
-			string rtfSuffix = @"}";
-
-			// Replace newlines with the RTF paragraph break
-			string rtfContent = plainTextContent.Replace(Environment.NewLine, @"\par ");
-
-			// Combine everything and assign it
-			rtb.Rtf = rtfPrefix + rtfContent + rtfSuffix;
-
-			// Note: This method bypasses the need for the P/Invoke code entirely.
-		}
-		private void LoadTextAndApplySpacing(RichTextBox rtb, int newSpacing)
-		{
-			string newTextContent = rtb.Text;
-			// 1. Ensure the control is in RTF mode before manipulating formats
-			if (string.IsNullOrEmpty(rtb.Rtf))
-			{
-				rtb.Rtf = "{\\rtf1}";
-			}
-
-			// 2. Clear the existing content safely (preserves mode better than setting .Text = "")
-			//rtb.Clear();
-			rtb.Rtf = "";
-
-			// 3. Add the new plain text using AppendText (avoids reverting to plain text mode defaults)
-			rtb.AppendText(newTextContent);
-
-			// 4. Select all the newly added text
-			rtb.SelectAll();
-
-			// 5. Apply the specific line spacing (e.g., 200 twips for 9pt Segoe UI)
-			bool success = SetRichTextBoxLineSpacing(rtb, newSpacing);
-
-			if (!success)
-			{
-				System.Diagnostics.Debug.WriteLine("Warning: Failed to set line spacing.");
-			}
-
-			// 6. Deselect the text for user interaction
-			rtb.SelectionLength = 0;
-		}
-
+		
+	
 		// Setup	
 		private void CrosswordGridSetup(int rowCnt, int colCnt)
 		{
@@ -405,6 +308,7 @@ namespace Crossword_Filler
 			{
 				row.Height = rowHt;
 			}
+			float newSize = 12 * scaleFactor;
 			for (int i = 0; i < rowCnt; i++)
 			{
 				for (int j = 0; j < colCnt; j++)
@@ -412,7 +316,7 @@ namespace Crossword_Filler
 					DataGridViewCell cel = dg.Rows[i].Cells[j];
 					cel.Value = "";
 					cel.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
-					cel.Style.Font = new Font("Arial", 12, System.Drawing.FontStyle.Bold);
+					cel.Style.Font = new Font("Arial", newSize, System.Drawing.FontStyle.Bold);
 				}
 			}
 			dg.Size = new System.Drawing.Size(colCnt * colWid + 3, rowCnt * rowHt + 3);
@@ -485,7 +389,6 @@ namespace Crossword_Filler
 
 		private void Form1_KeyDown(object sender, KeyEventArgs e)
 		{
-			// Check for the Ctrl modifier and the 'A' key
 			if (e.Control && e.KeyCode == Keys.Left)
 			{
 				bPrev_Click_1(BtnPrev, EventArgs.Empty);
@@ -517,24 +420,12 @@ namespace Crossword_Filler
 			{
 				//gray text
 			}
-			else if (e.Control && e.KeyCode == Keys.R)
+			else if (e.Control && e.KeyCode == Keys.A)
 			{
-				//var displayChanger = new ScreenResolutionChanger();
-				//displayChanger.ChangeResolution(@"\\.\DISPLAY2", 1920, 1080); 
-				//string monitorKey = @"DEL41E789XMY83_1F_07E5_96^AC77D8EDF735A9F003A5C7B1682A9DE3";
-				//int dpi = 120;
-				//DisplayScaling.SetMonitorScale(monitorKey, dpi);
-				//DisplayScaling.RestartExplorerMinimized();
-				//MessageBox.Show($"{dpi} Scale applied. Explorer restarted.");
 				//across separator
 			}
-			else if (e.Control && e.KeyCode == Keys.T)
+			else if (e.Control && e.KeyCode == Keys.D)
 			{
-				//string monitorKey = @"DEL41E789XMY83_1F_07E5_96^AC77D8EDF735A9F003A5C7B1682A9DE3";
-				//int dpi = 100;
-				//DisplayScaling.SetMonitorScale(monitorKey, dpi);
-				//DisplayScaling.RestartExplorerMinimized();
-				//MessageBox.Show($"{dpi} Scale applied. Explorer restarted.");
 				//down separator
 			}
 			else if (e.Control && e.KeyCode == Keys.U)
@@ -565,15 +456,13 @@ namespace Crossword_Filler
 			if (e.KeyChar == (char)13)
 			{
 				e.Handled = true;
-				return; // Exit the method
+				return;
 			}
 			if (currentCell != null)
 			{
 				char upperChar = char.ToUpper(e.KeyChar);
-				// Check if the input is a letter or a space
 				if (char.IsLetter(upperChar))
 				{
-					// Set the cell value to the uppercase letter, overwriting the old value
 					currentCell.Value = upperChar.ToString();
 					if (RadioPencil.Checked == true)
 					{
@@ -583,13 +472,16 @@ namespace Crossword_Filler
 					{
 						currentCell.Style.ForeColor = System.Drawing.Color.Black;
 					}
+					//if (currentCell.Style.BackColor==Color.LightGreen)
+					//{
+					//	currentCell.Style.BackColor = Color.LightGreen;
+					//}
 					e.Handled = true; // Prevent further processing of the key press
 				}
 				else if (char.IsWhiteSpace(upperChar))
 				{
-					// Convert space to an empty string
 					currentCell.Value = string.Empty;
-					e.Handled = true; // Prevent further processing of the key press
+					e.Handled = true;
 				}
 				else
 				{
@@ -611,7 +503,8 @@ namespace Crossword_Filler
 			int colIndex = e.ColumnIndex;
 			if (cell.Style.BackColor != System.Drawing.Color.Black)
 			{
-				cell.Style.BackColor = System.Drawing.Color.Yellow;
+				Color squareSelected = Properties.Settings.Default.Colour_Selection;
+				cell.Style.BackColor = squareSelected;
 			}
 			TbWordLookUp.SelectedText = "";
 			string direction = "";
@@ -712,7 +605,8 @@ namespace Crossword_Filler
 				}
 				else if (cell.Selected)
 				{
-					using (var brush = new SolidBrush(System.Drawing.Color.Yellow))
+					Color squareSelected = Properties.Settings.Default.Colour_Selection;
+					using (var brush = new SolidBrush(squareSelected))
 						e.Graphics.FillRectangle(brush, e.CellBounds);
 				}
 				else if (cell.Style.BackColor == System.Drawing.Color.LightGreen)
@@ -780,9 +674,12 @@ namespace Crossword_Filler
 				string clueNumber = clueNo[e.RowIndex, e.ColumnIndex]; // Implement this method
 				if (!string.IsNullOrEmpty(clueNumber))
 				{
+					//int clueNoSize=Properties.Settings.Default
+					Color clueNoColour = Properties.Settings.Default.Colour_ClueNumber;
+					float newSize = 8 * scaleFactor;
 					clueNumber = clueNumber.Substring(0, 2).Trim();
-					using (Font font = new Font("Arial", 8, System.Drawing.FontStyle.Bold))
-					using (Brush brush = new SolidBrush(System.Drawing.Color.Red))
+					using (Font font = new Font("Arial", newSize, System.Drawing.FontStyle.Bold))
+					using (Brush brush = new SolidBrush(clueNoColour))
 					{
 						var location = new System.Drawing.Point(e.CellBounds.Left - 1, e.CellBounds.Top - 1);
 						e.Graphics.DrawString(clueNumber, font, brush, location);
@@ -803,8 +700,9 @@ namespace Crossword_Filler
 				// Paint thick borders
 				if (cellsWithBorders.ContainsKey(cellKey))
 				{
+					Color separatorColour = Properties.Settings.Default.Colour_Separators;
 					int penWidth = 7;
-					using (Pen thickPen = new Pen(System.Drawing.Color.Gray, penWidth))
+					using (Pen thickPen = new Pen(separatorColour, penWidth))
 					{
 						foreach (var side in cellsWithBorders[cellKey])
 						{
@@ -969,7 +867,8 @@ namespace Crossword_Filler
 		{
 			if (TbRichTextAcrossClues.Visible == false)
 			{
-				CheatView cheat = new CheatView();
+				MessageBox.Show("No solution stored. Select scanned image");
+
 				using (OpenFileDialog openFileDialog = new OpenFileDialog())
 				{
 					openFileDialog.Filter = "Image Files|*.bmp;*.jpg;*.jpeg;*.png;*.gif|All Files|*.*";
@@ -978,18 +877,25 @@ namespace Crossword_Filler
 					{
 						if (openFileDialog.FileName != "")
 						{
-							cheat.PictureAnswers.Image = new System.Drawing.Bitmap(openFileDialog.FileName);
-							cheat.Width = cheat.PictureAnswers.Width + ScalePixelValue(20);
-							cheat.Height = cheat.PictureAnswers.Height + ScalePixelValue(80);
-							cheat.button1.Left = (cheat.Width - cheat.button1.Width) / 2;
-							cheat.ShowDialog();
+							using (CheatView cheat = new())
+							{
+								cheat.PictureAnswers.Image = new System.Drawing.Bitmap(openFileDialog.FileName);
+								cheat.Width = cheat.PictureAnswers.Width + ScalePixelValue(20);
+								cheat.Height = cheat.PictureAnswers.Height + ScalePixelValue(80);
+								cheat.button1.Left = (cheat.Width - cheat.button1.Width) / 2;
+								cheat.ShowDialog();
+							}
 						}
 					}
 				}
 			}
 			else
 			{
-				DisplaySolutionGrid();
+				while (true)
+				{
+					DisplaySolutionGrid();
+					if (closedDueToDpiChange==false) break; 
+				}
 				DialogResult result = DialogResult.None;
 				if (CbSolns.Checked == false)
 				{
@@ -1013,7 +919,10 @@ namespace Crossword_Filler
 		}
 		private void settingsToolStripMenuItem_Click(object sender, EventArgs e)
 		{
-
+			using (Settings settings = new Settings())
+			{
+				settings.ShowDialog(this);
+			}
 		}
 		private void clueDatabaseToolStripMenuItem_Click(object sender, EventArgs e)
 		{
@@ -1238,12 +1147,16 @@ namespace Crossword_Filler
 		}
 		private void LoadRecentFiles()
 		{
-			recentFiles = userSettings.RecentFiles;
+			//recentFiles = userSettings.RecentFiles;
+			recentFiles = Properties.Settings.Default.RecentFiles;
 		}
 		private void AddToRecentFiles(string filePathName)
 		{
 			if (string.IsNullOrWhiteSpace(filePathName)) return; // Prevent adding empty paths
-
+			if (recentFiles == null)
+			{
+				recentFiles = new List<string>();
+			}
 			if (!recentFiles.Contains(filePathName))
 			{
 				recentFiles.Add(filePathName);
@@ -1258,16 +1171,15 @@ namespace Crossword_Filler
 			{
 				recentFiles.RemoveAt(0);
 			}
-			userSettings.RecentFiles = recentFiles;
-			SettingsManager.SaveSettings(userSettings); // Serialize and save the file
+			//userSettings.RecentFiles = recentFiles;
+			Properties.Settings.Default.RecentFiles = recentFiles;
+			Properties.Settings.Default.Save();
+			//SettingsManager.SaveSettings(userSettings); // Serialize and save the file
 		}
 		private void UpdateRecentFilesMenu()
 		{
 			recentFilesToolStripMenuItem.DropDownItems.Clear();
-			if (string.IsNullOrEmpty(recentFiles.ToString()))
-			{
-				return;
-			}
+			if (string.IsNullOrEmpty(recentFiles.ToString())) return;
 			foreach (var file in recentFiles)
 			{
 				var item = new ToolStripMenuItem(file);
@@ -1866,9 +1778,12 @@ namespace Crossword_Filler
 		private void Form1_FormClosing(object sender, FormClosingEventArgs e)
 		{
 			NewLoadClose();
-			userSettings.LastCrossword = tbCWNo.Text;
-			userSettings.LastJSON = fileCWPathName;
-			SettingsManager.SaveSettings(userSettings);
+			Properties.Settings.Default.LastCrossword=tbCWNo.Text;
+			Properties.Settings.Default.LastJSON= fileCWPathName;
+			Properties.Settings.Default.Save();
+			//userSettings.LastCrossword = tbCWNo.Text;
+			//userSettings.LastJSON = fileCWPathName;
+			//SettingsManager.SaveSettings(userSettings);
 		}
 
 		// Solution and Hints
@@ -2045,6 +1960,7 @@ namespace Crossword_Filler
 		}
 		private void DisplaySolutionGrid()
 		{
+			closedDueToDpiChange = false;
 			using (var gridForm = new Form())
 			{
 				gridForm.Text = "Crossword Solution";
@@ -2053,28 +1969,28 @@ namespace Crossword_Filler
 				gridForm.SizeGripStyle = SizeGripStyle.Hide;
 				gridForm.MinimizeBox = false;
 				gridForm.MaximizeBox = false;
-				gridForm.AutoScaleMode = AutoScaleMode.Dpi;
+				//gridForm.AutoScaleMode = AutoScaleMode.Dpi;
 				gridForm.Left = this.Left + ScalePixelValue(10);
 				gridForm.Top = this.Top + ScalePixelValue(100);
-				int colWid = 5 + gridForm.Width / colCnt;
-				int rowHt = 5 + gridForm.Height / rowCnt;
+				int colWid = ScalePixelValue(5) + gridForm.Width / colCnt;
+				int rowHt = ScalePixelValue(5) + gridForm.Height / rowCnt;
 				int gridWidth = (colWid * colCnt);
 				int gridHeight = (rowHt * rowCnt);
-				int borderOffset = 30; // A small padding for form borders
+				int borderOffset = ScalePixelValue(30);
 				var record = dataManager.GetCurrentRecord();
-				//Font boldFont = new Font("Microsoft Sans Serif", 10F, FontStyle.Bold);
-				Font boldFont = new Font("Arial", 10, System.Drawing.FontStyle.Bold);
+				float newSize = 10 * scaleFactor;
+				Font boldFont = new Font("Arial", newSize, System.Drawing.FontStyle.Bold);
 				for (int i = 0; i < rowCnt; i++)
 				{
 					for (int j = 0; j < rowCnt; j++)
 					{
 						System.Windows.Forms.RichTextBox rtb = new System.Windows.Forms.RichTextBox();
 						System.Windows.Forms.Panel panel = new System.Windows.Forms.Panel();
-						panel.Location = new System.Drawing.Point(15 + (j * colWid) - 1, 10 + (i * rowHt) - 1);
+						panel.Location = new System.Drawing.Point(ScalePixelValue(15) + (j * colWid) - 1, ScalePixelValue(10) + (i * rowHt) - 1);
 						panel.Size = new System.Drawing.Size(colWid + 2, rowHt + 2);
 						panel.BorderStyle = BorderStyle.FixedSingle;
 						rtb.Dock = DockStyle.Fill;
-						rtb.Location = new System.Drawing.Point(15 + (j * colWid), 10 + (i * rowHt));
+						rtb.Location = new System.Drawing.Point(ScalePixelValue(15) + (j * colWid), ScalePixelValue(10) + (i * rowHt));
 						rtb.Size = new System.Drawing.Size(colWid, rowHt);
 						rtb.Font = boldFont;
 						rtb.Multiline = false;
@@ -2097,22 +2013,23 @@ namespace Crossword_Filler
 						{
 							if (clueNo[i, j] != null)
 							{
-								rtb.Text = clueNo[i, j].Substring(0, 2).Trim().PadRight(3) + cell.Solution;
-								rtb.Select(0, 3);
+								newSize = 8 * scaleFactor;
+								rtb.Text = clueNo[i, j].Substring(0, 2).Trim().PadRight(2) + cell.Solution;
+								rtb.Select(0, 2);
 								rtb.SelectionColor = System.Drawing.Color.Red;
-								rtb.SelectionFont = new Font("Arial", 8, System.Drawing.FontStyle.Bold);
-								rtb.SelectionCharOffset = 10;                                                          //rtb.SelectionFont.Size = 10;
-								rtb.Select(4, 1);
-								rtb.SelectionCharOffset = -10;
-								//rtb.SelectionAlignment = HorizontalAlignment.Center;
-								rtb.SelectionColor = System.Drawing.Color.Black;
-								rtb.SelectionFont = new Font("Arial", 10, System.Drawing.FontStyle.Bold);
+								rtb.SelectionFont = new Font("Arial", newSize, System.Drawing.FontStyle.Bold);
+								rtb.SelectionCharOffset = ScalePixelValue(10);                                                          //rtb.SelectionFont.Size = 10;
+								rtb.Select(2,1);
+								if (rtb.SelectedText != "")
+								{
+									rtb.SelectionCharOffset = (int)(1/scaleFactor);
+								}
 							}
 							else
 							{
 								rtb.Text = cell.Solution;
 								rtb.SelectAll();
-								rtb.SelectionCharOffset = -8;
+								rtb.SelectionCharOffset = (int)(-6 / scaleFactor);
 								rtb.SelectionAlignment = System.Windows.Forms.HorizontalAlignment.Center;
 							}
 						}
@@ -2122,6 +2039,11 @@ namespace Crossword_Filler
 					}
 				}
 				gridForm.ClientSize = new System.Drawing.Size(gridWidth + borderOffset, gridHeight + borderOffset);
+				gridForm.DpiChanged += (s, args) =>
+				{
+					closedDueToDpiChange = true;
+					gridForm.Close();
+				};
 				gridForm.ShowDialog();
 			}
 		}
@@ -2307,10 +2229,11 @@ namespace Crossword_Filler
 		}
 		private class Line
 		{
+			Color _color = Properties.Settings.Default.Colour_TickMark;
 			private System.Drawing.Point _midPoint;
 			private int _length = 12;
 			private int _thickness = 3;
-			private System.Drawing.Color _color = System.Drawing.Color.Red;
+			//private System.Drawing.Color _color = System.Drawing.Color.Red;
 			private string _cwNo;  // CWNo identifier
 
 			public Line(System.Drawing.Point midPoint, string cwNo)
@@ -2319,7 +2242,6 @@ namespace Crossword_Filler
 				_cwNo = cwNo;
 			}
 
-			// Public properties for accessing private fields
 			public System.Drawing.Point MidPoint => _midPoint;
 			public string CWNo => _cwNo;
 			// Getter for CWNo
@@ -2749,7 +2671,8 @@ namespace Crossword_Filler
 				}
 				if (direction.Substring(direction.Length - 1) == "*")
 				{
-					cel.Style.BackColor = System.Drawing.Color.LightGreen;
+					Color squareHightlight = Properties.Settings.Default.Colour_Highlight;
+					cel.Style.BackColor = squareHightlight;
 				}
 				else
 				{
@@ -2830,13 +2753,8 @@ namespace Crossword_Filler
 					}
 				}
 			}
-			// ClueLines(TbRichTextAcrossClues);
-			// ClueLines(TbRichTextDownClues);
-			// UpdateClueStatus();
 			dataGridView1.Focus();
-			//dataGridView1.ClearSelection();
 			dataGridView1.CurrentCell = startpos;
-			//dataGridView1.Invalidate();
 		}
 		public void tbSolnStatus_MouseClick(object sender, MouseEventArgs e)
 		{
@@ -2933,10 +2851,11 @@ namespace Crossword_Filler
 			{
 				rtb = TbRichTextDownClues;
 			}
+			Color clueText = Properties.Settings.Default.Colour_ClueSelected;
 			int start = clueData[clueNo.Trim() + direction].ClueStart;
 			int end = clueData[clueNo.Trim() + direction].ClueLength;
 			rtb.Select(start + 2, end - start);
-			rtb.SelectionColor = System.Drawing.Color.Red;
+			rtb.SelectionColor = clueText;
 			rtb.ScrollToCaret();
 			string ln = rtb.Text.Substring(start, end - start);
 			ln = Regex.Replace(ln, " +", " ");
@@ -2988,6 +2907,7 @@ namespace Crossword_Filler
 			string direction = rtb.Name.Contains("Down") ? "D" : "A";
 			rtb.SelectAll();
 			rtb.SelectionBackColor = System.Drawing.Color.White;
+			Color clueSolved = Properties.Settings.Default.Colour_ClueSolved;
 			foreach (var key in clueData.Keys)
 			{
 				int start = clueData[key].ClueStart;
@@ -2995,7 +2915,7 @@ namespace Crossword_Filler
 				rtb.Select(start, end - start);
 				if (key.Contains(direction) == true && clueData[key].Solved == true)
 				{
-					rtb.SelectionBackColor = System.Drawing.Color.LightGreen;
+					rtb.SelectionBackColor = clueSolved;
 				}
 			}
 			rtb.SelectionLength = 0;

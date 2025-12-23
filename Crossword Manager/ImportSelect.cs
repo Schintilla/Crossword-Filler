@@ -44,6 +44,7 @@ namespace Crossword_Filler
 		private Dictionary<string, List<Line>> _linesDictionary = new Dictionary<string, List<Line>>();
 		private float _scaleX;
 		private float _scaleY;
+		private float scaleFactor;
 
 		public ImportSelect(Form1 form1, string jsonFn)
 		{
@@ -55,6 +56,7 @@ namespace Crossword_Filler
 			dataManager = new DataManager();
 			//this.crosswordForm = new CrosswordForm(mainForm, this);
 			this.FormClosing += Form1_FormClosing;
+			scaleFactor = this.DeviceDpi / 96f;
 			SetDpiAwareButtonIcons();
 
 			//Wire/subscribe the trigger events += or -=
@@ -74,7 +76,9 @@ namespace Crossword_Filler
 		}
 		private int ScalePixelValue(int value)
 		{
-			return this.LogicalToDeviceUnits(new System.Drawing.Size(value, 0)).Width;
+			//return this.LogicalToDeviceUnits(new System.Drawing.Size(value, 0)).Width;
+			//scaleFactor = this.DeviceDpi / 96f;
+			return (int)(value * scaleFactor);
 		}
 		private void FormEdgeControl()
 		{
@@ -107,6 +111,10 @@ namespace Crossword_Filler
 					this.FormBorderStyle = FormBorderStyle.Sizable;
 				}
 			}
+		}
+		private void ImportSelect_DpiChanged(object sender, DpiChangedEventArgs e)
+		{
+			scaleFactor = this.DeviceDpi / 96f;
 		}
 
 		public void CrosswordGridSetup(int rowCnt, int colCnt)
@@ -149,14 +157,14 @@ namespace Crossword_Filler
 			{
 				row.Height = rowHt;
 			}
-
+			float newSize = 12 * scaleFactor;
 			for (int i = 0; i < rowCnt; i++)
 			{
 				for (int j = 0; j < colCnt; j++)
 				{
 					dg.Rows[i].Cells[j].Value = ""; // Start with empty cells
 					dg.Rows[i].Cells[j].Style.Alignment = DataGridViewContentAlignment.MiddleCenter; // Center text
-					dg.Rows[i].Cells[j].Style.Font = new Font("Arial", 12, FontStyle.Bold); // Set font size and bold
+					dg.Rows[i].Cells[j].Style.Font = new Font("Arial", newSize, FontStyle.Bold);
 				}
 			}
 			dg.Size = new Size(colCnt * colWid + 3, rowCnt * rowHt + 3);
@@ -277,8 +285,9 @@ namespace Crossword_Filler
 				string clueNumber = clueNo[e.RowIndex, e.ColumnIndex]; // Implement this method
 				if (!string.IsNullOrEmpty(clueNumber))
 				{
+					float newSize = 8 * scaleFactor;
 					clueNumber = clueNumber.Substring(0, 2).Trim();
-					using (Font font = new Font("Arial", 8, FontStyle.Bold))
+					using (Font font = new Font("Arial", newSize, FontStyle.Bold))
 					using (Brush brush = new SolidBrush(Color.Red))
 					{
 						var location = new Point(e.CellBounds.Left - 1, e.CellBounds.Top - 1);
@@ -1082,7 +1091,6 @@ namespace Crossword_Filler
 					g.DrawLine(pen, start, end);
 				}
 			}
-
 			public bool Contains(Point p)
 			{
 				// Calculate the start and end points based on the midpoint

@@ -56,9 +56,6 @@ namespace Crossword_Filler
 		private bool newDPI;
 		// private int ScaleValue;
 		private Dictionary<string, ProcessedImageData> processedImageData = new Dictionary<string, ProcessedImageData>();
-		private Dictionary<string, object> savedState;
-
-		//private bool showingLineFeeds;
 
 		public OCRClues(Form1 form1, ImageDisplayForm imageDisplayForm)
 		{
@@ -90,15 +87,11 @@ namespace Crossword_Filler
 		public OCRClues()
 		{
 			InitializeComponent();
-
 			// Prevent runtime-only initialization while Visual Studio Designer instantiates the form.
 			if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
-
-			// If you ever call the parameterless ctor at runtime, pass real references instead.
-			// InitializeRuntime(null, null);
-
 			SetupIPControls();
 			LoadDictionaries();
+			SetDpiAwareButtonIcons();
 			TbRichTextAcrossClues.WordWrap = true;
 			TbRichTextAcrossClues.Multiline = true;
 			TbRichTextDownClues.WordWrap = true;
@@ -108,7 +101,23 @@ namespace Crossword_Filler
 			PictureBoxAcross.Paint += PictureBoxAcross_Paint;
 			PictureBoxDown.Paint += PictureBoxDown_Paint;
 		}
+		private void InitializeRuntime(Form1 form1, ImageDisplayForm imageDisplayForm)
+		{
+			SetupIPControls();
+			LoadDictionaries();
+			SetDpiAwareButtonIcons();
 
+			mainForm = form1;
+			imageForm = imageDisplayForm;
+			TbRichTextAcrossClues.WordWrap = true;
+			TbRichTextAcrossClues.Multiline = true;
+			TbRichTextDownClues.WordWrap = true;
+			TbRichTextDownClues.Multiline = true;
+			PictureBoxAcross.SizeMode = PictureBoxSizeMode.Normal;
+			PictureBoxDown.SizeMode = PictureBoxSizeMode.Normal;
+			PictureBoxAcross.Paint += PictureBoxAcross_Paint;
+			PictureBoxDown.Paint += PictureBoxDown_Paint;
+		}
 		private void OCRClues_Load(object sender, EventArgs e)
 		{
 			ImageDisplayForm imageDisplayForm = System.Windows.Forms.Application.OpenForms.OfType<ImageDisplayForm>().FirstOrDefault();
@@ -117,20 +126,14 @@ namespace Crossword_Filler
 				MessageBox.Show("Load & Scan grid first to obtain Clue Nos", "Clue Numbers");
 				Close();
 			}
-			//scaleFactor = this.DeviceDpi / 96f;
+			scaleFactor = this.DeviceDpi / 96f;
 			rtbSelected = System.Drawing.Color.LightYellow;
 			FormEdgeControl();
 			activeProcessingForm = "0";
 			lastProcessedA = "0";
 			lastProcessedD = "0";
 			ClueNosParsing();
-			//float scaleFactor = DeviceDpi / 96f;
-			//this.Scale(new SizeF(scaleFactor, scaleFactor));
-			//BtnCheckAllErrors.PerformClick();
-			//tableLayoutPanel2.AutoSize = true;
-			//tableLayoutPanel2.AutoSizeMode = AutoSizeMode.GrowAndShrink; //
-			// tableLayoutPanel2.MaximumSize = new Size(ScalePixelValue(400), 0);
-			//tableLayoutPanel2.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+			LblStart.Visible = true;
 		}
 		private void ClueNosParsing()
 		{
@@ -260,117 +263,11 @@ namespace Crossword_Filler
 		{
 			// LogicalToDeviceUnits requires a Size or Point object.
 			// We create a Size with the value in the width, use the method, and return the scaled Width.
-			return this.LogicalToDeviceUnits(new System.Drawing.Size(value, 0)).Width;
+			//return this.LogicalToDeviceUnits(new System.Drawing.Size(value, 0)).Width;
+			float scale = this.DeviceDpi / 96f;
+			return (int)(value * scale);
 		}
 
-		// Reload
-
-		protected override void OnDpiChanged(DpiChangedEventArgs e)
-		{
-			base.OnDpiChanged(e);
-
-			//savedState = CaptureState();
-			newDPI = true;
-			BeginInvoke(new Action(() =>
-			{
-				//this.Scale(new SizeF(scaleFactor, scaleFactor));
-				//scaleFactor = DeviceDpi / 96f;
-				//this.Scale(new SizeF(scaleFactor, scaleFactor));
-				//this.PerformLayout();
-				return;
-
-				// Remember owner
-				Form owner = this.Owner;
-				// Location of current modal form
-				Point loc = this.Location;
-				// Hide old form (don’t close yet)
-				this.Hide();
-				// Create new form (same signature as before)
-				OCRClues newForm = new OCRClues(mainForm, imageForm);
-				newForm.StartPosition = FormStartPosition.Manual;
-				newForm.Location = loc;
-				newForm.ApplyState(savedState);
-				//
-				//  *** IMPORTANT ***
-				//  Show the new form MODALLY again
-				//
-				newForm.Shown += (s, ev) =>
-				{
-					newForm.Activate();    // ensure focus after recreation
-				};
-
-				// Show as modal dialog again
-				newForm.ShowDialog(owner);
-				
-				// After modal dialog closes, close the old form
-				this.Close();
-			}));
-		}
-		private Dictionary<string, object> CaptureState()
-		{
-			var state = new Dictionary<string, object>();
-
-			foreach (Control ctl in this.Controls)
-				CaptureRecursive(ctl, state);
-
-			return state;
-			// which highlight, activeProcessingForm, lastProcessedA, lastProcessedD
-		}
-		private void CaptureRecursive(Control ctl, Dictionary<string, object> state)
-		{
-			if (ctl is System.Windows.Forms.TextBox tb)
-				state[ctl.Name] = tb.Text;
-
-			else if (ctl is RichTextBox rtb)
-				state[ctl.Name] = rtb.Text;
-
-			else if (ctl is CheckBox cb)
-				state[ctl.Name] = cb.Checked;
-
-			else if (ctl is System.Windows.Forms.ComboBox cmb)
-				state[ctl.Name] = cmb.SelectedIndex;
-
-			else if (ctl is NumericUpDown nud)
-				state[ctl.Name] = nud.Value;
-
-			// add more types if needed
-
-			foreach (Control child in ctl.Controls)
-				CaptureRecursive(child, state);
-		}
-		private void ApplyState(Dictionary<string, object> state)
-		{
-			if (state == null) return;
-			foreach (Control ctl in this.Controls)
-				ApplyStateRecursive(ctl, state);
-		}
-		private void ApplyStateRecursive(Control ctl, Dictionary<string, object> state)
-		{
-			if (state.TryGetValue(ctl.Name, out var value))
-			{
-				switch (ctl)
-				{
-					case System.Windows.Forms.TextBox tb:
-						tb.Text = (string)value;
-						break;
-					case RichTextBox rtb:
-						rtb.Text = (string)value;
-						break;
-					case CheckBox cb:
-						cb.Checked = (bool)value;
-						break;
-					case System.Windows.Forms.ComboBox cmb:
-						cmb.SelectedIndex = (int)value;
-						break;
-					case NumericUpDown nud:
-						nud.Value = (decimal)value;
-						break;
-				}
-			}
-
-			foreach (Control child in ctl.Controls)
-				ApplyStateRecursive(child, state);
-		}
 
 		// AI
 		private async void AITextCorrect_Click(object sender, EventArgs e)
@@ -1135,6 +1032,7 @@ namespace Crossword_Filler
 			}
 			newAcross = true;
 			correctedAcross = false;
+			LblStart.Visible = false;
 		}
 		private void BtnScreenDown_Click(object sender, EventArgs e)
 		{
@@ -1154,6 +1052,7 @@ namespace Crossword_Filler
 			}
 			newDown = true;
 			correctedDown = false;
+			LblStart.Visible = false;
 		}
 		private void TbRichTextClues_Click(object sender, EventArgs e)
 		{
@@ -1930,33 +1829,7 @@ namespace Crossword_Filler
 					form.Close();
 				}
 			}
-
-			//Application.OpenForms
-			//			.OfType<Form>()
-			//			.Where(form => form.Name.Contains("xx"))
-			//			.ToList()
-			//			.ForEach(form => form.Close());
-			//Form form2 = this.OwnedForms.OfType<Form>().FirstOrDefault(f => f.Name == "Form2");
-			//Form form = Application.OpenForms.OfType<Form>().FirstOrDefault(f => f.Name == "Form2");
-			//Form form = Application.OpenForms.OfType<Form>().SingleOrDefault(f => f.Name == "Form2");
-			//Form2 form = Application.OpenForms.OfType<Form2>().FirstOrDefault();
-			//Form2 form2 = new Form2();
-			//form2.Show(this); // form2 is now a child form of the current form (Form1)
-			//foreach (Form form in this.OwnedForms)
-			//{
-			// Do something with the child form
-			//}
-			//Application.OpenForms.OfType<Form>().FirstOrDefault(f => f.Name.Contains(direction))?.Close();
-			//Application.OpenForms
-			//		.OfType<Form>()
-			//		.Where(form => form.Name.Contains(directionOff))
-			//		.ToList()
-			//		.ForEach(form => form.Visible = false);
-			//Application.OpenForms
-			//		.OfType<Form>()
-			//		.Where(form => form.Name.Contains(direction))
-			//		.ToList()
-			//		.ForEach(form => form.Visible = true);
+			LblStart.Visible = true;
 			StoreImageSettings("Default");
 		}
 		private void BtnClose_Click(object sender, EventArgs e) // Cancel

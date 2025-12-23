@@ -90,7 +90,7 @@
 			label10 = new System.Windows.Forms.Label();
 			label14 = new System.Windows.Forms.Label();
 			label3 = new System.Windows.Forms.Label();
-			label15 = new System.Windows.Forms.Label();
+			LblStart = new System.Windows.Forms.Label();
 			((System.ComponentModel.ISupportInitialize)trackScale).BeginInit();
 			((System.ComponentModel.ISupportInitialize)trackBlockSize).BeginInit();
 			((System.ComponentModel.ISupportInitialize)trackC).BeginInit();
@@ -111,7 +111,7 @@
 			TbRichTextDownClues.Margin = new System.Windows.Forms.Padding(0);
 			TbRichTextDownClues.Name = "TbRichTextDownClues";
 			TbRichTextDownClues.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.Vertical;
-			TbRichTextDownClues.Size = new System.Drawing.Size(183, 454);
+			TbRichTextDownClues.Size = new System.Drawing.Size(183, 450);
 			TbRichTextDownClues.TabIndex = 28;
 			TbRichTextDownClues.Text = "";
 			TbRichTextDownClues.Click += TbRichTextDownClues_Click;
@@ -123,7 +123,7 @@
 			TbRichTextAcrossClues.Margin = new System.Windows.Forms.Padding(0);
 			TbRichTextAcrossClues.Name = "TbRichTextAcrossClues";
 			TbRichTextAcrossClues.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.Vertical;
-			TbRichTextAcrossClues.Size = new System.Drawing.Size(183, 454);
+			TbRichTextAcrossClues.Size = new System.Drawing.Size(183, 450);
 			TbRichTextAcrossClues.TabIndex = 26;
 			TbRichTextAcrossClues.Text = "";
 			TbRichTextAcrossClues.Click += TbRichTextClues_Click;
@@ -187,7 +187,7 @@
 			// 
 			// BtnFinalFormat
 			// 
-			BtnFinalFormat.Location = new System.Drawing.Point(511, 49);
+			BtnFinalFormat.Location = new System.Drawing.Point(508, 49);
 			BtnFinalFormat.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
 			BtnFinalFormat.Name = "BtnFinalFormat";
 			BtnFinalFormat.Size = new System.Drawing.Size(103, 25);
@@ -195,6 +195,7 @@
 			BtnFinalFormat.Text = "Final Format";
 			toolTip1.SetToolTip(BtnFinalFormat, "Select after comparing OCR with the original and correcting the text\r\nThsi will do the final parsing and ready to be added");
 			BtnFinalFormat.UseVisualStyleBackColor = true;
+			BtnFinalFormat.Click += BtnFinalFormat_Click;
 			// 
 			// CbBracket
 			// 
@@ -305,25 +306,27 @@
 			// 
 			// BtnShowLF
 			// 
-			BtnShowLF.Location = new System.Drawing.Point(437, 0);
+			BtnShowLF.Location = new System.Drawing.Point(417, 0);
 			BtnShowLF.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
 			BtnShowLF.Name = "BtnShowLF";
-			BtnShowLF.Size = new System.Drawing.Size(68, 24);
+			BtnShowLF.Size = new System.Drawing.Size(85, 24);
 			BtnShowLF.TabIndex = 72;
 			BtnShowLF.Text = "Show LF";
 			toolTip1.SetToolTip(BtnShowLF, "Add the Clues to the Crossword");
 			BtnShowLF.UseVisualStyleBackColor = true;
+			BtnShowLF.Click += BtnShowLF_Click;
 			// 
 			// BtnRemoveLF
 			// 
-			BtnRemoveLF.Location = new System.Drawing.Point(437, 24);
+			BtnRemoveLF.Location = new System.Drawing.Point(417, 24);
 			BtnRemoveLF.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
 			BtnRemoveLF.Name = "BtnRemoveLF";
-			BtnRemoveLF.Size = new System.Drawing.Size(68, 25);
+			BtnRemoveLF.Size = new System.Drawing.Size(85, 25);
 			BtnRemoveLF.TabIndex = 73;
 			BtnRemoveLF.Text = "Remove LF";
 			toolTip1.SetToolTip(BtnRemoveLF, "Add the Clues to the Crossword");
 			BtnRemoveLF.UseVisualStyleBackColor = true;
+			BtnRemoveLF.Click += BtnRemoveLF_Click;
 			// 
 			// BtnSetDefault
 			// 
@@ -351,7 +354,7 @@
 			// 
 			// BtnWordLengths
 			// 
-			BtnWordLengths.Location = new System.Drawing.Point(511, 24);
+			BtnWordLengths.Location = new System.Drawing.Point(508, 24);
 			BtnWordLengths.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
 			BtnWordLengths.Name = "BtnWordLengths";
 			BtnWordLengths.Size = new System.Drawing.Size(103, 25);
@@ -359,23 +362,26 @@
 			BtnWordLengths.Text = "Word Lengths";
 			toolTip1.SetToolTip(BtnWordLengths, "Select after comparing OCR with the original and correcting the text\r\nThsi will do the final parsing and ready to be added");
 			BtnWordLengths.UseVisualStyleBackColor = true;
+			BtnWordLengths.Click += BtnWordLengths_Click;
 			// 
 			// PictureBoxDown
 			// 
+			PictureBoxDown.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 			PictureBoxDown.Location = new System.Drawing.Point(580, 37);
 			PictureBoxDown.Margin = new System.Windows.Forms.Padding(0);
 			PictureBoxDown.Name = "PictureBoxDown";
-			PictureBoxDown.Size = new System.Drawing.Size(183, 454);
+			PictureBoxDown.Size = new System.Drawing.Size(183, 450);
 			PictureBoxDown.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
 			PictureBoxDown.TabIndex = 42;
 			PictureBoxDown.TabStop = false;
 			// 
 			// PictureBoxAcross
 			// 
+			PictureBoxAcross.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 			PictureBoxAcross.Location = new System.Drawing.Point(198, 37);
 			PictureBoxAcross.Margin = new System.Windows.Forms.Padding(0);
 			PictureBoxAcross.Name = "PictureBoxAcross";
-			PictureBoxAcross.Size = new System.Drawing.Size(183, 454);
+			PictureBoxAcross.Size = new System.Drawing.Size(183, 450);
 			PictureBoxAcross.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
 			PictureBoxAcross.TabIndex = 43;
 			PictureBoxAcross.TabStop = false;
@@ -444,10 +450,10 @@
 			LabMissingA.Dock = System.Windows.Forms.DockStyle.Fill;
 			LabMissingA.Font = new System.Drawing.Font("Segoe UI", 9F);
 			LabMissingA.ForeColor = System.Drawing.Color.Black;
-			LabMissingA.Location = new System.Drawing.Point(0, 27);
-			LabMissingA.Margin = new System.Windows.Forms.Padding(0, 3, 0, 0);
+			LabMissingA.Location = new System.Drawing.Point(12, 27);
+			LabMissingA.Margin = new System.Windows.Forms.Padding(12, 3, 0, 0);
 			LabMissingA.Name = "LabMissingA";
-			LabMissingA.Size = new System.Drawing.Size(434, 22);
+			LabMissingA.Size = new System.Drawing.Size(402, 22);
 			LabMissingA.TabIndex = 57;
 			LabMissingA.Text = "Missing: None";
 			LabMissingA.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -698,26 +704,28 @@
 			// 
 			// BtnNumbers
 			// 
-			BtnNumbers.Location = new System.Drawing.Point(437, 49);
+			BtnNumbers.Location = new System.Drawing.Point(417, 49);
 			BtnNumbers.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
 			BtnNumbers.Name = "BtnNumbers";
-			BtnNumbers.Size = new System.Drawing.Size(68, 25);
+			BtnNumbers.Size = new System.Drawing.Size(85, 25);
 			BtnNumbers.TabIndex = 68;
 			BtnNumbers.Text = "Show Nos";
 			BtnNumbers.UseVisualStyleBackColor = true;
+			BtnNumbers.Click += BtnNumbers_Click;
 			// 
 			// BtnInfo2
 			// 
 			BtnInfo2.BackgroundImage = Properties.Resources.information_348__1_;
 			BtnInfo2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
 			BtnInfo2.Font = new System.Drawing.Font("Script MT Bold", 14.4000006F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-			BtnInfo2.Location = new System.Drawing.Point(196, 52);
+			BtnInfo2.Location = new System.Drawing.Point(186, 52);
 			BtnInfo2.Margin = new System.Windows.Forms.Padding(0, 3, 0, 0);
 			BtnInfo2.Name = "BtnInfo2";
 			BtnInfo2.Size = new System.Drawing.Size(24, 20);
 			BtnInfo2.TabIndex = 100;
 			BtnInfo2.Text = "i";
 			BtnInfo2.UseVisualStyleBackColor = true;
+			BtnInfo2.Click += BtnInfo2_Click;
 			// 
 			// LblSpellChkA
 			// 
@@ -725,7 +733,7 @@
 			LblSpellChkA.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 			LblSpellChkA.Dock = System.Windows.Forms.DockStyle.Left;
 			LblSpellChkA.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-			LblSpellChkA.Location = new System.Drawing.Point(92, 0);
+			LblSpellChkA.Location = new System.Drawing.Point(87, 0);
 			LblSpellChkA.Margin = new System.Windows.Forms.Padding(0);
 			LblSpellChkA.Name = "LblSpellChkA";
 			LblSpellChkA.Size = new System.Drawing.Size(30, 24);
@@ -739,7 +747,7 @@
 			LblMissingQtyA.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 			LblMissingQtyA.Dock = System.Windows.Forms.DockStyle.Left;
 			LblMissingQtyA.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-			LblMissingQtyA.Location = new System.Drawing.Point(196, 0);
+			LblMissingQtyA.Location = new System.Drawing.Point(186, 0);
 			LblMissingQtyA.Margin = new System.Windows.Forms.Padding(0);
 			LblMissingQtyA.Name = "LblMissingQtyA";
 			LblMissingQtyA.Size = new System.Drawing.Size(30, 24);
@@ -753,7 +761,7 @@
 			LblMissingWdLenA.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 			LblMissingWdLenA.Dock = System.Windows.Forms.DockStyle.Left;
 			LblMissingWdLenA.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-			LblMissingWdLenA.Location = new System.Drawing.Point(300, 0);
+			LblMissingWdLenA.Location = new System.Drawing.Point(285, 0);
 			LblMissingWdLenA.Margin = new System.Windows.Forms.Padding(0);
 			LblMissingWdLenA.Name = "LblMissingWdLenA";
 			LblMissingWdLenA.Size = new System.Drawing.Size(30, 24);
@@ -767,7 +775,7 @@
 			LblLFErrorA.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 			LblLFErrorA.Dock = System.Windows.Forms.DockStyle.Left;
 			LblLFErrorA.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-			LblLFErrorA.Location = new System.Drawing.Point(404, 0);
+			LblLFErrorA.Location = new System.Drawing.Point(384, 0);
 			LblLFErrorA.Margin = new System.Windows.Forms.Padding(0);
 			LblLFErrorA.Name = "LblLFErrorA";
 			LblLFErrorA.Size = new System.Drawing.Size(30, 24);
@@ -777,25 +785,26 @@
 			// 
 			// BtnCheckAllErrors
 			// 
-			BtnCheckAllErrors.Location = new System.Drawing.Point(229, 52);
+			BtnCheckAllErrors.Location = new System.Drawing.Point(219, 52);
 			BtnCheckAllErrors.Name = "BtnCheckAllErrors";
-			BtnCheckAllErrors.Size = new System.Drawing.Size(68, 24);
+			BtnCheckAllErrors.Size = new System.Drawing.Size(63, 24);
 			BtnCheckAllErrors.TabIndex = 96;
 			BtnCheckAllErrors.Text = "Check";
 			BtnCheckAllErrors.UseVisualStyleBackColor = true;
+			BtnCheckAllErrors.Click += BtnCheckAllErrors_Click;
 			// 
 			// tableLayoutPanel4
 			// 
 			tableLayoutPanel4.ColumnCount = 10;
-			tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 23.8095245F));
+			tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 22.4719086F));
 			tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-			tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 19.0476189F));
+			tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 17.9775276F));
 			tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-			tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 19.0476189F));
+			tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 17.9775276F));
 			tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-			tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 19.0476189F));
+			tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 17.9775276F));
 			tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-			tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 19.0476189F));
+			tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 23.5955067F));
 			tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
 			tableLayoutPanel4.Controls.Add(LblLFErrorA, 7, 0);
 			tableLayoutPanel4.Controls.Add(LblMissingQtyA, 3, 0);
@@ -821,7 +830,6 @@
 			tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 31.2499981F));
 			tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 31.2500019F));
 			tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 37.5000038F));
-			tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
 			tableLayoutPanel4.Size = new System.Drawing.Size(618, 80);
 			tableLayoutPanel4.TabIndex = 99;
 			// 
@@ -831,13 +839,14 @@
 			BtnInfo1.BackgroundImage = Properties.Resources.information_348__1_;
 			BtnInfo1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
 			BtnInfo1.Font = new System.Drawing.Font("Script MT Bold", 14.4000006F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-			BtnInfo1.Location = new System.Drawing.Point(551, 2);
+			BtnInfo1.Location = new System.Drawing.Point(549, 2);
 			BtnInfo1.Margin = new System.Windows.Forms.Padding(0);
 			BtnInfo1.Name = "BtnInfo1";
 			BtnInfo1.Size = new System.Drawing.Size(24, 20);
 			BtnInfo1.TabIndex = 71;
 			BtnInfo1.Text = "i";
 			BtnInfo1.UseVisualStyleBackColor = true;
+			BtnInfo1.Click += BtnInfo1_Click;
 			// 
 			// label13
 			// 
@@ -846,7 +855,7 @@
 			label13.Dock = System.Windows.Forms.DockStyle.Right;
 			label13.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
 			label13.ForeColor = System.Drawing.Color.Yellow;
-			label13.Location = new System.Drawing.Point(345, 0);
+			label13.Location = new System.Drawing.Point(325, 0);
 			label13.Margin = new System.Windows.Forms.Padding(0);
 			label13.Name = "label13";
 			label13.Size = new System.Drawing.Size(59, 24);
@@ -861,7 +870,7 @@
 			label10.Dock = System.Windows.Forms.DockStyle.Right;
 			label10.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
 			label10.ForeColor = System.Drawing.Color.Yellow;
-			label10.Location = new System.Drawing.Point(138, 0);
+			label10.Location = new System.Drawing.Point(128, 0);
 			label10.Margin = new System.Windows.Forms.Padding(0);
 			label10.Name = "label10";
 			label10.Size = new System.Drawing.Size(58, 24);
@@ -876,7 +885,7 @@
 			label14.Dock = System.Windows.Forms.DockStyle.Right;
 			label14.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
 			label14.ForeColor = System.Drawing.Color.Yellow;
-			label14.Location = new System.Drawing.Point(241, 0);
+			label14.Location = new System.Drawing.Point(226, 0);
 			label14.Margin = new System.Windows.Forms.Padding(0);
 			label14.Name = "label14";
 			label14.Size = new System.Drawing.Size(59, 24);
@@ -891,7 +900,7 @@
 			label3.Dock = System.Windows.Forms.DockStyle.Right;
 			label3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
 			label3.ForeColor = System.Drawing.Color.Yellow;
-			label3.Location = new System.Drawing.Point(15, 0);
+			label3.Location = new System.Drawing.Point(10, 0);
 			label3.Margin = new System.Windows.Forms.Padding(0);
 			label3.Name = "label3";
 			label3.Size = new System.Drawing.Size(77, 24);
@@ -899,23 +908,23 @@
 			label3.Text = "Word Errors:";
 			label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			// 
-			// label15
+			// LblStart
 			// 
-			label15.BackColor = System.Drawing.Color.White;
-			label15.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-			label15.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-			label15.Location = new System.Drawing.Point(426, 229);
-			label15.Margin = new System.Windows.Forms.Padding(0);
-			label15.Name = "label15";
-			label15.Size = new System.Drawing.Size(30, 24);
-			label15.TabIndex = 77;
-			label15.Text = "0";
-			label15.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+			LblStart.AutoSize = true;
+			LblStart.BackColor = System.Drawing.Color.FromArgb(192, 255, 255);
+			LblStart.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, 0);
+			LblStart.ForeColor = System.Drawing.SystemColors.AppWorkspace;
+			LblStart.Location = new System.Drawing.Point(157, 153);
+			LblStart.Name = "LblStart";
+			LblStart.Size = new System.Drawing.Size(425, 37);
+			LblStart.TabIndex = 100;
+			LblStart.Text = "Click Across OCR and Down OCR";
 			// 
 			// OCRClues
 			// 
 			AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
 			ClientSize = new System.Drawing.Size(975, 570);
+			Controls.Add(LblStart);
 			Controls.Add(tableLayoutPanel4);
 			Controls.Add(groupBox2);
 			Controls.Add(groupBox1);
@@ -927,7 +936,6 @@
 			Controls.Add(BtnScreenDown);
 			Controls.Add(BtnScreenAcross);
 			Controls.Add(TbRichTextDownClues);
-			Controls.Add(label15);
 			Controls.Add(TbRichTextAcrossClues);
 			Controls.Add(PictureBoxDown);
 			Controls.Add(PictureBoxAcross);
@@ -1024,8 +1032,7 @@
 		private System.Windows.Forms.Label label10;
 		private System.Windows.Forms.Label label13;
 		private System.Windows.Forms.Label label14;
-		private System.Windows.Forms.Label label15;
 		private System.Windows.Forms.Button button4;
-
+		private System.Windows.Forms.Label LblStart;
 	}
 }

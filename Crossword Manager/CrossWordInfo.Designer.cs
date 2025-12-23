@@ -59,7 +59,7 @@
 			// 
 			TbTitle.BorderStyle = System.Windows.Forms.BorderStyle.None;
 			TbTitle.Location = new System.Drawing.Point(75, 3);
-			TbTitle.Margin = new System.Windows.Forms.Padding(6, 3, 3, 3);
+			TbTitle.Margin = new System.Windows.Forms.Padding(6, 3, 3, 0);
 			TbTitle.Name = "TbTitle";
 			TbTitle.Size = new System.Drawing.Size(159, 16);
 			TbTitle.TabIndex = 1;
@@ -68,8 +68,8 @@
 			// TbAuthor
 			// 
 			TbAuthor.BorderStyle = System.Windows.Forms.BorderStyle.None;
-			TbAuthor.Location = new System.Drawing.Point(75, 43);
-			TbAuthor.Margin = new System.Windows.Forms.Padding(6, 3, 3, 3);
+			TbAuthor.Location = new System.Drawing.Point(75, 41);
+			TbAuthor.Margin = new System.Windows.Forms.Padding(6, 3, 3, 0);
 			TbAuthor.Name = "TbAuthor";
 			TbAuthor.Size = new System.Drawing.Size(159, 16);
 			TbAuthor.TabIndex = 3;
@@ -78,7 +78,7 @@
 			// label2
 			// 
 			label2.AutoSize = true;
-			label2.Location = new System.Drawing.Point(3, 20);
+			label2.Location = new System.Drawing.Point(3, 19);
 			label2.MinimumSize = new System.Drawing.Size(62, 0);
 			label2.Name = "label2";
 			label2.Size = new System.Drawing.Size(62, 15);
@@ -88,8 +88,8 @@
 			// TbVersion
 			// 
 			TbVersion.BorderStyle = System.Windows.Forms.BorderStyle.None;
-			TbVersion.Location = new System.Drawing.Point(75, 23);
-			TbVersion.Margin = new System.Windows.Forms.Padding(6, 3, 3, 3);
+			TbVersion.Location = new System.Drawing.Point(75, 22);
+			TbVersion.Margin = new System.Windows.Forms.Padding(6, 3, 3, 0);
 			TbVersion.Name = "TbVersion";
 			TbVersion.Size = new System.Drawing.Size(159, 16);
 			TbVersion.TabIndex = 2;
@@ -98,7 +98,7 @@
 			// label3
 			// 
 			label3.AutoSize = true;
-			label3.Location = new System.Drawing.Point(3, 40);
+			label3.Location = new System.Drawing.Point(3, 38);
 			label3.MinimumSize = new System.Drawing.Size(62, 0);
 			label3.Name = "label3";
 			label3.Size = new System.Drawing.Size(62, 15);
@@ -107,7 +107,7 @@
 			// 
 			// BtnOK
 			// 
-			BtnOK.Location = new System.Drawing.Point(128, 131);
+			BtnOK.Location = new System.Drawing.Point(133, 127);
 			BtnOK.Name = "BtnOK";
 			BtnOK.Size = new System.Drawing.Size(75, 23);
 			BtnOK.TabIndex = 5;
@@ -117,7 +117,7 @@
 			// 
 			// BtnCancel
 			// 
-			BtnCancel.Location = new System.Drawing.Point(33, 131);
+			BtnCancel.Location = new System.Drawing.Point(32, 127);
 			BtnCancel.Name = "BtnCancel";
 			BtnCancel.Size = new System.Drawing.Size(75, 23);
 			BtnCancel.TabIndex = 6;
@@ -128,7 +128,7 @@
 			// label4
 			// 
 			label4.AutoSize = true;
-			label4.Location = new System.Drawing.Point(3, 60);
+			label4.Location = new System.Drawing.Point(3, 57);
 			label4.Name = "label4";
 			label4.Size = new System.Drawing.Size(63, 15);
 			label4.TabIndex = 9;
@@ -137,8 +137,8 @@
 			// TbCopyright
 			// 
 			TbCopyright.BorderStyle = System.Windows.Forms.BorderStyle.None;
-			TbCopyright.Location = new System.Drawing.Point(75, 63);
-			TbCopyright.Margin = new System.Windows.Forms.Padding(6, 3, 3, 3);
+			TbCopyright.Location = new System.Drawing.Point(75, 60);
+			TbCopyright.Margin = new System.Windows.Forms.Padding(6, 3, 3, 0);
 			TbCopyright.Name = "TbCopyright";
 			TbCopyright.Size = new System.Drawing.Size(159, 16);
 			TbCopyright.TabIndex = 4;
@@ -147,7 +147,7 @@
 			// label5
 			// 
 			label5.AutoSize = true;
-			label5.Location = new System.Drawing.Point(3, 80);
+			label5.Location = new System.Drawing.Point(3, 76);
 			label5.Name = "label5";
 			label5.Size = new System.Drawing.Size(62, 15);
 			label5.TabIndex = 11;
@@ -156,8 +156,8 @@
 			// TbReference
 			// 
 			TbReference.BorderStyle = System.Windows.Forms.BorderStyle.None;
-			TbReference.Location = new System.Drawing.Point(75, 83);
-			TbReference.Margin = new System.Windows.Forms.Padding(6, 3, 3, 3);
+			TbReference.Location = new System.Drawing.Point(75, 79);
+			TbReference.Margin = new System.Windows.Forms.Padding(6, 3, 3, 0);
 			TbReference.Name = "TbReference";
 			TbReference.Size = new System.Drawing.Size(63, 16);
 			TbReference.TabIndex = 10;
@@ -167,7 +167,7 @@
 			// 
 			label6.AutoSize = true;
 			label6.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, 0);
-			label6.Location = new System.Drawing.Point(72, 100);
+			label6.Location = new System.Drawing.Point(72, 95);
 			label6.Name = "label6";
 			label6.Size = new System.Drawing.Size(92, 15);
 			label6.TabIndex = 12;
@@ -190,23 +190,23 @@
 			tableLayoutPanel1.Controls.Add(TbCopyright, 1, 3);
 			tableLayoutPanel1.Controls.Add(TbReference, 1, 4);
 			tableLayoutPanel1.Controls.Add(label6, 1, 5);
-			tableLayoutPanel1.Location = new System.Drawing.Point(6, 4);
+			tableLayoutPanel1.Location = new System.Drawing.Point(1, 2);
 			tableLayoutPanel1.Name = "tableLayoutPanel1";
 			tableLayoutPanel1.RowCount = 6;
-			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-			tableLayoutPanel1.Size = new System.Drawing.Size(247, 125);
+			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
+			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
+			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
+			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
+			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
+			tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
+			tableLayoutPanel1.Size = new System.Drawing.Size(247, 116);
 			tableLayoutPanel1.TabIndex = 14;
 			// 
 			// CrossWordInfo
 			// 
 			AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 			AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-			ClientSize = new System.Drawing.Size(259, 156);
+			ClientSize = new System.Drawing.Size(251, 156);
 			Controls.Add(tableLayoutPanel1);
 			Controls.Add(BtnCancel);
 			Controls.Add(BtnOK);

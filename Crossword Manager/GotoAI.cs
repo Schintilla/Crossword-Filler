@@ -114,7 +114,7 @@ namespace Crossword_Filler
 			// 
 			// BtnKnown
 			// 
-			BtnKnown.Location = new System.Drawing.Point(22, 224);
+			BtnKnown.Location = new System.Drawing.Point(38, 221);
 			BtnKnown.Name = "BtnKnown";
 			BtnKnown.Size = new System.Drawing.Size(79, 24);
 			BtnKnown.TabIndex = 4;
@@ -125,7 +125,7 @@ namespace Crossword_Filler
 			// 
 			// BtnGoto
 			// 
-			BtnGoto.Location = new System.Drawing.Point(114, 224);
+			BtnGoto.Location = new System.Drawing.Point(146, 221);
 			BtnGoto.Name = "BtnGoto";
 			BtnGoto.Size = new System.Drawing.Size(63, 24);
 			BtnGoto.TabIndex = 5;
@@ -136,7 +136,7 @@ namespace Crossword_Filler
 			// 
 			// tnCancel
 			// 
-			tnCancel.Location = new System.Drawing.Point(197, 224);
+			tnCancel.Location = new System.Drawing.Point(235, 221);
 			tnCancel.Name = "tnCancel";
 			tnCancel.Size = new System.Drawing.Size(63, 24);
 			tnCancel.TabIndex = 6;
@@ -147,10 +147,10 @@ namespace Crossword_Filler
 			// label1
 			// 
 			label1.AutoSize = true;
-			label1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, 0);
-			label1.Location = new System.Drawing.Point(58, 201);
+			label1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, 0);
+			label1.Location = new System.Drawing.Point(71, 201);
 			label1.Name = "label1";
-			label1.Size = new System.Drawing.Size(218, 17);
+			label1.Size = new System.Drawing.Size(204, 15);
 			label1.TabIndex = 8;
 			label1.Text = "At the AI Prompt press Ctrl-V to paste";
 			// 
@@ -186,12 +186,13 @@ namespace Crossword_Filler
 			// 
 			// RtbPrompt
 			// 
+			RtbPrompt.BackColor = System.Drawing.Color.FromArgb(192, 255, 255);
 			RtbPrompt.BorderStyle = BorderStyle.FixedSingle;
 			RtbPrompt.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
 			RtbPrompt.ForeColor = System.Drawing.Color.Black;
 			RtbPrompt.Location = new System.Drawing.Point(64, 111);
 			RtbPrompt.Name = "RtbPrompt";
-			RtbPrompt.Size = new System.Drawing.Size(213, 87);
+			RtbPrompt.Size = new System.Drawing.Size(244, 87);
 			RtbPrompt.TabIndex = 13;
 			RtbPrompt.Text = "Solve crossword clue which may be cryptic: ";
 			toolTip1.SetToolTip(RtbPrompt, "Displays the Prompt. Can edit as necessary");
@@ -237,7 +238,7 @@ namespace Crossword_Filler
 			// 
 			AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 			AutoScaleMode = AutoScaleMode.Dpi;
-			ClientSize = new System.Drawing.Size(286, 254);
+			ClientSize = new System.Drawing.Size(320, 254);
 			Controls.Add(tableLayoutPanel1);
 			Controls.Add(RtbPrompt);
 			Controls.Add(label2);
@@ -305,7 +306,7 @@ namespace Crossword_Filler
 		{
 			ClueExplorer clueExplorerForm = Application.OpenForms.OfType<ClueExplorer>().FirstOrDefault();
 			string soln = clueExplorerForm.WordFromLetters("TbSoln");
-			string solnLen = clueExplorerForm.labWordLen.Text;
+			string solnLen = clueExplorerForm.tbWordLengths.Text;
 			if (soln.Replace("_", "") == "" || soln.Replace("_", "").Replace("/", "") == "")
 			{
 				MessageBox.Show("Nothing known", "Solution");

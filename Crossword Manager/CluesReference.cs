@@ -10,7 +10,7 @@ namespace Crossword_Filler
 {
 	public partial class CluesReference : Form
 	{
-		private string csvFilePath = Path.Combine(Application.StartupPath, "clue reference.csv");
+		private string csvFilePath = Path.Combine(Application.StartupPath, "CluesReference","clue reference.csv");
 		private Dictionary<string, List<string>> dataRecords = new Dictionary<string, List<string>>();
 
 		public CluesReference()
@@ -21,41 +21,24 @@ namespace Crossword_Filler
 			LoadCsvData();
 			PopulateComboBox();
 			this.FormBorderStyle = FormBorderStyle.FixedSingle;
-			LbClueSelect.Dock = DockStyle.None;
-			//LbClueSelect.Anchor = AnchorStyles.Top;
-			//LbClueSelect.Anchor = AnchorStyles.Left;
-			//LbClueSelect.Anchor = AnchorStyles.Right;
-			//this.tableLayoutPanel2.DpiChangedAfterParent += new System.EventHandler(this.Control_DpiChangedRefreshLayout);
-			//this.LbClueSelect.DpiChangedAfterParent += new System.EventHandler(this.Control_DpiChangedRefreshLayout);
-
-		}
-		private void Control_DpiChangedRefreshLayout(object sender, EventArgs e)
-		{
-			int closeButtonBottom = BtnClose.PointToScreen(new Point(0, BtnClose.Height)).Y;
-			// Calculate the target height for the ListBox so its bottom matches the button's bottom
-			// We need the ListBox's current screen location to figure out how tall it needs to be.
-			Point listBoxScreenTop = LbClueSelect.PointToScreen(Point.Empty);
-			// The new required height in pixels
-			int newListBoxHeight = closeButtonBottom - listBoxScreenTop.Y;
-			// Apply the new height to the ListBox
-			if (LbClueSelect.Height != newListBoxHeight)
+			//LbClueSelect.Dock = DockStyle.None;
+			if (LbClueSelect.Bottom != BtnClose.Bottom)
 			{
-				LbClueSelect.Height = newListBoxHeight;
-				// Because we manually changed size outside of TLP logic, 
-				// force the parent TLP to re-layout just in case margins were affected.
-				tableLayoutPanel2.PerformLayout();
+				//LbClueSelect.Height += 10;
+				//this.Height -= 10;
+				//LbClueSelect.Height +=BtnClose.Bottom-LbClueSelect.Bottom;
 			}
-		}
-		private void CluesReference_DpiChangedAfterParent(object sender, EventArgs e)
-		{
-
 		}
 		private void CluesReference_Load(object sender, EventArgs e)
 		{
 
 		}
-		private void CluesReference_SizeChanged(object sender, EventArgs e)
+		private void CluesReference_DpiChanged(object sender, DpiChangedEventArgs e)
 		{
+			if (LbClueSelect.Bottom!=BtnClose.Bottom)
+			{
+				//LbClueSelect.Height +=BtnClose.Bottom-LbClueSelect.Bottom;
+			}
 		}
 		private void LoadCsvData()
 		{

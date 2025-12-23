@@ -39,7 +39,6 @@ namespace Crossword_Filler
 		public System.Windows.Forms.TextBox TbRowNo;
 		public System.Windows.Forms.TextBox TbColNo;
 		private System.Windows.Forms.Button BtnRefVew;
-		private System.Windows.Forms.Label label10;
 		private System.Windows.Forms.Label label12;
 		private System.Windows.Forms.TextBox clickedTB;
 		private System.Windows.Forms.ToolTip toolTip1;
@@ -105,7 +104,6 @@ namespace Crossword_Filler
 			TbRowNo = new TextBox();
 			TbColNo = new TextBox();
 			BtnRefVew = new Button();
-			label10 = new Label();
 			label12 = new Label();
 			toolTip1 = new ToolTip(components);
 			TBClueReview = new TextBox();
@@ -394,22 +392,12 @@ namespace Crossword_Filler
 			BtnRefVew.UseVisualStyleBackColor = true;
 			BtnRefVew.Click += BtnRefVew_Click;
 			// 
-			// label10
-			// 
-			label10.Image = Properties.Resources.UpDown;
-			label10.ImageAlign = ContentAlignment.MiddleLeft;
-			label10.Location = new Point(130, 112);
-			label10.Name = "label10";
-			label10.Size = new Size(21, 18);
-			label10.TabIndex = 38;
-			label10.TextAlign = ContentAlignment.MiddleLeft;
-			// 
 			// label12
 			// 
 			label12.AutoSize = true;
 			label12.Font = new Font("Segoe UI", 9F, FontStyle.Italic, GraphicsUnit.Point, 0);
 			label12.ImageAlign = ContentAlignment.MiddleLeft;
-			label12.Location = new Point(157, 112);
+			label12.Location = new Point(144, 112);
 			label12.Name = "label12";
 			label12.Size = new Size(236, 15);
 			label12.TabIndex = 39;
@@ -506,7 +494,7 @@ namespace Crossword_Filler
 			tbWordLengths.ForeColor = Color.Red;
 			tbWordLengths.Location = new Point(398, 3);
 			tbWordLengths.Name = "tbWordLengths";
-			tbWordLengths.Size = new Size(44, 25);
+			tbWordLengths.Size = new Size(55, 25);
 			tbWordLengths.TabIndex = 50;
 			tbWordLengths.TextAlign = HorizontalAlignment.Center;
 			// 
@@ -558,7 +546,7 @@ namespace Crossword_Filler
 			tableLayoutPanel2.Name = "tableLayoutPanel2";
 			tableLayoutPanel2.RowCount = 1;
 			tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-			tableLayoutPanel2.Size = new Size(445, 32);
+			tableLayoutPanel2.Size = new Size(456, 32);
 			tableLayoutPanel2.TabIndex = 52;
 			// 
 			// ClueExplorer
@@ -570,7 +558,6 @@ namespace Crossword_Filler
 			Controls.Add(tableLayoutPanel1);
 			Controls.Add(groupBox1);
 			Controls.Add(label12);
-			Controls.Add(label10);
 			Controls.Add(TbColNo);
 			Controls.Add(TbRowNo);
 			Controls.Add(TbCurSoln);
@@ -606,7 +593,7 @@ namespace Crossword_Filler
 			label12.SendToBack();
 			label14.SendToBack();
 			posSoln = label3.Bottom;
-			posGuess = label2.Bottom - 5;
+			posGuess = label2.Bottom - 7;
 			posClueGuess = label4.Bottom - 2;
 			FormEdgeControl();
 			AddTextBoxes(19, posSoln, "TbSoln");
@@ -727,7 +714,7 @@ namespace Crossword_Filler
 			string clueWords = mainForm.CalcWordSplit(ans);
 			TbSolution.Text = ans.Replace("_", "?");
 			TbCurSoln.Text = ans;
-			tbWordLengths.Text = "(" + clueWords.Substring(0, clueWords.Length - 1) + ")";
+			tbWordLengths.Text = clueWords.Substring(0, clueWords.Length - 1);
 			TbClueNo.Text = cNum.Substring(0, 2);
 			TbClueExplore.Text = "";
 			BtnClueCopy.PerformClick();
@@ -757,7 +744,7 @@ namespace Crossword_Filler
 			TbCurSoln.Text = ans;
 			TbSolution.Text = ans.Replace("_", "?");
 			string clueWords = mainForm.CalcWordSplit(ans);
-			tbWordLengths.Text = "(" + clueWords.Substring(0, clueWords.Length - 1) + ")";
+			tbWordLengths.Text = clueWords.Substring(0, clueWords.Length - 1);
 			UpdateClueExplorer(ans, posSoln, "TbSoln");
 			UpdateClueExplorer(ans, posGuess, "TbGuess");
 			TBClueReview.Text = cText;
@@ -859,7 +846,7 @@ namespace Crossword_Filler
 		}
 		private void BtnMatch_Click(object sender, EventArgs e)
 		{
-			string soln = TbClueExplore.Text;
+			string soln = TbClueExplore.Text.Trim();
 			UpdateClueExplorer("", posClueGuess, "TbClueGuess");
 			string compare = WordFromLetters("TbGuess");
 			UpdateClueExplorer(compare, posGuess, "TbGuess");
@@ -1217,8 +1204,8 @@ namespace Crossword_Filler
 		private string LookUpWd()
 		{
 			string wd;
-			string wdExp = TbClueExplore.Text;
-			string wdSoln = TbSolution.Text;
+			string wdExp = TbClueExplore.Text.Trim();
+			string wdSoln = TbSolution.Text.Trim();
 			if (wdExp == "" && wdSoln == "")
 			{
 				MessageBox.Show("No text to look up");

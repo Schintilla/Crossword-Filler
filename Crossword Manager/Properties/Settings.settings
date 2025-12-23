@@ -1,5 +1,123 @@
 ﻿<?xml version='1.0' encoding='utf-8'?>
-<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)">
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="Crossword_Filler.Properties" GeneratedClassName="Settings">
   <Profiles />
-  <Settings />
+  <Settings>
+    <Setting Name="Colour_Pen" Type="System.Drawing.Color" Scope="User">
+      <Value Profile="(Default)">Black</Value>
+    </Setting>
+    <Setting Name="Colour_Pencil" Type="System.Drawing.Color" Scope="User">
+      <Value Profile="(Default)">LightGray</Value>
+    </Setting>
+    <Setting Name="Colour_ClueNumber" Type="System.Drawing.Color" Scope="User">
+      <Value Profile="(Default)">Red</Value>
+    </Setting>
+    <Setting Name="Colour_TickMark" Type="System.Drawing.Color" Scope="User">
+      <Value Profile="(Default)">Red</Value>
+    </Setting>
+    <Setting Name="LastCrossword" Type="System.String" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="LastJSON" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="RecentFiles" Type="System.Collections.Generic.List&lt;string&gt;" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="Colour_Separators" Type="System.Drawing.Color" Scope="User">
+      <Value Profile="(Default)">Gray</Value>
+    </Setting>
+    <Setting Name="Colour_Highlight" Type="System.Drawing.Color" Scope="User">
+      <Value Profile="(Default)">LightGreen</Value>
+    </Setting>
+    <Setting Name="Colour_Selection" Type="System.Drawing.Color" Scope="User">
+      <Value Profile="(Default)">Yellow</Value>
+    </Setting>
+    <Setting Name="Colour_ClueSolved" Type="System.Drawing.Color" Scope="User">
+      <Value Profile="(Default)">LightGreen</Value>
+    </Setting>
+    <Setting Name="Colour_ClueSelected" Type="System.Drawing.Color" Scope="User">
+      <Value Profile="(Default)">Red</Value>
+    </Setting>
+    <Setting Name="FontLetterSize" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">12</Value>
+    </Setting>
+    <Setting Name="FontLetterFont" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Arial, Bold. Cannot change</Value>
+    </Setting>
+    <Setting Name="NewCrossword_Title" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Crossword</Value>
+    </Setting>
+    <Setting Name="NewCrossword_Version" Type="System.String" Scope="User">
+      <Value Profile="(Default)">1.0</Value>
+    </Setting>
+    <Setting Name="NewCrossword_Author" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="NewCrossword_Copyright" Type="System.String" Scope="User">
+      <Value Profile="(Default)">2026</Value>
+    </Setting>
+    <Setting Name="LookUpURL_Dictionary" Type="System.String" Scope="User">
+      <Value Profile="(Default)">https://www.merriam-webster.com/dictionary/</Value>
+    </Setting>
+    <Setting Name="LookUpURL_Anagram" Type="System.String" Scope="User">
+      <Value Profile="(Default)">https://word.tips/unscramble/</Value>
+    </Setting>
+    <Setting Name="LookUpURL_Synonyms" Type="System.String" Scope="User">
+      <Value Profile="(Default)">https://www.thesaurus.com/browse/</Value>
+    </Setting>
+    <Setting Name="LookUpURL_MissingLetters" Type="System.String" Scope="User">
+      <Value Profile="(Default)">https://www.crosswordsolver.org/solve/</Value>
+    </Setting>
+    <Setting Name="AIAssist_ChatGPT" Type="System.String" Scope="User">
+      <Value Profile="(Default)">https://chatgpt.com/</Value>
+    </Setting>
+    <Setting Name="AIAssist_Gemini" Type="System.String" Scope="User">
+      <Value Profile="(Default)">https://gemini.google.com/app</Value>
+    </Setting>
+    <Setting Name="AIAssist_Poe" Type="System.String" Scope="User">
+      <Value Profile="(Default)">https://poe.com/</Value>
+    </Setting>
+    <Setting Name="AIAssist_Perplexity" Type="System.String" Scope="User">
+      <Value Profile="(Default)">https://www.perplexity.ai/</Value>
+    </Setting>
+    <Setting Name="AIAssist_Other" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="ShortcutKey_Menu" Type="System.String" Scope="User">
+      <Value Profile="(Default)">M</Value>
+    </Setting>
+    <Setting Name="ShortcutKey_Save" Type="System.String" Scope="User">
+      <Value Profile="(Default)">S</Value>
+    </Setting>
+    <Setting Name="ShortcutKey_PencilPen" Type="System.String" Scope="User">
+      <Value Profile="(Default)">G</Value>
+    </Setting>
+    <Setting Name="ShortcutKey_DownSeparator" Type="System.String" Scope="User">
+      <Value Profile="(Default)">D</Value>
+    </Setting>
+    <Setting Name="ShortcutKey_AcrossSeparator" Type="System.String" Scope="User">
+      <Value Profile="(Default)">A</Value>
+    </Setting>
+    <Setting Name="ShortcutKey_UpdateSolved" Type="System.String" Scope="User">
+      <Value Profile="(Default)">U</Value>
+    </Setting>
+    <Setting Name="ShortcutKey_Explorer" Type="System.String" Scope="User">
+      <Value Profile="(Default)">E</Value>
+    </Setting>
+    <Setting Name="ShortcutKey_EnterSolution" Type="System.String" Scope="User">
+      <Value Profile="(Default)">SHIFT-Click on numbered square</Value>
+    </Setting>
+    <Setting Name="ShortcutKey_AddTick" Type="System.String" Scope="User">
+      <Value Profile="(Default)">SHIFT-Click on number</Value>
+    </Setting>
+    <Setting Name="ShortcutKey_ScrollLeft" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Left Arrow</Value>
+    </Setting>
+    <Setting Name="ShortcutKey_ScrollRight" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Right Arrow</Value>
+    </Setting>
+    <Setting Name="LookUpURL_Thesaurus" Type="System.String" Scope="User">
+      <Value Profile="(Default)">https://www.onelook.com/thesaurus/?s=</Value>
+    </Setting>
+  </Settings>
 </SettingsFile>

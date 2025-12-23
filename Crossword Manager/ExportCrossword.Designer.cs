@@ -218,7 +218,7 @@
 			// 
 			// BtnOK
 			// 
-			BtnOK.Location = new System.Drawing.Point(52, 135);
+			BtnOK.Location = new System.Drawing.Point(55, 134);
 			BtnOK.Name = "BtnOK";
 			BtnOK.Size = new System.Drawing.Size(75, 23);
 			BtnOK.TabIndex = 14;
@@ -228,7 +228,7 @@
 			// 
 			// BtnCancel
 			// 
-			BtnCancel.Location = new System.Drawing.Point(141, 135);
+			BtnCancel.Location = new System.Drawing.Point(156, 134);
 			BtnCancel.Name = "BtnCancel";
 			BtnCancel.Size = new System.Drawing.Size(75, 23);
 			BtnCancel.TabIndex = 15;
@@ -267,7 +267,7 @@
 			CbAnswers.AutoSize = true;
 			CbAnswers.Checked = true;
 			CbAnswers.CheckState = System.Windows.Forms.CheckState.Checked;
-			CbAnswers.Location = new System.Drawing.Point(50, 111);
+			CbAnswers.Location = new System.Drawing.Point(48, 105);
 			CbAnswers.Name = "CbAnswers";
 			CbAnswers.Size = new System.Drawing.Size(70, 19);
 			CbAnswers.TabIndex = 18;
@@ -279,7 +279,7 @@
 			CbSolution.AutoSize = true;
 			CbSolution.Checked = true;
 			CbSolution.CheckState = System.Windows.Forms.CheckState.Checked;
-			CbSolution.Location = new System.Drawing.Point(122, 111);
+			CbSolution.Location = new System.Drawing.Point(120, 105);
 			CbSolution.Name = "CbSolution";
 			CbSolution.Size = new System.Drawing.Size(70, 19);
 			CbSolution.TabIndex = 19;
@@ -291,7 +291,7 @@
 			CbHints.AutoSize = true;
 			CbHints.Checked = true;
 			CbHints.CheckState = System.Windows.Forms.CheckState.Checked;
-			CbHints.Location = new System.Drawing.Point(192, 111);
+			CbHints.Location = new System.Drawing.Point(190, 105);
 			CbHints.Name = "CbHints";
 			CbHints.Size = new System.Drawing.Size(54, 19);
 			CbHints.TabIndex = 20;
@@ -338,7 +338,7 @@
 			// 
 			AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 			AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-			ClientSize = new System.Drawing.Size(314, 170);
+			ClientSize = new System.Drawing.Size(314, 163);
 			Controls.Add(tableLayoutPanel1);
 			Controls.Add(CbHints);
 			Controls.Add(CbSolution);
