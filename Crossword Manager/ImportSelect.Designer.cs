@@ -210,7 +210,7 @@
 			BtnImportCurrent.Name = "BtnImportCurrent";
 			BtnImportCurrent.Size = new System.Drawing.Size(98, 23);
 			BtnImportCurrent.TabIndex = 54;
-			BtnImportCurrent.Text = "Append Current";
+			BtnImportCurrent.Text = "Append";
 			toolTip1.SetToolTip(BtnImportCurrent, "Will need to save first if not already saved");
 			BtnImportCurrent.UseVisualStyleBackColor = true;
 			BtnImportCurrent.Click += BtnImportCurrent_Click;
@@ -232,7 +232,7 @@
 			BtnReplace.Name = "BtnReplace";
 			BtnReplace.Size = new System.Drawing.Size(98, 23);
 			BtnReplace.TabIndex = 56;
-			BtnReplace.Text = "Replace Current";
+			BtnReplace.Text = "Replace";
 			toolTip1.SetToolTip(BtnReplace, "Will need to save first if not already saved");
 			BtnReplace.UseVisualStyleBackColor = true;
 			BtnReplace.Click += BtnReplace_Click;

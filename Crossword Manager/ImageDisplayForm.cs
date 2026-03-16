@@ -807,6 +807,7 @@ namespace Crossword_Filler
 					this.Location = new System.Drawing.Point(mainForm.Right - ScalePixelValue(400), mainForm.Top + ScalePixelValue(20));
 					PositionControls();
 					ResetSelectedBox();
+					mainForm.NoCrossword.Visible = false;
 				}
 				else
 				{

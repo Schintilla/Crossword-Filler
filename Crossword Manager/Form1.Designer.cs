@@ -631,9 +631,9 @@
 			NoCrossword.ForeColor = System.Drawing.SystemColors.AppWorkspace;
 			NoCrossword.Location = new System.Drawing.Point(285, 224);
 			NoCrossword.Name = "NoCrossword";
-			NoCrossword.Size = new System.Drawing.Size(376, 40);
+			NoCrossword.Size = new System.Drawing.Size(459, 40);
 			NoCrossword.TabIndex = 58;
-			NoCrossword.Text = "Scan or Import Crossword";
+			NoCrossword.Text = "Load, Scan or Import Crossword";
 			// 
 			// RadioPen
 			// 

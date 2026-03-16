@@ -970,6 +970,7 @@ namespace Crossword_Filler
 		}
 
 		// Add Word Lengths
+
 		private void BtnWordLengths_Click(object sender, EventArgs e)
 		{
 			DialogResult result = MessageBox.Show("Only if clues do not have word lengths. " +
@@ -1015,6 +1016,7 @@ namespace Crossword_Filler
 		}
 
 		// OCR Select
+
 		private void BtnScreenAcross_Click(object sender, EventArgs e)
 		{
 			AcrossDown = "Across";
@@ -1122,6 +1124,7 @@ namespace Crossword_Filler
 		}
 
 		// OCR
+
 		private async void OCRScreen(string AcrossDown)
 		{
 			{
@@ -1701,50 +1704,55 @@ namespace Crossword_Filler
 		// Info
 		private void BtnInfo1_Click(object sender, EventArgs e)
 		{
-			string message = "* Fully check OCR against the raw. Repeat as necessary. " + Environment.NewLine +
-							"* Use OCR PSM options to reduce errors. Then try Pre-Processing. " + Environment.NewLine +
-							"* Start with Scaling and Sharpening. " + Environment.NewLine +
-							"* Once largely optimised proceed to manual correction. " + Environment.NewLine +
-							"* Add Word lengths if scan has none. Only add after all the corrections. " + Environment.NewLine +
-							"* When all is corect proceed to Format for final layout";
+			string message = "Fully check OCR against the raw. Repeat as necessary. " + Environment.NewLine + Environment.NewLine +
+							"Use OCR PSM options to reduce errors. Then try Pre-Processing. " + Environment.NewLine + Environment.NewLine +
+							"Start with Scaling and Sharpening. " + Environment.NewLine + Environment.NewLine +
+							"Once largely optimised proceed to manual correction. " + Environment.NewLine + Environment.NewLine +
+							"Add Word lengths if scan has none. Only add after all the corrections. " + Environment.NewLine + Environment.NewLine +
+							"When all is corect proceed to Format for final layout";
 			InfoForms(message, "Overview");
 		}
 		private void BtnInfo2_Click(object sender, EventArgs e)
 		{
-			string message = "* Word errors will show joined up words. Re-check after edits. " + Environment.NewLine +
-							"* Clue errors will show Clue Numbers not detected by the OCR. " + Environment.NewLine +
-							"* Manually edit. Add number, newline etc. It will then show Bracket Errors. " + Environment.NewLine +
-							"* LF Error will show incorrect LF detection and may mean Bracket Errors. " + Environment.NewLine +
-							"* Can remove LF with Show/Remove. Re-check and re-edit. " + Environment.NewLine +
-							"* Click Format for the final layout.";
+			string message = "Word errors will show joined up words. Re-check after edits. " + Environment.NewLine +
+							"Clue errors will show Clue Numbers not detected by the OCR. " + Environment.NewLine +
+							"Manually edit. Add number, newline etc. It will then show Bracket Errors. " + Environment.NewLine +
+							"LF Error will show incorrect LF detection and may mean Bracket Errors. " + Environment.NewLine +
+							"Can remove LF with Show/Remove. Re-check and re-edit. " + Environment.NewLine +
+							"Click Format for the final layout.";
 			InfoForms(message, "Manual editing");
 		}
 		private void BtnInfo4_Click(object sender, EventArgs e)
 		{
-			string message = "* Start with Tesseract PSM Options and also ' ( '  for poor paragraph detection. " + Environment.NewLine +
-						"* Win OCR uses '(' as delimiter. May be better than Tesseract" + Environment.NewLine +
-						"* Then try the Pre-processing options. Can have up to 3 separate profiles. " + Environment.NewLine +
-						"* Can update each to fine-tune. Can switch between each. " + Environment.NewLine +
-						"* Original will show no pre-processing. Can still use PSM Mode. " + Environment.NewLine +
-						"* Once largely optimised proceed to manual correction. +Environment.NewLine";
+			string message = "Start with Tesseract PSM Options and also ' ( '  for poor paragraph detection. " + Environment.NewLine +
+						"Win OCR uses '(' as delimiter. May be better than Tesseract" + Environment.NewLine +
+						"Then try the Pre-processing options. Can have up to 3 separate profiles. " + Environment.NewLine +
+						"Can update each to fine-tune. Can switch between each. " + Environment.NewLine +
+						"Original will show no pre-processing. Can still use PSM Mode. " + Environment.NewLine +
+						"Once largely optimised proceed to manual correction. +Environment.NewLine";
 			InfoForms(message, "OCR and Pre-processing");
 		}
 		private void BtnInfo5_Click(object sender, EventArgs e)
 		{
-			string message = "* Scale setable - always try first with x2." + Environment.NewLine +
-			"* Sharpen settable. Higher creates halos. " + Environment.NewLine +
-			"* CLAHE (clipLimit: 2.0, tileGridSize: 8) - " + Environment.NewLine +
-			"* Denoise set to 8. Typically 5 to 15. Higher smooths more but blurs text. " + Environment.NewLine +
-			"* Median set to 3. Typically 3 or 5. Smaller less bluring and for fine isolated noise. " + Environment.NewLine +
-			"* LMeans set to 4. Typically 3 to 6. Reduced number of colours to k value. " + Environment.NewLine +
-			"* Adaptive Filtering: BlockSize is pixel size for calculating the threshold." +
-			"* Smaller means more sensitive. " + Environment.NewLine +
-			"* Adaptive C subtracts from the adpative threshold. " +
-			"* A positive C is higher threshold and more pixels black. Neg more pixels white";
+			string message = "Scale setable - always try first with x2." + Environment.NewLine +
+			"Sharpen settable. Higher creates halos. " + Environment.NewLine +
+			"CLAHE (clipLimit: 2.0, tileGridSize: 8) - " + Environment.NewLine +
+			"Denoise set to 8. Typically 5 to 15. Higher smooths more but blurs text. " + Environment.NewLine +
+			"Median set to 3. Typically 3 or 5. Smaller less bluring and for fine isolated noise. " + Environment.NewLine +
+			"LMeans set to 4. Typically 3 to 6. Reduced number of colours to k value. " + Environment.NewLine +
+			"Adaptive Filtering: BlockSize is pixel size for calculating the threshold." +
+			"Smaller means more sensitive. " + Environment.NewLine +
+			"Adaptive C subtracts from the adpative threshold. " +
+			"A positive C is higher threshold and more pixels black. Neg more pixels white";
 			InfoForms(message, "Pre-processing Overview");
 		}
 		private void InfoForms(string message, string title)
 		{
+			if (Application.OpenForms.Cast<Form>().FirstOrDefault(f => f.Text == title && f.Visible) is Form target)
+			{
+				target.Activate();
+				return;
+			}
 			int formWidth = ScalePixelValue(350);
 			int formHeight = ScalePixelValue(220);
 			int x = this.Location.X + (this.Width - formWidth) / 2;
@@ -1759,6 +1767,7 @@ namespace Crossword_Filler
 				AutoScaleMode = AutoScaleMode.Dpi,
 				//AutoSize=;
 				StartPosition = FormStartPosition.Manual,
+				Padding = new Padding(10, 5, 10, 5),
 				Location = new System.Drawing.Point(x, y),
 			};
 			var waitLabel = new System.Windows.Forms.Label
@@ -1770,7 +1779,7 @@ namespace Crossword_Filler
 				//Location = new System.Drawing.Point(LoadSVG.ScaleDPIPixel(8), LoadSVG.ScaleDPIPixel(8)) // Position the label
 
 				Dock = DockStyle.Fill, // Label fills the entire form area
-				Margin = new Padding(30), // Add some padding around the text
+				//Margin = new Padding(0), // Add some padding around the text
 				TextAlign = System.Drawing.ContentAlignment.MiddleLeft,
 				AutoSize = true,
 				MaximumSize = new System.Drawing.Size(250, 0),

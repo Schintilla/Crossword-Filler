@@ -67,7 +67,9 @@ namespace Crossword_Filler
 		private List<CellDataRecord> items;
 		private Dictionary<string, List<Line>> _linesDictionary = new Dictionary<string, List<Line>>();
 		public Dictionary<string, ClueData> clueData = new Dictionary<string, ClueData>();
-		// Startup
+
+		// Form Startup
+
 		public Form1(string[] args)
 		{
 			InitializeComponent();
@@ -145,7 +147,9 @@ namespace Crossword_Filler
 			{
 				fileCWPathName = "blank";
 				fileCWPathNameCurrent = "blank";
-				importToolStripMenuItem.PerformClick(); // actually newTool
+				dataGridView1.Left = (panel1.Width - ScalePixelValue(10) + PictureBoxClues.Left - dataGridView1.Width) / 2;
+				this.Text = appNameVersion;
+				importToolStripMenuItem.PerformClick(); // actually newToolStripMenuItem_Click
 			}
 			else
 			{
@@ -156,7 +160,8 @@ namespace Crossword_Filler
 			}
 		}
 
-		// Select image size
+		// Select image size for DPI
+
 		private void SetDpiAwareButtonIcons()
 		{
 			int height;
@@ -260,9 +265,8 @@ namespace Crossword_Filler
 			ReLoad();
 		}
 
-		
-	
-		// Setup	
+		// Setup Crossword Grid, Scratchpad and Side Menu	
+
 		private void CrosswordGridSetup(int rowCnt, int colCnt)
 		{
 
@@ -385,10 +389,11 @@ namespace Crossword_Filler
 
 		}
 
-		// Form/Datagridview trigger methods
+		// Form Datagridview trigger methods
 
 		private void Form1_KeyDown(object sender, KeyEventArgs e)
 		{
+			if (NoCrossword.Visible == true) return;
 			if (e.Control && e.KeyCode == Keys.Left)
 			{
 				bPrev_Click_1(BtnPrev, EventArgs.Empty);
@@ -450,6 +455,7 @@ namespace Crossword_Filler
 		}
 		private void dataGridView1_KeyPress(object sender, KeyPressEventArgs e)
 		{
+			if (NoCrossword.Visible == true) return;
 			DataGridViewCell currentCell = dataGridView1.CurrentCell;
 			selectedRow = currentCell.RowIndex;
 			selectedCol = currentCell.ColumnIndex;
@@ -493,6 +499,7 @@ namespace Crossword_Filler
 		}
 		private void dataGridView1_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
 		{
+			if (NoCrossword.Visible == true) return;
 			mouseClk = true;
 			DataGridView dgv = dataGridView1;
 			var cell = dgv.Rows[e.RowIndex].Cells[e.ColumnIndex];
@@ -772,6 +779,7 @@ namespace Crossword_Filler
 		}
 		private void newToolStripMenuItem_Click(object sender, EventArgs e)
 		{
+			//if (NoCrossword.Visible == true) return;
 			NewLoadClose();
 			fileCWPathName = Path.Combine(appPath, "CWData blank.cjz");
 			newJSONCluesFnAppText(fileCWPathName);
@@ -780,6 +788,7 @@ namespace Crossword_Filler
 			tbCWNo.Text = "1"; // set to "0"?
 			dataAdded = false;
 			NoCrossword.Visible = true;
+			NoCrossword.Left = dataGridView1.Left+ (dataGridView1.Width-NoCrossword.Width)/2;
 			LoadData(fileCWPathName); // loads blank
 			_linesDictionary.Clear();
 			TbRichTextAcrossClues.Text = "";
@@ -817,6 +826,7 @@ namespace Crossword_Filler
 		}
 		private void saveasToolStripMenuItem_Click(object sender, EventArgs e)
 		{
+			if (NoCrossword.Visible == true) return;
 			RecordUpdate();
 			SaveData(fileCWPathNameCurrent);
 			string sourceZip = fileCWPathNameCurrent;
@@ -832,10 +842,12 @@ namespace Crossword_Filler
 		}
 		private void saveToolStripMenuItem_Click(object sender, EventArgs e)
 		{
+			if (NoCrossword.Visible == true) return;
 			NewLoadClose();
 		}
 		private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
 		{
+			if (NoCrossword.Visible == true) return;
 			NewLoadClose();
 			DeleteCrossword();
 		}
@@ -853,18 +865,22 @@ namespace Crossword_Filler
 		}
 		private void cypticExplorerToolStripMenuItem_Click(object sender, EventArgs e)
 		{
+			if (NoCrossword.Visible == true) return;
 			BtnLoadExplorer_Click(BtnLoadExplorer, EventArgs.Empty);
 		}
 		private void hintToolStripMenuItem_Click(object sender, EventArgs e)
 		{
+			if (NoCrossword.Visible == true) return;
 			HintDisplay();
 		}
 		private void solutionToolStripMenuItem_Click(object sender, EventArgs e)
 		{
+			if (NoCrossword.Visible == true) return;
 			SolutionDisplay();
 		}
 		private void cheatToolStripMenuItem_Click(object sender, EventArgs e)
 		{
+			if (NoCrossword.Visible == true) return;
 			if (TbRichTextAcrossClues.Visible == false)
 			{
 				MessageBox.Show("No solution stored. Select scanned image");
@@ -1191,10 +1207,11 @@ namespace Crossword_Filler
 			}
 		}
 
-		// Crossword Navigation and Update
+		// Information buttons
 
 		private void BtnCWInfo_Click(object sender, EventArgs e)
 		{
+			if (NoCrossword.Visible == true) return;
 			var currentRecord = dataManager.GetCurrentRecord();
 			string[] refData = currentRecord.Reference.ToString().Split(';');
 			string[] paddedData = refData.Take(4)
@@ -1229,12 +1246,16 @@ namespace Crossword_Filler
 		}
 		private void BtnCWKeys_Click(object sender, EventArgs e)
 		{
+			if (NoCrossword.Visible == true) return;
 			MessageBox.Show("Use Cursor Keys to move" + Environment.NewLine +
 							"SPACE to delete letter" + Environment.NewLine +
 							"Will convert to uppercase" + Environment.NewLine +
 							"SHIFT Click Clue for easy entry" + Environment.NewLine +
 							"SHIFT Click to add/delete tick to Clues image", "Crossword Entry Keys");
 		}
+
+		// Navigation buttons
+
 		private void bNext_Click_1(object sender, EventArgs e)
 		{
 			if (tbCWNo.Text != "" && tbCWNo.Text != "0" && int.Parse(tbCWNo.Text) != int.Parse(tbTotalCW.Text))
@@ -1256,6 +1277,7 @@ namespace Crossword_Filler
 		}
 		private void BtnJump_Click_1(object sender, EventArgs e)
 		{
+			if (NoCrossword.Visible == true) return;
 			if (tbTotalCW.Text == "0" || tbTotalCW.Text == "")
 			{
 				return;
@@ -1293,6 +1315,7 @@ namespace Crossword_Filler
 		}
 		private void BtnUpdate_Click_1(object sender, EventArgs e) //Save
 		{
+			if (NoCrossword.Visible == true) return;
 			NewLoadClose();
 		}
 		public void ReLoad()
@@ -1375,6 +1398,11 @@ namespace Crossword_Filler
 				//bool success = SetRichTextBoxLineSpacing(TbRichTextAcrossClues, 180);
 				RadioPen.Checked = true;
 				dataGridView1.Focus();
+			}
+			else
+			{
+				NoCrossword.Visible = true;
+				NoCrossword.BringToFront();
 			}
 		}
 		public void LoadCurrentRecord() // load into rowCnt, tbCWNo, Reference, Scratchpad and ticks. Then grid letters etc
@@ -1679,7 +1707,7 @@ namespace Crossword_Filler
 			puzForm.Show();
 		}
 
-		//Delete crossword
+		// Delete crossword
 
 		private void DeleteCrossword()
 		{
@@ -2620,6 +2648,7 @@ namespace Crossword_Filler
 
 		private void BtnLoadExplorer_Click(object sender, EventArgs e)
 		{
+			if (NoCrossword.Visible == true) return;
 			if (Application.OpenForms["ClueExplorer"] == null)
 			{
 				Screen currentScreen = Screen.FromControl(this);
@@ -2977,10 +3006,12 @@ namespace Crossword_Filler
 
 		private void AcrossSeparator_Click(object sender, EventArgs e)
 		{
+			if (NoCrossword.Visible == true) return;
 			ToggleCellBorder(dataGridView1.CurrentCell, BorderSide.Right);
 		}
 		private void DownSeparator_Click(object sender, EventArgs e)
 		{
+			if (NoCrossword.Visible == true) return;
 			ToggleCellBorder(dataGridView1.CurrentCell, BorderSide.Bottom);
 		}
 		private void ClearAllBorders()
@@ -3030,13 +3061,14 @@ namespace Crossword_Filler
 
 		private void BtnGoogle_Click(object sender, EventArgs e)
 		{
-
+			if (NoCrossword.Visible == true) return;
 			string searchURL = "https://www.google.com/search?q=" + TbWordLookUp.Text.Replace("?", "");
 			//Process.Start("chrome.exe", searchURL);
 			dataGridView1.Focus();
 		}
 		private void BtnScratchPad_Click(object sender, EventArgs e)
 		{
+			if (NoCrossword.Visible == true) return;
 			int i = 0;
 			if (DataGridScratchPad.Height == 0)
 			{
@@ -3254,7 +3286,6 @@ namespace Crossword_Filler
 			}
 			return clueWords;
 		}
-
 		private void label13_Click(object sender, EventArgs e)
 		{
 
