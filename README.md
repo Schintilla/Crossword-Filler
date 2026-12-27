@@ -42,7 +42,7 @@ The [`Sample`](./Sample/) folder contains example crossword images and `.puz`/`.
 #### Option 1: Run a Release Build
 1. Go to the [Releases](../../releases) page and download a release archive.
 2. Extract the files to a folder on your PC.
-3. Run `CrosswordManager.exe`.
+3. Run `Crossword Manager.exe`.
 
 #### Option 2: Build from Source
 1. Clone the repository:
