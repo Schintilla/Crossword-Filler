@@ -1108,11 +1108,14 @@ namespace Crossword_Filler
 		}
 		public void NewLoadClose()
 		{
-			if (fileCWPathNameCurrent.Contains("blank") && dataManager.Records.Count != 0)
+			if (string.IsNullOrEmpty(fileCWPathNameCurrent)) return;
+
+			bool isBlank = fileCWPathNameCurrent.Contains("blank", StringComparison.OrdinalIgnoreCase);
+			if (isBlank && dataManager.Records.Count != 0)
 			{
 				SaveAsJSONZIP();
 			}
-			if (fileCWPathNameCurrent.Contains("blank") == false)
+			if (!isBlank)
 			{
 				NoCrossword.Visible = false;
 				RecordUpdate();
@@ -1185,7 +1188,7 @@ namespace Crossword_Filler
 		private void LoadRecentFiles()
 		{
 			//recentFiles = userSettings.RecentFiles;
-			recentFiles = Properties.Settings.Default.RecentFiles;
+			recentFiles = Properties.Settings.Default.RecentFiles ?? new List<string>();
 		}
 		private void AddToRecentFiles(string filePathName)
 		{
@@ -1216,7 +1219,7 @@ namespace Crossword_Filler
 		private void UpdateRecentFilesMenu()
 		{
 			recentFilesToolStripMenuItem.DropDownItems.Clear();
-			if (string.IsNullOrEmpty(recentFiles.ToString())) return;
+			if (recentFiles == null || recentFiles.Count == 0) return;
 			foreach (var file in recentFiles)
 			{
 				var item = new ToolStripMenuItem(file);
