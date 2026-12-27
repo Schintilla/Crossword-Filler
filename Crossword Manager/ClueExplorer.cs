@@ -1117,11 +1117,13 @@ namespace Crossword_Filler
 			if (wdSearch == "") { return; }
 			if (wdSearch.IndexOf(" ") > 0)
 			{
-				searchURL = "https://www.onelook.com/thesaurus/?s=" + wdSearch;
+				//searchURL = "https://www.onelook.com/thesaurus/?s=" + wdSearch;
+				searchURL=Properties.Settings.Default.LookUpURL_Synonyms + wdSearch;
 			}
 			else
 			{
-				searchURL = "https://www.merriam-webster.com/dictionary/" + wdSearch;
+				// searchURL = "https://www.merriam-webster.com/dictionary/" + wdSearch;
+				searchURL=Properties.Settings.Default.LookUpURL_Dictionary + wdSearch;
 			}
 			Process.Start(new ProcessStartInfo
 			{
@@ -1133,7 +1135,8 @@ namespace Crossword_Filler
 		{
 			string wdSearch = LookUpWd();
 			if (wdSearch == "") { return; }
-			string searchURL = "https://www.thesaurus.com/browse/" + wdSearch;
+			//string searchURL = "https://www.thesaurus.com/browse/" + wdSearch;
+			string searchURL=Properties.Settings.Default.LookUpURL_Synonyms + wdSearch;
 			Process.Start(new ProcessStartInfo
 			{
 				FileName = searchURL,
@@ -1144,7 +1147,8 @@ namespace Crossword_Filler
 		{
 			string wd = WordFromLetters("TbGuess");
 			if (wd == "" || wd.IndexOf("_") < 0) { return; }
-			string searchURL = "https://www.crosswordsolver.org/solve/" + wd;
+			//string searchURL = "https://www.crosswordsolver.org/solve/" + wd;
+			string searchURL=Properties.Settings.Default.LookUpURL_MissingLetters + wd;
 			Process.Start(new ProcessStartInfo
 			{
 				FileName = searchURL,
@@ -1155,7 +1159,8 @@ namespace Crossword_Filler
 		{
 			string wdSearch = LookUpWd();
 			if (wdSearch == "") return;
-			string searchURL = "https://word.tips/unscramble/" + wdSearch;
+			// string searchURL = "https://word.tips/unscramble/" + wdSearch;
+			string searchURL=Properties.Settings.Default.LookUpURL_Anagram + wdSearch;
 			Process.Start(new ProcessStartInfo
 			{
 				FileName = searchURL,

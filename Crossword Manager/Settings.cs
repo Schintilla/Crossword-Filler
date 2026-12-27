@@ -52,7 +52,7 @@ namespace Crossword_Filler
 			foreach (System.Configuration.SettingsProperty settingsProperty in Properties.Settings.Default.Properties)
 			{
 				string catName = settingsProperty.Name;
-				int splitIndex = catName.IndexOf("_");
+				int splitIndex = catName.IndexOf("_"); //Underscore implies a user setting
 				if (splitIndex < 0) continue;
 				string btnTxt = "Paste";
 				if (catName.Contains("Colour"))
@@ -109,6 +109,9 @@ namespace Crossword_Filler
 			dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
 			SizeFormToDGVWidth();
 		}
+
+
+
 		public class SettingItem
 		{
 			public string Category { get; set; }

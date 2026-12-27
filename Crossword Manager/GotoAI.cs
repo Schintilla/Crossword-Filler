@@ -275,19 +275,23 @@ namespace Crossword_Filler
 			}
 			if (RadioPerplexity.Checked == true)
 			{
-				searchURL = "https://www.perplexity.ai/";
+				//searchURL = "https://www.perplexity.ai/";
+				searchURL= Properties.Settings.Default.AIAssist_Perplexity;
 			}
 			else if (RadioGemini.Checked == true)
 			{
-				searchURL = "https://gemini.google.com/app";
+				//searchURL = "https://gemini.google.com/app";
+				searchURL= Properties.Settings.Default.AIAssist_Gemini;
 			}
 			else if (RadioPoe.Checked == true)
 			{
-				searchURL = "https://poe.com/";
+				//searchURL = "https://poe.com/";
+				searchURL= Properties.Settings.Default.AIAssist_Poe;
 			}
 			else if (RadioChatGPT.Checked == true)
 			{
-				searchURL = "https://chatgpt.com/";
+				//searchURL = "https://chatgpt.com/";
+				searchURL= Properties.Settings.Default.AIAssist_ChatGPT;
 			}
 			else if (RadioCustom.Checked == true)
 			{

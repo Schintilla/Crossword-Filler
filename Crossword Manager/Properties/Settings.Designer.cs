@@ -12,7 +12,7 @@ namespace Crossword_Filler.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.14.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "18.5.0.0")]
     internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
         
         private static Settings defaultInstance = ((Settings)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new Settings())));
@@ -26,48 +26,48 @@ namespace Crossword_Filler.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("Black")]
-        public global::System.Drawing.Color Colour_Pen {
+        public global::System.Drawing.Color ColourPen {
             get {
-                return ((global::System.Drawing.Color)(this["Colour_Pen"]));
+                return ((global::System.Drawing.Color)(this["ColourPen"]));
             }
             set {
-                this["Colour_Pen"] = value;
+                this["ColourPen"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("LightGray")]
-        public global::System.Drawing.Color Colour_Pencil {
+        public global::System.Drawing.Color ColourPencil {
             get {
-                return ((global::System.Drawing.Color)(this["Colour_Pencil"]));
+                return ((global::System.Drawing.Color)(this["ColourPencil"]));
             }
             set {
-                this["Colour_Pencil"] = value;
+                this["ColourPencil"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("Red")]
-        public global::System.Drawing.Color Colour_ClueNumber {
+        public global::System.Drawing.Color ColourClueNumber {
             get {
-                return ((global::System.Drawing.Color)(this["Colour_ClueNumber"]));
+                return ((global::System.Drawing.Color)(this["ColourClueNumber"]));
             }
             set {
-                this["Colour_ClueNumber"] = value;
+                this["ColourClueNumber"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("Red")]
-        public global::System.Drawing.Color Colour_TickMark {
+        public global::System.Drawing.Color ColourTickMark {
             get {
-                return ((global::System.Drawing.Color)(this["Colour_TickMark"]));
+                return ((global::System.Drawing.Color)(this["ColourTickMark"]));
             }
             set {
-                this["Colour_TickMark"] = value;
+                this["ColourTickMark"] = value;
             }
         }
         
@@ -109,60 +109,60 @@ namespace Crossword_Filler.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("Gray")]
-        public global::System.Drawing.Color Colour_Separators {
+        public global::System.Drawing.Color ColourSeparators {
             get {
-                return ((global::System.Drawing.Color)(this["Colour_Separators"]));
+                return ((global::System.Drawing.Color)(this["ColourSeparators"]));
             }
             set {
-                this["Colour_Separators"] = value;
+                this["ColourSeparators"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("LightGreen")]
-        public global::System.Drawing.Color Colour_Highlight {
+        public global::System.Drawing.Color ColourHighlight {
             get {
-                return ((global::System.Drawing.Color)(this["Colour_Highlight"]));
+                return ((global::System.Drawing.Color)(this["ColourHighlight"]));
             }
             set {
-                this["Colour_Highlight"] = value;
+                this["ColourHighlight"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("Yellow")]
-        public global::System.Drawing.Color Colour_Selection {
+        public global::System.Drawing.Color ColourSelection {
             get {
-                return ((global::System.Drawing.Color)(this["Colour_Selection"]));
+                return ((global::System.Drawing.Color)(this["ColourSelection"]));
             }
             set {
-                this["Colour_Selection"] = value;
+                this["ColourSelection"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("LightGreen")]
-        public global::System.Drawing.Color Colour_ClueSolved {
+        public global::System.Drawing.Color ColourClueSolved {
             get {
-                return ((global::System.Drawing.Color)(this["Colour_ClueSolved"]));
+                return ((global::System.Drawing.Color)(this["ColourClueSolved"]));
             }
             set {
-                this["Colour_ClueSolved"] = value;
+                this["ColourClueSolved"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("Red")]
-        public global::System.Drawing.Color Colour_ClueSelected {
+        public global::System.Drawing.Color ColourClueSelected {
             get {
-                return ((global::System.Drawing.Color)(this["Colour_ClueSelected"]));
+                return ((global::System.Drawing.Color)(this["ColourClueSelected"]));
             }
             set {
-                this["Colour_ClueSelected"] = value;
+                this["ColourClueSelected"] = value;
             }
         }
         
@@ -193,48 +193,48 @@ namespace Crossword_Filler.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("Crossword")]
-        public string NewCrossword_Title {
+        public string NewCrosswordTitle {
             get {
-                return ((string)(this["NewCrossword_Title"]));
+                return ((string)(this["NewCrosswordTitle"]));
             }
             set {
-                this["NewCrossword_Title"] = value;
+                this["NewCrosswordTitle"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("1.0")]
-        public string NewCrossword_Version {
+        public string NewCrosswordVersion {
             get {
-                return ((string)(this["NewCrossword_Version"]));
+                return ((string)(this["NewCrosswordVersion"]));
             }
             set {
-                this["NewCrossword_Version"] = value;
+                this["NewCrosswordVersion"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string NewCrossword_Author {
+        public string NewCrosswordAuthor {
             get {
-                return ((string)(this["NewCrossword_Author"]));
+                return ((string)(this["NewCrosswordAuthor"]));
             }
             set {
-                this["NewCrossword_Author"] = value;
+                this["NewCrosswordAuthor"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("2026")]
-        public string NewCrossword_Copyright {
+        public string NewCrosswordCopyright {
             get {
-                return ((string)(this["NewCrossword_Copyright"]));
+                return ((string)(this["NewCrosswordCopyright"]));
             }
             set {
-                this["NewCrossword_Copyright"] = value;
+                this["NewCrosswordCopyright"] = value;
             }
         }
         
@@ -337,156 +337,156 @@ namespace Crossword_Filler.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string AIAssist_Other {
+        public string AIAssistOther {
             get {
-                return ((string)(this["AIAssist_Other"]));
+                return ((string)(this["AIAssistOther"]));
             }
             set {
-                this["AIAssist_Other"] = value;
+                this["AIAssistOther"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("M")]
-        public string ShortcutKey_Menu {
+        public string ShortcutKeyMenu {
             get {
-                return ((string)(this["ShortcutKey_Menu"]));
+                return ((string)(this["ShortcutKeyMenu"]));
             }
             set {
-                this["ShortcutKey_Menu"] = value;
+                this["ShortcutKeyMenu"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("S")]
-        public string ShortcutKey_Save {
+        public string ShortcutKeySave {
             get {
-                return ((string)(this["ShortcutKey_Save"]));
+                return ((string)(this["ShortcutKeySave"]));
             }
             set {
-                this["ShortcutKey_Save"] = value;
+                this["ShortcutKeySave"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("G")]
-        public string ShortcutKey_PencilPen {
+        public string ShortcutKeyPencilPen {
             get {
-                return ((string)(this["ShortcutKey_PencilPen"]));
+                return ((string)(this["ShortcutKeyPencilPen"]));
             }
             set {
-                this["ShortcutKey_PencilPen"] = value;
+                this["ShortcutKeyPencilPen"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("D")]
-        public string ShortcutKey_DownSeparator {
+        public string ShortcutKeyDownSeparator {
             get {
-                return ((string)(this["ShortcutKey_DownSeparator"]));
+                return ((string)(this["ShortcutKeyDownSeparator"]));
             }
             set {
-                this["ShortcutKey_DownSeparator"] = value;
+                this["ShortcutKeyDownSeparator"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("A")]
-        public string ShortcutKey_AcrossSeparator {
+        public string ShortcutKeyAcrossSeparator {
             get {
-                return ((string)(this["ShortcutKey_AcrossSeparator"]));
+                return ((string)(this["ShortcutKeyAcrossSeparator"]));
             }
             set {
-                this["ShortcutKey_AcrossSeparator"] = value;
+                this["ShortcutKeyAcrossSeparator"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("U")]
-        public string ShortcutKey_UpdateSolved {
+        public string ShortcutKeyUpdateSolved {
             get {
-                return ((string)(this["ShortcutKey_UpdateSolved"]));
+                return ((string)(this["ShortcutKeyUpdateSolved"]));
             }
             set {
-                this["ShortcutKey_UpdateSolved"] = value;
+                this["ShortcutKeyUpdateSolved"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("E")]
-        public string ShortcutKey_Explorer {
+        public string ShortcutKeyExplorer {
             get {
-                return ((string)(this["ShortcutKey_Explorer"]));
+                return ((string)(this["ShortcutKeyExplorer"]));
             }
             set {
-                this["ShortcutKey_Explorer"] = value;
+                this["ShortcutKeyExplorer"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("SHIFT-Click on numbered square")]
-        public string ShortcutKey_EnterSolution {
+        public string ShortcutKeyEnterSolution {
             get {
-                return ((string)(this["ShortcutKey_EnterSolution"]));
+                return ((string)(this["ShortcutKeyEnterSolution"]));
             }
             set {
-                this["ShortcutKey_EnterSolution"] = value;
+                this["ShortcutKeyEnterSolution"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("SHIFT-Click on number")]
-        public string ShortcutKey_AddTick {
+        public string ShortcutKeyAddTick {
             get {
-                return ((string)(this["ShortcutKey_AddTick"]));
+                return ((string)(this["ShortcutKeyAddTick"]));
             }
             set {
-                this["ShortcutKey_AddTick"] = value;
+                this["ShortcutKeyAddTick"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("Left Arrow")]
-        public string ShortcutKey_ScrollLeft {
+        public string ShortcutKeyScrollLeft {
             get {
-                return ((string)(this["ShortcutKey_ScrollLeft"]));
+                return ((string)(this["ShortcutKeyScrollLeft"]));
             }
             set {
-                this["ShortcutKey_ScrollLeft"] = value;
+                this["ShortcutKeyScrollLeft"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("Right Arrow")]
-        public string ShortcutKey_ScrollRight {
+        public string ShortcutKeyScrollRight {
             get {
-                return ((string)(this["ShortcutKey_ScrollRight"]));
+                return ((string)(this["ShortcutKeyScrollRight"]));
             }
             set {
-                this["ShortcutKey_ScrollRight"] = value;
+                this["ShortcutKeyScrollRight"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("https://www.onelook.com/thesaurus/?s=")]
-        public string LookUpURL_Thesaurus {
+        public string LookUpURLThesaurus {
             get {
-                return ((string)(this["LookUpURL_Thesaurus"]));
+                return ((string)(this["LookUpURLThesaurus"]));
             }
             set {
-                this["LookUpURL_Thesaurus"] = value;
+                this["LookUpURLThesaurus"] = value;
             }
         }
     }

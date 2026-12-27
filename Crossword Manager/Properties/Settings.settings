@@ -2,16 +2,16 @@
 <SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="Crossword_Filler.Properties" GeneratedClassName="Settings">
   <Profiles />
   <Settings>
-    <Setting Name="Colour_Pen" Type="System.Drawing.Color" Scope="User">
+    <Setting Name="ColourPen" Type="System.Drawing.Color" Scope="User">
       <Value Profile="(Default)">Black</Value>
     </Setting>
-    <Setting Name="Colour_Pencil" Type="System.Drawing.Color" Scope="User">
+    <Setting Name="ColourPencil" Type="System.Drawing.Color" Scope="User">
       <Value Profile="(Default)">LightGray</Value>
     </Setting>
-    <Setting Name="Colour_ClueNumber" Type="System.Drawing.Color" Scope="User">
+    <Setting Name="ColourClueNumber" Type="System.Drawing.Color" Scope="User">
       <Value Profile="(Default)">Red</Value>
     </Setting>
-    <Setting Name="Colour_TickMark" Type="System.Drawing.Color" Scope="User">
+    <Setting Name="ColourTickMark" Type="System.Drawing.Color" Scope="User">
       <Value Profile="(Default)">Red</Value>
     </Setting>
     <Setting Name="LastCrossword" Type="System.String" Scope="User">
@@ -23,19 +23,19 @@
     <Setting Name="RecentFiles" Type="System.Collections.Generic.List&lt;string&gt;" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
-    <Setting Name="Colour_Separators" Type="System.Drawing.Color" Scope="User">
+    <Setting Name="ColourSeparators" Type="System.Drawing.Color" Scope="User">
       <Value Profile="(Default)">Gray</Value>
     </Setting>
-    <Setting Name="Colour_Highlight" Type="System.Drawing.Color" Scope="User">
+    <Setting Name="ColourHighlight" Type="System.Drawing.Color" Scope="User">
       <Value Profile="(Default)">LightGreen</Value>
     </Setting>
-    <Setting Name="Colour_Selection" Type="System.Drawing.Color" Scope="User">
+    <Setting Name="ColourSelection" Type="System.Drawing.Color" Scope="User">
       <Value Profile="(Default)">Yellow</Value>
     </Setting>
-    <Setting Name="Colour_ClueSolved" Type="System.Drawing.Color" Scope="User">
+    <Setting Name="ColourClueSolved" Type="System.Drawing.Color" Scope="User">
       <Value Profile="(Default)">LightGreen</Value>
     </Setting>
-    <Setting Name="Colour_ClueSelected" Type="System.Drawing.Color" Scope="User">
+    <Setting Name="ColourClueSelected" Type="System.Drawing.Color" Scope="User">
       <Value Profile="(Default)">Red</Value>
     </Setting>
     <Setting Name="FontLetterSize" Type="System.Int32" Scope="User">
@@ -44,16 +44,16 @@
     <Setting Name="FontLetterFont" Type="System.String" Scope="User">
       <Value Profile="(Default)">Arial, Bold. Cannot change</Value>
     </Setting>
-    <Setting Name="NewCrossword_Title" Type="System.String" Scope="User">
+    <Setting Name="NewCrosswordTitle" Type="System.String" Scope="User">
       <Value Profile="(Default)">Crossword</Value>
     </Setting>
-    <Setting Name="NewCrossword_Version" Type="System.String" Scope="User">
+    <Setting Name="NewCrosswordVersion" Type="System.String" Scope="User">
       <Value Profile="(Default)">1.0</Value>
     </Setting>
-    <Setting Name="NewCrossword_Author" Type="System.String" Scope="User">
+    <Setting Name="NewCrosswordAuthor" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
-    <Setting Name="NewCrossword_Copyright" Type="System.String" Scope="User">
+    <Setting Name="NewCrosswordCopyright" Type="System.String" Scope="User">
       <Value Profile="(Default)">2026</Value>
     </Setting>
     <Setting Name="LookUpURL_Dictionary" Type="System.String" Scope="User">
@@ -80,43 +80,43 @@
     <Setting Name="AIAssist_Perplexity" Type="System.String" Scope="User">
       <Value Profile="(Default)">https://www.perplexity.ai/</Value>
     </Setting>
-    <Setting Name="AIAssist_Other" Type="System.String" Scope="User">
+    <Setting Name="AIAssistOther" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
-    <Setting Name="ShortcutKey_Menu" Type="System.String" Scope="User">
+    <Setting Name="ShortcutKeyMenu" Type="System.String" Scope="User">
       <Value Profile="(Default)">M</Value>
     </Setting>
-    <Setting Name="ShortcutKey_Save" Type="System.String" Scope="User">
+    <Setting Name="ShortcutKeySave" Type="System.String" Scope="User">
       <Value Profile="(Default)">S</Value>
     </Setting>
-    <Setting Name="ShortcutKey_PencilPen" Type="System.String" Scope="User">
+    <Setting Name="ShortcutKeyPencilPen" Type="System.String" Scope="User">
       <Value Profile="(Default)">G</Value>
     </Setting>
-    <Setting Name="ShortcutKey_DownSeparator" Type="System.String" Scope="User">
+    <Setting Name="ShortcutKeyDownSeparator" Type="System.String" Scope="User">
       <Value Profile="(Default)">D</Value>
     </Setting>
-    <Setting Name="ShortcutKey_AcrossSeparator" Type="System.String" Scope="User">
+    <Setting Name="ShortcutKeyAcrossSeparator" Type="System.String" Scope="User">
       <Value Profile="(Default)">A</Value>
     </Setting>
-    <Setting Name="ShortcutKey_UpdateSolved" Type="System.String" Scope="User">
+    <Setting Name="ShortcutKeyUpdateSolved" Type="System.String" Scope="User">
       <Value Profile="(Default)">U</Value>
     </Setting>
-    <Setting Name="ShortcutKey_Explorer" Type="System.String" Scope="User">
+    <Setting Name="ShortcutKeyExplorer" Type="System.String" Scope="User">
       <Value Profile="(Default)">E</Value>
     </Setting>
-    <Setting Name="ShortcutKey_EnterSolution" Type="System.String" Scope="User">
+    <Setting Name="ShortcutKeyEnterSolution" Type="System.String" Scope="User">
       <Value Profile="(Default)">SHIFT-Click on numbered square</Value>
     </Setting>
-    <Setting Name="ShortcutKey_AddTick" Type="System.String" Scope="User">
+    <Setting Name="ShortcutKeyAddTick" Type="System.String" Scope="User">
       <Value Profile="(Default)">SHIFT-Click on number</Value>
     </Setting>
-    <Setting Name="ShortcutKey_ScrollLeft" Type="System.String" Scope="User">
+    <Setting Name="ShortcutKeyScrollLeft" Type="System.String" Scope="User">
       <Value Profile="(Default)">Left Arrow</Value>
     </Setting>
-    <Setting Name="ShortcutKey_ScrollRight" Type="System.String" Scope="User">
+    <Setting Name="ShortcutKeyScrollRight" Type="System.String" Scope="User">
       <Value Profile="(Default)">Right Arrow</Value>
     </Setting>
-    <Setting Name="LookUpURL_Thesaurus" Type="System.String" Scope="User">
+    <Setting Name="LookUpURLThesaurus" Type="System.String" Scope="User">
       <Value Profile="(Default)">https://www.onelook.com/thesaurus/?s=</Value>
     </Setting>
   </Settings>

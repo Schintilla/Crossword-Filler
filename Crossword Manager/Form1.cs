@@ -10,6 +10,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Numerics;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
@@ -51,6 +52,7 @@ namespace Crossword_Filler
 		private bool sidePanelChange;
 		private float scaleFactor;
 		private bool closedDueToDpiChange;
+		private bool formLoaded;
 		private Color squareSelected;
 		public enum BorderSide
 		{
@@ -72,16 +74,6 @@ namespace Crossword_Filler
 
 		public Form1(string[] args)
 		{
-			InitializeComponent();
-
-			this.AutoScaleMode = AutoScaleMode.Dpi;
-			this.KeyPreview = true;
-			appNameVersion = "Crossword Manager v" + Application.ProductVersion;
-			if (args.Length > 0)
-			{
-				string filePathName = args[0];
-				this.Text = appNameVersion + " - " + Path.GetFileName(filePathName);
-			}
 			clueNo = new string[rowCnt, colCnt];
 			dataManager = new DataManager();
 			jsonOptions = new JsonSerializerOptions
@@ -90,7 +82,21 @@ namespace Crossword_Filler
 				PropertyNameCaseInsensitive = true,
 				Converters = { new CellOrIntListConverter(), new ClueConverter(), new CharArray2DConverter() }
 			};
+			appPath = Application.StartupPath;
+			appNameVersion = "Crossword Manager v" + Application.ProductVersion;
 			scaleFactor = this.DeviceDpi / 96f;
+
+			InitializeComponent();
+
+			this.AutoScaleMode = AutoScaleMode.Dpi;
+			this.KeyPreview = true;
+			//var version = Assembly.GetEntryAssembly()?.GetName().Version;
+			//appNameVersion = $"Crossword Manager v{version?.Major}.{version?.Minor}.{version?.Build}";
+			if (args.Length > 0)
+			{
+				string filePathName = args[0];
+				this.Text = appNameVersion + " - " + Path.GetFileName(filePathName);
+			}
 			this.FormClosing += Form1_FormClosing; // Ensure this line is present
 			DataGridView dg = dataGridView1;
 			dg.EditingControlShowing += dataGridView1_EditingControlShowing;
@@ -103,9 +109,8 @@ namespace Crossword_Filler
 			PictureBoxClues.Paint += PictureBoxClues_PaintClues;
 			PictureBoxClues.Paint += PictureBoxClues_PaintTicks;
 		}
-		public Form1()
+		public Form1() : this(Array.Empty<string>())
 		{
-			InitializeComponent();
 		}
 		private void Form1_Load(object sender, EventArgs e)
 		{
@@ -128,8 +133,8 @@ namespace Crossword_Filler
 
 			// Startup methods
 			// TbRichTextAcrossClues.SelectionCharOffset = -2;
-			Color pencilColour = Properties.Settings.Default.Colour_Pencil;
-			Color penColour = Properties.Settings.Default.Colour_Pen;
+			Color pencilColour = Properties.Settings.Default.ColourPencil;
+			Color penColour = Properties.Settings.Default.ColourPen;
 			ticksDraw = true;
 			fileCWPathName = "";
 			tbCWNo.Text=Properties.Settings.Default.LastCrossword.ToString();
@@ -158,6 +163,7 @@ namespace Crossword_Filler
 				LoadData(fileCWPathName);
 				ChangeCrossword();
 			}
+			formLoaded = true;
 		}
 
 		// Select image size for DPI
@@ -253,6 +259,10 @@ namespace Crossword_Filler
 		}
 		private void Form1_SizeChanged(object sender, EventArgs e)
 		{
+			if (!formLoaded)
+			{
+				return;
+			}
 			if (sidePanelChange == true)
 			{
 				sidePanelChange = false;
@@ -510,7 +520,7 @@ namespace Crossword_Filler
 			int colIndex = e.ColumnIndex;
 			if (cell.Style.BackColor != System.Drawing.Color.Black)
 			{
-				Color squareSelected = Properties.Settings.Default.Colour_Selection;
+				Color squareSelected = Properties.Settings.Default.ColourSelection;
 				cell.Style.BackColor = squareSelected;
 			}
 			TbWordLookUp.SelectedText = "";
@@ -612,7 +622,7 @@ namespace Crossword_Filler
 				}
 				else if (cell.Selected)
 				{
-					Color squareSelected = Properties.Settings.Default.Colour_Selection;
+					Color squareSelected = Properties.Settings.Default.ColourSelection;
 					using (var brush = new SolidBrush(squareSelected))
 						e.Graphics.FillRectangle(brush, e.CellBounds);
 				}
@@ -682,7 +692,7 @@ namespace Crossword_Filler
 				if (!string.IsNullOrEmpty(clueNumber))
 				{
 					//int clueNoSize=Properties.Settings.Default
-					Color clueNoColour = Properties.Settings.Default.Colour_ClueNumber;
+					Color clueNoColour = Properties.Settings.Default.ColourClueNumber;
 					float newSize = 8 * scaleFactor;
 					clueNumber = clueNumber.Substring(0, 2).Trim();
 					using (Font font = new Font("Arial", newSize, System.Drawing.FontStyle.Bold))
@@ -707,7 +717,7 @@ namespace Crossword_Filler
 				// Paint thick borders
 				if (cellsWithBorders.ContainsKey(cellKey))
 				{
-					Color separatorColour = Properties.Settings.Default.Colour_Separators;
+					Color separatorColour = Properties.Settings.Default.ColourSeparators;
 					int penWidth = 7;
 					using (Pen thickPen = new Pen(separatorColour, penWidth))
 					{
@@ -1047,7 +1057,18 @@ namespace Crossword_Filler
 		{
 
 		}
-
+		private void Shortcuts()
+		{
+			string shortCutList = "";
+			foreach (System.Configuration.SettingsProperty settingsProperty in Properties.Settings.Default.Properties)
+			{
+				string catName = settingsProperty.Name;
+				bool shortcut = catName.Contains("Short");
+				if (shortcut == false) continue;
+				string catValue=Properties.Settings.Default[settingsProperty.Name].ToString();
+				shortCutList= shortCutList+ catName+catValue+ Environment.NewLine;
+			}
+		}
 
 		private void newJSONCluesFnAppText(string jsonPathFileName)
 		{
@@ -1247,11 +1268,26 @@ namespace Crossword_Filler
 		private void BtnCWKeys_Click(object sender, EventArgs e)
 		{
 			if (NoCrossword.Visible == true) return;
-			MessageBox.Show("Use Cursor Keys to move" + Environment.NewLine +
-							"SPACE to delete letter" + Environment.NewLine +
-							"Will convert to uppercase" + Environment.NewLine +
-							"SHIFT Click Clue for easy entry" + Environment.NewLine +
-							"SHIFT Click to add/delete tick to Clues image", "Crossword Entry Keys");
+			string shortCutList = "";
+			foreach (System.Configuration.SettingsProperty settingsProperty in Properties.Settings.Default.Properties)
+			{
+				string catName = settingsProperty.Name;
+				bool shortcut = catName.Contains("Short");
+				catName = catName.Replace("ShortcutKey", "");
+				if (shortcut == false) continue;
+				string catValue = Properties.Settings.Default[settingsProperty.Name].ToString();
+				int catLen = catName.Length;
+				string spc= new string('\t', 2);
+				shortCutList = shortCutList + catName + spc+catValue + Environment.NewLine;
+			}
+			MessageBox.Show("Crossword Editing:"+ Environment.NewLine + Environment.NewLine +
+							"Auto UPPERCASE conversion" + Environment.NewLine +
+							"Use CURSOR KEYS to move" + Environment.NewLine +
+							"Use SPACE to delete letter" + Environment.NewLine +
+							"SHIFT-Click Clue for easy entry" + Environment.NewLine +
+							"SHIFT-Click Clue Number to add/delete tick"+ Environment.NewLine +
+							Environment.NewLine+"Shortcuts:"+Environment.NewLine+ Environment.NewLine +
+							shortCutList,"Keyboard");
 		}
 
 		// Navigation buttons
@@ -1403,6 +1439,9 @@ namespace Crossword_Filler
 			{
 				NoCrossword.Visible = true;
 				NoCrossword.BringToFront();
+				appPath ??= Application.StartupPath;
+				fileCWPathName = Path.Combine(appPath, "CWData blank.cjz");
+				this.Text = appNameVersion;
 			}
 		}
 		public void LoadCurrentRecord() // load into rowCnt, tbCWNo, Reference, Scratchpad and ticks. Then grid letters etc
@@ -2257,7 +2296,7 @@ namespace Crossword_Filler
 		}
 		private class Line
 		{
-			Color _color = Properties.Settings.Default.Colour_TickMark;
+			Color _color = Properties.Settings.Default.ColourTickMark;
 			private System.Drawing.Point _midPoint;
 			private int _length = 12;
 			private int _thickness = 3;
@@ -2700,7 +2739,7 @@ namespace Crossword_Filler
 				}
 				if (direction.Substring(direction.Length - 1) == "*")
 				{
-					Color squareHightlight = Properties.Settings.Default.Colour_Highlight;
+					Color squareHightlight = Properties.Settings.Default.ColourHighlight;
 					cel.Style.BackColor = squareHightlight;
 				}
 				else
@@ -2880,7 +2919,7 @@ namespace Crossword_Filler
 			{
 				rtb = TbRichTextDownClues;
 			}
-			Color clueText = Properties.Settings.Default.Colour_ClueSelected;
+			Color clueText = Properties.Settings.Default.ColourClueSelected;
 			int start = clueData[clueNo.Trim() + direction].ClueStart;
 			int end = clueData[clueNo.Trim() + direction].ClueLength;
 			rtb.Select(start + 2, end - start);
@@ -2936,7 +2975,7 @@ namespace Crossword_Filler
 			string direction = rtb.Name.Contains("Down") ? "D" : "A";
 			rtb.SelectAll();
 			rtb.SelectionBackColor = System.Drawing.Color.White;
-			Color clueSolved = Properties.Settings.Default.Colour_ClueSolved;
+			Color clueSolved = Properties.Settings.Default.ColourClueSolved;
 			foreach (var key in clueData.Keys)
 			{
 				int start = clueData[key].ClueStart;
