@@ -83,15 +83,13 @@ namespace Crossword_Filler
 				Converters = { new CellOrIntListConverter(), new ClueConverter(), new CharArray2DConverter() }
 			};
 			appPath = Application.StartupPath;
-			appNameVersion = "Crossword Manager v" + Application.ProductVersion;
+			appNameVersion = "Crossword Manager " + GetRunningVersionText();
 			scaleFactor = this.DeviceDpi / 96f;
 
 			InitializeComponent();
 
 			this.AutoScaleMode = AutoScaleMode.Dpi;
 			this.KeyPreview = true;
-			//var version = Assembly.GetEntryAssembly()?.GetName().Version;
-			//appNameVersion = $"Crossword Manager v{version?.Major}.{version?.Minor}.{version?.Build}";
 			if (args.Length > 0)
 			{
 				string filePathName = args[0];
@@ -960,6 +958,30 @@ namespace Crossword_Filler
 
 		// Menu - Help
 
+		private static string GetRunningVersionText()
+		{
+			string productVersion = Application.ProductVersion?.Trim();
+			if (string.IsNullOrWhiteSpace(productVersion))
+			{
+				productVersion = Assembly.GetEntryAssembly()?.GetName().Version?.ToString() ?? "0.0.0";
+			}
+
+			int metadataSeparator = productVersion.IndexOf('+');
+			if (metadataSeparator >= 0)
+			{
+				productVersion = productVersion.Substring(0, metadataSeparator);
+			}
+
+			string versionText = "v" + productVersion;
+#if DEBUG
+			if (!versionText.EndsWith("-debug", StringComparison.OrdinalIgnoreCase))
+			{
+				versionText += "-debug";
+			}
+#endif
+			return versionText;
+		}
+
 		private void aboutToolStripMenuItem_Click(object sender, EventArgs e)
 		{
 			using (About about = new About(this))
@@ -975,7 +997,7 @@ namespace Crossword_Filler
 				int height = (int)(pb.Height - (pb.Height * 0.20));
 				int width = (int)(pb.Width);
 				pb.Image = LoadSVG.GetSvgImage(svgString, width, height);
-				rtb.Text = "Crossword Manager v1.0" + Environment.NewLine +
+				rtb.Text = appNameVersion + Environment.NewLine +
 							"by Scintilla" + Environment.NewLine + Environment.NewLine +
 							"Freeware 2025" + Environment.NewLine +
 							"Windows 10/11" + Environment.NewLine +
@@ -1006,6 +1028,8 @@ namespace Crossword_Filler
 				"* SPACE to delete letter" + Environment.NewLine +
 				"* SHIFT Click Clue for easy solution entry" + Environment.NewLine +
 				"* SHIFT Click to add/delete tick to Clues image" + Environment.NewLine + Environment.NewLine +
+				"SHORTCUTS:" + Environment.NewLine + Environment.NewLine +
+				GetShortcutList() + Environment.NewLine +
 				"For specific help hover over any control and wait for ToolTip to appear", "Help");
 		}
 		private void featureToolStripMenuItem_Click(object sender, EventArgs e)
@@ -1268,21 +1292,51 @@ namespace Crossword_Filler
 				}
 			}
 		}
-		private void BtnCWKeys_Click(object sender, EventArgs e)
+		private string GetShortcutList()
 		{
-			if (NoCrossword.Visible == true) return;
-			string shortCutList = "";
+			System.Text.StringBuilder shortCutList = new System.Text.StringBuilder();
 			foreach (System.Configuration.SettingsProperty settingsProperty in Properties.Settings.Default.Properties)
 			{
 				string catName = settingsProperty.Name;
-				bool shortcut = catName.Contains("Short");
+				if (!catName.Contains("Short")) continue;
+
 				catName = catName.Replace("ShortcutKey", "");
-				if (shortcut == false) continue;
 				string catValue = Properties.Settings.Default[settingsProperty.Name].ToString();
-				int catLen = catName.Length;
-				string spc= new string('\t', 2);
-				shortCutList = shortCutList + catName + spc+catValue + Environment.NewLine;
+				switch (settingsProperty.Name)
+				{
+					case "ShortcutKeyMenu":
+					case "ShortcutKeySave":
+					case "ShortcutKeyPencilPen":
+					case "ShortcutKeyDownSeparator":
+					case "ShortcutKeyAcrossSeparator":
+					case "ShortcutKeyUpdateSolved":
+					case "ShortcutKeyExplorer":
+						catValue = "CTRL+" + catValue;
+						break;
+					case "ShortcutKeyEnterSolution":
+					case "ShortcutKeyAddTick":
+						catValue = catValue.StartsWith("SHIFT", StringComparison.OrdinalIgnoreCase)
+							? catValue
+							: "SHIFT+" + catValue;
+						break;
+					case "ShortcutKeyScrollLeft":
+					case "ShortcutKeyScrollRight":
+						catValue = "CTRL+" + catValue;
+						break;
+				}
+
+				shortCutList.Append(catName);
+				shortCutList.Append("\t\t");
+				shortCutList.Append(catValue);
+				shortCutList.Append(Environment.NewLine);
 			}
+			return shortCutList.ToString().TrimEnd();
+		}
+
+		private void BtnCWKeys_Click(object sender, EventArgs e)
+		{
+			if (NoCrossword.Visible == true) return;
+			string shortCutList = GetShortcutList();
 			MessageBox.Show("Crossword Editing:"+ Environment.NewLine + Environment.NewLine +
 							"Auto UPPERCASE conversion" + Environment.NewLine +
 							"Use CURSOR KEYS to move" + Environment.NewLine +

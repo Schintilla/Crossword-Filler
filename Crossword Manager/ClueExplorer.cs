@@ -69,7 +69,7 @@ namespace Crossword_Filler
 			this.AutoScaleMode = AutoScaleMode.Dpi;
 			scaleFactor = this.DeviceDpi / 96.0f;
 			mainForm = form1; // Assign the reference to the main form
-			csvFilePath = Path.Combine(Application.StartupPath, "clue reference.csv");
+			csvFilePath = ClueReferenceStorage.EnsureUserFile();
 			this.FormClosing += ClueExplorer_FormClosing;
 			dgv3 = mainForm.dataGridView1;
 		}

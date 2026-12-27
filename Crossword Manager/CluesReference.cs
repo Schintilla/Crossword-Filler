@@ -10,7 +10,7 @@ namespace Crossword_Filler
 {
 	public partial class CluesReference : Form
 	{
-		private string csvFilePath = Path.Combine(Application.StartupPath, "CluesReference","clue reference.csv");
+		private readonly string csvFilePath = ClueReferenceStorage.EnsureUserFile();
 		private Dictionary<string, List<string>> dataRecords = new Dictionary<string, List<string>>();
 
 		public CluesReference()

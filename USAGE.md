@@ -1,99 +1,146 @@
 # Crossword Manager — User Guide
 
-Welcome to **Crossword Manager**! This guide walks you through importing puzzles, scanning grids and clues with OCR, solving crosswords, and using the built-in Cryptic Toolkit.
+Welcome to **Crossword Manager**, a Windows application for scanning, importing, storing, and solving crosswords.
 
----
+## 1. Loading and Creating Crosswords
 
-## Table of Contents
-1. [Adding a Crossword](#1-adding-a-crossword)
-2. [Using Image Pre-Processing](#2-using-image-pre-processing)
-3. [Extracting Clues with OCR](#3-extracting-clues-with-ocr)
-4. [Solving & Managing Your Library](#4-solving--managing-your-library)
-5. [Using the Cryptic & Solving Toolkit](#5-using-the-cryptic--solving-toolkit)
-6. [Importing & Exporting (.puz / .ipuz)](#6-importing--exporting-puz--ipuz)
+### Open a Crossword Library File
+1. Select **File > Open**.
+2. Choose a `.cjz` Crossword Manager library file.
+3. The current grid, clue text or clue images, saved answers, and other stored crossword data are loaded.
 
----
+**File > New** creates a blank crossword library entry. It does not open the scan window.
 
-## 1. Adding a Crossword
+### Import a Puzzle File
+Select **File > Import Crossword** and choose a `.cjz`, `.puz`, or `.ipuz` crossword file.
 
-You can bring a crossword into Crossword Manager in two ways:
+During import, review or complete the crossword information and grid before saving the imported data into the library.
 
-### Option A: From an Image or Hardcopy Scan
-1. Open the app and select **New Crossword from Image** *(adjust to match your exact menu/button name)*.
-2. Load your crossword grid image (`.png`, `.jpg`, `.bmp`, etc.) from a file, paste it from your clipboard, or capture it directly from your screen.
-3. Load the **Across** and **Down** clue images using the same methods.
-   * *Note:* Clues remain stored as `.png` images alongside your puzzle unless you convert them to editable text using OCR.
+## 2. Scanning a Hardcopy or On-Screen Crossword
 
-### Option B: From a Digital Puzzle File
-* Use **File > Import** to load an existing `.puz` or `.ipuz` file. This loads the grid, clues, and any embedded solutions or hints immediately without scanning.
+Select **Tools > New Scan** to open the image-capture window.
 
----
+Set the required grid size, then load the source using:
 
-## 2. Using Image Pre-Processing
+* **File** — open a local image.
+* **Clipboard** — paste an image copied to the clipboard.
+* **Screen** — capture an area visible on the monitor.
 
-If you are working from a photo, newspaper scan, or low-resolution screenshot, cleaning up the image first will improve grid detection and OCR accuracy.
+### Define the Grid
+1. Adjust the black-level slider if required.
+2. Click the centre of the top-left grid square and the centre of the bottom-right grid square.
+3. Review the selected area.
+4. Select **Fill Grid** to detect the grid.
 
-1. Open the **Pre-Processing** panel after loading your grid or clue image.
-2. Adjust the on-the-fly filters as needed:
-   * **Scale:** Enlarge small or low-DPI text so characters are easier to read.
-   * **Sharpen:** Crisp up blurry edges from camera photos.
-   * **Threshold:** Convert greyscale or coloured backgrounds into high-contrast black-and-white text.
-   * **Denoise:** Remove speckles, paper grain, or compression artifacts.
-3. Preview the changes in real time and apply them before scanning the grid or running OCR.
+Use **Reset Area** to clear the selection and try again.
 
----
+### Add Clue Images or OCR Text
+* Select **Snip Clues** to copy the clue-list area as an image.
+* Select **OCR Clues** to capture and extract editable clue text.
+* Select **Image** after the grid and clues are ready to add the scan to the library.
 
-## 3. Extracting Clues with OCR
+Use **Close** to leave the scan window. It may request confirmation if data has not been added or saved.
 
-Converting clue images to text makes them searchable and lets you send words directly to the **Clues Explorer** and **AI Lookup**.
+## 3. Working with OCR Clues
 
-1. Choose your preferred OCR source:
-   * **From Loaded Image:** Run OCR on the clue image you already attached.
-   * **From Clipboard:** Copy a screenshot of clues (`Win + Shift + S`) and paste directly into the OCR tool.
-   * **From Screen:** Use the built-in screen capture tool to drag a selection box over clues on your monitor.
-2. Select your **OCR Engine**:
-   * **Tesseract OCR (Local):** Fast, offline recognition using local language data. Works on both Windows 10 and Windows 11.
-   * **Windows OCR (Windows 11):** Uses Windows 11's native OCR engine. Ideal for clean digital screenshots and varied fonts.
-3. Review the extracted text in the editor and fix any minor character misreads before saving.
+The OCR window supports Tesseract and Windows OCR. Tesseract runs locally using the bundled `tessdata`. Windows OCR uses the Windows language packs installed on the computer.
 
----
+Use the OCR controls to:
 
-## 4. Solving & Managing Your Library
+* Review separate Across and Down clue text.
+* Apply scale, sharpen, block-size, and adaptive-C pre-processing settings.
+* Switch between available pre-processing profiles.
+* Show or hide clue numbers and line-feed markers.
+* Check spelling and missing clue numbers.
+* Copy corrected text back to the crossword record.
 
-### Crossword Library
-* All imported and scanned puzzles are saved in your **Crossword Library**.
-* Open the library view at any time to browse unstarted, in-progress, or completed puzzles and pick up right where you left off.
+OCR accuracy depends heavily on image quality. If the extraction is incomplete, try a different OCR engine, adjust pre-processing, or capture a cleaner source image.
 
-### Filling the Grid
-* Click any cell in the grid to select it, and click again (or press `Space` / `Tab` depending on your shortcuts) to toggle between **Across** and **Down**.
-* Type letters directly into the grid. Your progress is saved automatically or via the **Save** button.
+## 4. Filling and Managing the Crossword
 
----
+### Grid Editing
+* Enter letters directly into the crossword grid.
+* Use **Pen** or **Pencil** to change the entry mode.
+* Use the image or text clue panels to review Across and Down clues.
+* Use **Crossword** navigation to move between crossword records.
+* Select **Save** to save the current crossword data.
 
-## 5. Using the Cryptic & Solving Toolkit
+The library is stored as `.cjz` data. Use **File > Save As** to save a copy under another filename.
 
-Stuck on a stubborn or cryptic clue? Open the solving tools to work through wordplay step by step:
+### Crossword Information
+Use the crossword information button to review or edit fields such as title, author, version, copyright, and reference.
 
-* **Clues Explorer:**
-  * **Anagram Solver:** Enter fodder letters to generate potential anagrams.
-  * **Pattern Matching:** Enter known letters and blanks (e.g., `C _ O _ S _ O _ D`) to find matching words.
-  * **Clue Dissecting & Elimination:** Break a clue down into definition, indicator words, and fodder, and rule out candidates systematically.
-* **Solver's Scratchpad:** Use the free-text notepad to jot down letter combinations, synonyms, and thoughts while working through a clue.
-* **Personal Hints Database:** Save common cryptic indicators (e.g., anagram flags, reversal words, hidden-word cues) and solving tricks to build your own searchable reference guide.
-* **Online Dictionary:** Look up word definitions, synonyms, and phrases directly from the app.
-* **AI Lookup:** Highlight or send a tricky clue to the AI Lookup tool for hints, wordplay explanations, or answer suggestions. *(Uses a free allocation tier; if rate limits are reached, wait briefly before trying again.)*
+### Solutions and Hints
+* Use **Tools > All Solution** to open or display stored solution data or load a solution image.
+* Use the solution and hint controls to view embedded puzzle information.
+* The app can copy a stored solution into the solution grid after confirmation.
 
----
+### File Maintenance
+* **File > Delete** removes the current crossword from the library after its normal confirmation checks.
+* **File > Close** closes the current application session.
+* **File > Recent Files** reopens a previously opened `.cjz` file.
 
-## 6. Importing & Exporting (.puz / .ipuz)
+## 5. Using the Solving Tools
 
-Share your digitised crosswords with friends or back them up in standard formats:
+Select **Tools > Cryptic Explorer** to open **Clue Explorer**.
 
-* **Exporting:** Select **File > Export** and choose `.puz` or `.ipuz`. This packages your grid, clues, and (optionally) your completed solution and hints into a single file.
-* **Sharing Tip:** Exporting a hardcopy crossword to `.ipuz` lets others open and solve it digitally without needing to re-scan or OCR the original images.
+The Clue Explorer can:
 
----
+* Display the selected clue and answer-length information.
+* Switch between Across and Down directions.
+* Check likely solutions against the crossword grid.
+* Search meanings and synonyms.
+* Generate and compare anagrams.
+* Match known letters and fill missing positions.
+* Scramble unmatched letters.
+* Enter a confirmed solution into the crossword.
+* Copy a text clue for review.
+* Open the local clue database.
+* Send the selected clue to an external LLM AI website.
+
+Use the **Scratchpad** button on the main window for free-text notes while solving.
+
+Use **Tools > Clue Database** to search the local clue-reference database or add new clue text and meanings.
+
+The clue-reference database is stored in the current Windows user's Local AppData folder at `Crossword Manager\CluesReference\clue reference.csv`. On first use, the app copies the repository default into this location. Later updates and application updates preserve the user's editable copy. The packaged default remains only as the initial template.
+
+Use the main-window lookup button to search an external dictionary or phrase reference.
+
+## 6. Settings
+
+Select **Tools > Settings** to view and edit application settings.
+
+Settings include OCR and processing options, colours, external lookup URLs, AI options, file paths, and other application preferences. Use **Save** in the Settings window to apply changes.
+
+Application settings are user-scoped and stored by Windows in the current user's application settings area. When the application version changes, Crossword Manager performs a one-time upgrade migration so values from the previous installed version remain current. The migration marker is stored separately in Local AppData and prevents repeated upgrades for the same product version.
+
+## 7. Importing and Exporting
+
+### Save the Application Library Copy
+* **File > Save** saves changes to the current Crossword Manager record.
+* **File > Save As** creates a `.cjz` library copy.
+
+### Export Crosswords
+Select **File > Export Crossword** to open the export dialog. Choose:
+
+* The current crossword.
+* From the current crossword through the last record.
+* All crossword records.
+* A custom number range.
+
+Then choose `.puz` or `.ipuz` export and whether to include answers, solution cells, and hints. The export dialog creates the selected puzzle-format file through the Windows Save dialog.
+
+### Import a Digital Puzzle
+**File > Import Crossword** can open `.cjz`, `.puz`, and `.ipuz` puzzle files directly. Imported puzzle content is converted into the application library for editing and saving.
+
+## 8. Help
+
+Select **Help > Help** for Crossword Manager editing and keyboard guidance.
+
+* **Help > Features** describes the application's purpose and supported workflows.
+* **Help > About** shows application and build information.
+* Hover over controls and wait for a tooltip for command-specific information.
 
 ## Need Help or Found a Bug?
 
-Try testing the workflow using the files in the [`/Sample`](./Sample) folder first. If you encounter an issue, please open an issue in this GitHub repository with details about your Windows version and steps to reproduce the problem.
+Test the workflow using the files in the [`/Sample`](./Sample) folder first. If you encounter an issue, open an issue in this GitHub repository and include the Windows version, application build, and steps to reproduce it.
