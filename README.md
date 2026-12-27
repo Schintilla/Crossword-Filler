@@ -23,7 +23,7 @@ A Windows desktop application built with C#, WinForms, and .NET 8 that lets you 
 
 ## Sample Files
 
-The [`Sample`](./Sample/) folder contains example crossword images and `.puz`/`.ipuz` puzzle files you can use to try the application.
+The [`Samples`](./Crossword%20Manager/Samples/) folder contains example crossword images and `.puz`/`.ipuz` puzzle files you can use to try the application.
 
 ## Getting Started
 

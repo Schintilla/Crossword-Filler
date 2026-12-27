@@ -143,4 +143,4 @@ Select **Help > Help** for Crossword Manager editing and keyboard guidance.
 
 ## Need Help or Found a Bug?
 
-Test the workflow using the files in the [`/Sample`](./Sample) folder first. If you encounter an issue, open an issue in this GitHub repository and include the Windows version, application build, and steps to reproduce it.
+Test the workflow using the files in the [`Samples`](./Crossword%20Manager/Samples/) folder first. If you encounter an issue, open an issue in this GitHub repository and include the Windows version, application build, and steps to reproduce it.

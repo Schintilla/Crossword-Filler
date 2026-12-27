@@ -25,6 +25,7 @@ namespace Crossword_Filler
 		private string filePathFromJSON;
 		private string filePathToJSON;
 		private string totCW;
+		private bool isInitializing = true;
 		private int itemsAdded = 0;
 		private bool blankCWNoData;
 		private bool isSavedOrBlank;
@@ -48,12 +49,13 @@ namespace Crossword_Filler
 
 		public ImportSelect(Form1 form1, string jsonFn)
 		{
-			InitializeComponent();
-			this.AutoScaleMode = AutoScaleMode.Dpi;
+			isInitializing = true;
 			mainForm = form1;
 			totCW = mainForm.tbTotalCW.Text;
 			filePathToJSON = jsonFn;
 			dataManager = new DataManager();
+			InitializeComponent();
+			this.AutoScaleMode = AutoScaleMode.Dpi;
 			//this.crosswordForm = new CrosswordForm(mainForm, this);
 			this.FormClosing += Form1_FormClosing;
 			scaleFactor = this.DeviceDpi / 96f;
@@ -68,6 +70,7 @@ namespace Crossword_Filler
 			dataGridView1.KeyPress += dataGridView1_KeyPress;
 			PictureBoxClues.Paint += PictureBoxClues_Paint;
 			PictureBoxClues.BorderStyle = BorderStyle.None;
+			isInitializing = false;
 		}
 		private void ImportSelect_Load(object sender, EventArgs e)
 		{
@@ -197,6 +200,11 @@ namespace Crossword_Filler
 		}
 		private void ImportSelect_SizeChanged(object sender, EventArgs e)
 		{
+			if (isInitializing)
+			{
+				return;
+			}
+
 			SetDpiAwareButtonIcons();
 			if (NoCrossword.Visible == false)
 			{
@@ -434,6 +442,11 @@ namespace Crossword_Filler
 		}
 		public void ReLoad()
 		{
+			if (isInitializing || dataManager == null)
+			{
+				return;
+			}
+
 			dataManager.LoadSame();
 			ChangeCrossword();
 		}
