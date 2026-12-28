@@ -34,6 +34,21 @@ You can also build the Release configuration from the repository root:
 msbuild "Crossword Filler.sln" -restore -p:Configuration=Release
 ```
 
+## Build distribution packages
+
+Distribution packages are built for 64-bit Windows as a self-contained publish:
+
+- A portable ZIP containing the application and its runtime files.
+- A per-user EXE installer built with Inno Setup 6.
+
+Install Visual Studio Build Tools and Inno Setup 6, then run from the repository root:
+
+```powershell
+.\scripts\package-release.ps1
+```
+
+Pass `-Version 1.2.3` to override the project version, or `-PortableOnly` to build the ZIP without Inno Setup. Output is written to the ignored `artifacts\release` directory. Pushing a `v*` version tag runs `.github/workflows/release.yml`, builds both packages, and attaches them to a GitHub Release.
+
 ## Before submitting changes
 
 - Create a focused branch for each change.

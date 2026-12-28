@@ -304,7 +304,11 @@ namespace Crossword_Filler
 				SetFocusEnd(RtbPrompt);
 				return;
 			}
-			Process.Start("chrome.exe", searchURL);
+			Process.Start(new ProcessStartInfo
+			{
+				FileName = searchURL,
+				UseShellExecute = true
+			});
 		}
 		private void BtnKnown_Click(object sender, EventArgs e)
 		{

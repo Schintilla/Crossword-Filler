@@ -39,12 +39,19 @@ The [`Samples`](./Crossword%20Manager/Samples/) folder contains example crosswor
 
 ### Installation & Running
 
-#### Option 1: Run a Release Build
-1. Go to the [Releases](../../releases) page and download a release archive.
-2. Extract the files to a folder on your PC.
-3. Run `Crossword Manager.exe`.
+#### Option 1: Install the Application
+1. Go to the [Releases](../../releases) page and download `CrosswordManager-Setup-...-win-x64.exe`.
+2. Run the installer. It installs per-user under Local AppData and does not require administrator privileges.
+3. Use the Start menu shortcut to launch Crossword Manager. The installer can also create a desktop shortcut.
 
-#### Option 2: Build from Source
+#### Option 2: Use the Portable Edition
+1. Download `CrosswordManager-Portable-...-win-x64.zip` from the [Releases](../../releases) page.
+2. Extract the entire archive to a writable folder; keep the included files together.
+3. Run `Crossword Manager.exe` from that folder.
+
+Both packages are self-contained for 64-bit Windows and include the runtime, OCR language data, dictionaries, and native dependencies. Settings and the editable clue-reference database remain in the current Windows user's Local AppData, separate from the install or extracted files.
+
+#### Option 3: Build from Source
 1. Clone the repository:
    ```bash
    git clone https://github.com/Schintilla/Crossword-Filler.git

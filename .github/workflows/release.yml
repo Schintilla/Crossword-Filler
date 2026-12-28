@@ -1,0 +1,53 @@
+name: Package release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    name: Build Windows packages
+    runs-on: windows-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Set up Visual Studio MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Install Inno Setup
+        run: choco install innosetup --version=6.7.1 --yes --no-progress
+        shell: pwsh
+
+      - name: Build portable ZIP and installer
+        run: .\scripts\package-release.ps1 -Version $env:GITHUB_REF_NAME
+        shell: pwsh
+
+      - name: Create GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $assets = @(Get-ChildItem .\artifacts\release -File | Where-Object { $_.Extension -in @('.zip', '.exe') } | ForEach-Object { $_.FullName })
+          if ($assets.Count -ne 2) {
+            throw "Expected a portable ZIP and installer EXE, found $($assets.Count) release assets."
+          }
+          $releaseArgs = @('release', 'create', $env:GITHUB_REF_NAME) + $assets + @('--title', $env:GITHUB_REF_NAME, '--generate-notes', '--verify-tag')
+          if ($env:GITHUB_REF_NAME -match '-') {
+            $releaseArgs += '--prerelease'
+          }
+          & gh @releaseArgs
+          if ($LASTEXITCODE -ne 0) {
+            throw "GitHub release creation failed with exit code $LASTEXITCODE."
+          }
