@@ -1022,15 +1022,10 @@ namespace Crossword_Filler
 		}
 		private void helpToolStripMenuItem1_Click(object sender, EventArgs e)
 		{
-			MessageBox.Show("CROSSWORD KEYS:" + Environment.NewLine +
-				"* Keys A to Z. Will convert to uppercase" + Environment.NewLine +
-				"* ARROW KEYS to move" + Environment.NewLine +
-				"* SPACE to delete letter" + Environment.NewLine +
-				"* SHIFT Click Clue for easy solution entry" + Environment.NewLine +
-				"* SHIFT Click to add/delete tick to Clues image" + Environment.NewLine + Environment.NewLine +
-				"SHORTCUTS:" + Environment.NewLine + Environment.NewLine +
-				GetShortcutList() + Environment.NewLine +
-				"For specific help hover over any control and wait for ToolTip to appear", "Help");
+			using (HelpForm help = new HelpForm(GetShortcutList()))
+			{
+				help.ShowDialog(this);
+			}
 		}
 		private void featureToolStripMenuItem_Click(object sender, EventArgs e)
 		{
@@ -1336,15 +1331,10 @@ namespace Crossword_Filler
 		private void BtnCWKeys_Click(object sender, EventArgs e)
 		{
 			if (NoCrossword.Visible == true) return;
-			string shortCutList = GetShortcutList();
-			MessageBox.Show("Crossword Editing:"+ Environment.NewLine + Environment.NewLine +
-							"Auto UPPERCASE conversion" + Environment.NewLine +
-							"Use CURSOR KEYS to move" + Environment.NewLine +
-							"Use SPACE to delete letter" + Environment.NewLine +
-							"SHIFT-Click Clue for easy entry" + Environment.NewLine +
-							"SHIFT-Click Clue Number to add/delete tick"+ Environment.NewLine +
-							Environment.NewLine+"Shortcuts:"+Environment.NewLine+ Environment.NewLine +
-							shortCutList,"Keyboard");
+			using (HelpForm help = new HelpForm(GetShortcutList(), "Keyboard and mouse"))
+			{
+				help.ShowDialog(this);
+			}
 		}
 
 		// Navigation buttons

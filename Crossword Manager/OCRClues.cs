@@ -54,14 +54,19 @@ namespace Crossword_Filler
 		private Color rtbSelected;
 		private float scaleFactor;
 		private bool newDPI;
+		private readonly Dictionary<Control, Rectangle> logicalControlBounds = new Dictionary<Control, Rectangle>();
+		private readonly Dictionary<Control, Font> logicalControlFonts = new Dictionary<Control, Font>();
+		private readonly Dictionary<Control, Padding> logicalControlMargins = new Dictionary<Control, Padding>();
+		private readonly Dictionary<Control, Padding> logicalControlPadding = new Dictionary<Control, Padding>();
+		private Size logicalClientSize;
 		// private int ScaleValue;
 		private Dictionary<string, ProcessedImageData> processedImageData = new Dictionary<string, ProcessedImageData>();
 
 		public OCRClues(Form1 form1, ImageDisplayForm imageDisplayForm)
 		{
-			//this.AutoScaleMode = AutoScaleMode.None;
+			this.AutoScaleMode = AutoScaleMode.None;
 			InitializeComponent();
-			this.AutoScaleMode = AutoScaleMode.Dpi;
+			this.DpiChanged += OCRClues_DpiChanged;
 
 			// Prevent runtime-only initialization while Visual Studio Designer instantiates the form.
 			if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
@@ -86,7 +91,9 @@ namespace Crossword_Filler
 		}
 		public OCRClues()
 		{
+			this.AutoScaleMode = AutoScaleMode.None;
 			InitializeComponent();
+			this.DpiChanged += OCRClues_DpiChanged;
 			// Prevent runtime-only initialization while Visual Studio Designer instantiates the form.
 			if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
 			SetupIPControls();
@@ -128,6 +135,9 @@ namespace Crossword_Filler
 			}
 			scaleFactor = this.DeviceDpi / 96f;
 			rtbSelected = System.Drawing.Color.LightYellow;
+			CaptureLogicalLayout();
+			ApplyDpiLayout(this.DeviceDpi);
+			SetDpiAwareButtonIcons();
 			FormEdgeControl();
 			activeProcessingForm = "0";
 			lastProcessedA = "0";
@@ -135,6 +145,115 @@ namespace Crossword_Filler
 			ClueNosParsing();
 			LblStart.Visible = true;
 		}
+		private void CaptureLogicalLayout()
+		{
+			if (logicalControlBounds.Count > 0)
+			{
+				return;
+			}
+
+			logicalClientSize = ClientSize;
+			CaptureControl(Control.FromHandle(Handle));
+		}
+
+		private void CaptureControl(Control control)
+		{
+			logicalControlBounds[control] = control.Bounds;
+			logicalControlFonts[control] = control.Font;
+			logicalControlMargins[control] = control.Margin;
+			logicalControlPadding[control] = control.Padding;
+
+			foreach (Control child in control.Controls)
+			{
+				CaptureControl(child);
+			}
+		}
+
+		private void OCRClues_DpiChanged(object sender, DpiChangedEventArgs e)
+		{
+			if (logicalControlBounds.Count == 0)
+			{
+				CaptureLogicalLayout();
+			}
+			ApplyDpiLayout(e.DeviceDpiNew);
+			SetDpiAwareButtonIcons();
+		}
+
+		private void ApplyDpiLayout(int dpi)
+		{
+			float factor = dpi / 96f;
+			scaleFactor = factor;
+
+			SuspendLayout();
+			try
+			{
+				ClientSize = ScaleSize(logicalClientSize, factor);
+				ApplyControl(Control.FromHandle(Handle), factor);
+
+				PerformLayout();
+			}
+			finally
+			{
+				ResumeLayout(true);
+			}
+		}
+
+		private void ApplyControl(Control control, float factor)
+		{
+			if (!logicalControlBounds.TryGetValue(control, out Rectangle logicalBounds))
+			{
+				return;
+			}
+
+			if (control != this)
+			{
+				control.Bounds = ScaleRectangle(logicalBounds, factor);
+			}
+
+			if (logicalControlFonts.TryGetValue(control, out Font logicalFont) && logicalFont != null)
+			{
+				Font scaledFont = new Font(logicalFont.FontFamily, logicalFont.Size * factor, logicalFont.Style, logicalFont.Unit);
+				control.Font = scaledFont;
+			}
+
+			if (logicalControlMargins.TryGetValue(control, out Padding logicalMargin))
+			{
+				control.Margin = ScalePadding(logicalMargin, factor);
+			}
+			if (logicalControlPadding.TryGetValue(control, out Padding logicalPadding))
+			{
+				control.Padding = ScalePadding(logicalPadding, factor);
+			}
+
+			foreach (Control child in control.Controls)
+			{
+				ApplyControl(child, factor);
+			}
+		}
+
+		private static Size ScaleSize(Size size, float factor)
+		{
+			return new Size((int)Math.Round(size.Width * factor), (int)Math.Round(size.Height * factor));
+		}
+
+		private static Rectangle ScaleRectangle(Rectangle rectangle, float factor)
+		{
+			return new Rectangle(
+				(int)Math.Round(rectangle.X * factor),
+				(int)Math.Round(rectangle.Y * factor),
+				(int)Math.Round(rectangle.Width * factor),
+				(int)Math.Round(rectangle.Height * factor));
+		}
+
+		private static Padding ScalePadding(Padding padding, float factor)
+		{
+			return new Padding(
+				(int)Math.Round(padding.Left * factor),
+				(int)Math.Round(padding.Top * factor),
+				(int)Math.Round(padding.Right * factor),
+				(int)Math.Round(padding.Bottom * factor));
+		}
+
 		private void ClueNosParsing()
 		{
 			acrossNos = new List<string>();
@@ -211,10 +330,26 @@ namespace Crossword_Filler
 		}
 		private void SetDpiAwareButtonIcons()
 		{
-			//BtnInfo1
-			foreach (System.Windows.Forms.Button button in this.Controls.OfType<System.Windows.Forms.Button>())
+			var pendingControls = new Stack<Control>(this.Controls.Cast<Control>());
+			while (pendingControls.Count > 0)
 			{
-				string resourceName = LoadSVG.GetButtonResourceName(button.Name.Substring(0, button.Name.Length - 1));
+				Control control = pendingControls.Pop();
+				foreach (Control child in control.Controls)
+				{
+					pendingControls.Push(child);
+				}
+
+				if (control is not System.Windows.Forms.Button button)
+				{
+					continue;
+				}
+
+				if (button.Name.Length == 0)
+				{
+					continue;
+				}
+
+				string resourceName = LoadSVG.GetButtonResourceName(button.Name.TrimEnd('0', '1', '2', '3', '4', '5', '6', '7', '8', '9'));
 				string svgString = LoadSVG.GetSvgStringFromResource(resourceName);
 				if (svgString != null)
 				{
@@ -223,7 +358,6 @@ namespace Crossword_Filler
 					int width = (int)(button.Width - (button.Width * 0.20));
 					button.Image = LoadSVG.GetSvgImage(svgString, width, height);
 					button.ImageAlign = ContentAlignment.MiddleCenter;
-
 				}
 			}
 		}
@@ -1386,8 +1520,7 @@ namespace Crossword_Filler
 				AutoSize = true,
 				Location = new System.Drawing.Point(ScalePixelValue(30), ScalePixelValue(10)) // Position the label
 			};
-			float baseFontSize = 8.25f; // Or whatever your base font size is
-			waitLabel.Font = new Font(waitLabel.Font.FontFamily, baseFontSize * scaleFactor, waitLabel.Font.Style);
+			// Let AutoScaleMode.Dpi scale the wait form and its inherited font.
 			waitForm.Controls.Add(waitLabel);
 			return waitForm;
 		}
@@ -1704,47 +1837,26 @@ namespace Crossword_Filler
 		// Info
 		private void BtnInfo1_Click(object sender, EventArgs e)
 		{
-			string message = "Fully check OCR against the raw. Repeat as necessary. " + Environment.NewLine + Environment.NewLine +
-							"Use OCR PSM options to reduce errors. Then try Pre-Processing. " + Environment.NewLine + Environment.NewLine +
-							"Start with Scaling and Sharpening. " + Environment.NewLine + Environment.NewLine +
-							"Once largely optimised proceed to manual correction. " + Environment.NewLine + Environment.NewLine +
-							"Add Word lengths if scan has none. Only add after all the corrections. " + Environment.NewLine + Environment.NewLine +
-							"When all is corect proceed to Format for final layout";
-			InfoForms(message, "Overview");
+			OpenHelpTopic("OCR Overview");
 		}
 		private void BtnInfo2_Click(object sender, EventArgs e)
 		{
-			string message = "Word errors will show joined up words. Re-check after edits. " + Environment.NewLine +
-							"Clue errors will show Clue Numbers not detected by the OCR. " + Environment.NewLine +
-							"Manually edit. Add number, newline etc. It will then show Bracket Errors. " + Environment.NewLine +
-							"LF Error will show incorrect LF detection and may mean Bracket Errors. " + Environment.NewLine +
-							"Can remove LF with Show/Remove. Re-check and re-edit. " + Environment.NewLine +
-							"Click Format for the final layout.";
-			InfoForms(message, "Manual editing");
+			OpenHelpTopic("OCR Manual Editing");
 		}
 		private void BtnInfo4_Click(object sender, EventArgs e)
 		{
-			string message = "Start with Tesseract PSM Options and also ' ( '  for poor paragraph detection. " + Environment.NewLine +
-						"Win OCR uses '(' as delimiter. May be better than Tesseract" + Environment.NewLine +
-						"Then try the Pre-processing options. Can have up to 3 separate profiles. " + Environment.NewLine +
-						"Can update each to fine-tune. Can switch between each. " + Environment.NewLine +
-						"Original will show no pre-processing. Can still use PSM Mode. " + Environment.NewLine +
-						"Once largely optimised proceed to manual correction. +Environment.NewLine";
-			InfoForms(message, "OCR and Pre-processing");
+			OpenHelpTopic("OCR and Pre-processing");
 		}
 		private void BtnInfo5_Click(object sender, EventArgs e)
 		{
-			string message = "Scale setable - always try first with x2." + Environment.NewLine +
-			"Sharpen settable. Higher creates halos. " + Environment.NewLine +
-			"CLAHE (clipLimit: 2.0, tileGridSize: 8) - " + Environment.NewLine +
-			"Denoise set to 8. Typically 5 to 15. Higher smooths more but blurs text. " + Environment.NewLine +
-			"Median set to 3. Typically 3 or 5. Smaller less bluring and for fine isolated noise. " + Environment.NewLine +
-			"LMeans set to 4. Typically 3 to 6. Reduced number of colours to k value. " + Environment.NewLine +
-			"Adaptive Filtering: BlockSize is pixel size for calculating the threshold." +
-			"Smaller means more sensitive. " + Environment.NewLine +
-			"Adaptive C subtracts from the adpative threshold. " +
-			"A positive C is higher threshold and more pixels black. Neg more pixels white";
-			InfoForms(message, "Pre-processing Overview");
+			OpenHelpTopic("OCR Pre-processing Overview");
+		}
+		private void OpenHelpTopic(string topicTitle)
+		{
+			using (HelpForm help = new HelpForm(string.Empty, topicTitle))
+			{
+				help.ShowDialog(this);
+			}
 		}
 		private void InfoForms(string message, string title)
 		{
@@ -1779,7 +1891,7 @@ namespace Crossword_Filler
 				//Location = new System.Drawing.Point(LoadSVG.ScaleDPIPixel(8), LoadSVG.ScaleDPIPixel(8)) // Position the label
 
 				Dock = DockStyle.Fill, // Label fills the entire form area
-				//Margin = new Padding(0), // Add some padding around the text
+									   //Margin = new Padding(0), // Add some padding around the text
 				TextAlign = System.Drawing.ContentAlignment.MiddleLeft,
 				AutoSize = true,
 				MaximumSize = new System.Drawing.Size(250, 0),
@@ -1865,6 +1977,11 @@ namespace Crossword_Filler
 		}
 
 		private void tableLayoutPanel2_Paint(object sender, PaintEventArgs e)
+		{
+
+		}
+
+		private void label1_Click(object sender, EventArgs e)
 		{
 
 		}

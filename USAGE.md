@@ -56,6 +56,8 @@ Use the OCR controls to:
 
 OCR accuracy depends heavily on image quality. If the extraction is incomplete, try a different OCR engine, adjust pre-processing, or capture a cleaner source image.
 
+The Help topic list also includes OCR **Overview**, **Manual editing**, **OCR and Pre-processing**, and **Pre-processing Overview**. These explain the OCR workflow and the available pre-processing controls.
+
 ## 4. Filling and Managing the Crossword
 
 ### Grid Editing
@@ -135,11 +137,12 @@ Then choose `.puz` or `.ipuz` export and whether to include answers, solution ce
 
 ## 8. Help
 
-Select **Help > Help** for Crossword Manager editing and keyboard guidance.
+Select **Help > Help** to open the two-column guide. Choose a topic in the **Contents** column to see its instructions in **Details**. It brings together the main workflows, keyboard and mouse guidance, and explanations previously spread across tooltips.
 
 * **Help > Features** describes the application's purpose and supported workflows.
+* **OpenCV** explains adaptive thresholding, CLAHE, denoising, and median filtering parameters used by image preprocessing.
 * **Help > About** shows application and build information.
-* Hover over controls and wait for a tooltip for command-specific information.
+* Hover over controls for short, context-specific tooltip guidance.
 
 ## Need Help or Found a Bug?
 
