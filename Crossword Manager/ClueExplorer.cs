@@ -129,7 +129,7 @@ namespace Crossword_Filler
 			TbClueExplore.Margin = new Padding(0);
 			TbClueExplore.Multiline = true;
 			TbClueExplore.Name = "TbClueExplore";
-			TbClueExplore.Size = new Size(263, 29);
+			TbClueExplore.Size = new Size(262, 29);
 			TbClueExplore.TabIndex = 0;
 			toolTip1.SetToolTip(TbClueExplore, "Enter clue word play or anagram etc");
 			TbClueExplore.Click += LetterBox_Click;
@@ -195,7 +195,7 @@ namespace Crossword_Filler
 			// 
 			// BtnMatch
 			// 
-			BtnMatch.Location = new Point(343, 0);
+			BtnMatch.Location = new Point(342, 0);
 			BtnMatch.Margin = new Padding(4, 0, 0, 0);
 			BtnMatch.Name = "BtnMatch";
 			BtnMatch.Size = new Size(68, 29);
@@ -208,7 +208,7 @@ namespace Crossword_Filler
 			// BtnScramble
 			// 
 			BtnScramble.Dock = DockStyle.Top;
-			BtnScramble.Location = new Point(414, 0);
+			BtnScramble.Location = new Point(413, 0);
 			BtnScramble.Margin = new Padding(0);
 			BtnScramble.Name = "BtnScramble";
 			BtnScramble.Size = new Size(100, 29);
@@ -430,7 +430,7 @@ namespace Crossword_Filler
 			TBClueReview.Margin = new Padding(0);
 			TBClueReview.Multiline = true;
 			TBClueReview.Name = "TBClueReview";
-			TBClueReview.Size = new Size(263, 65);
+			TBClueReview.Size = new Size(262, 65);
 			TBClueReview.TabIndex = 44;
 			toolTip1.SetToolTip(TBClueReview, "Dissect the clue for anagrams, word play etc and copy to the above text box to check for a match. A process of elimination");
 			// 
@@ -461,10 +461,10 @@ namespace Crossword_Filler
 			// BtnClueCopy
 			// 
 			BtnClueCopy.Dock = DockStyle.Top;
-			BtnClueCopy.Location = new Point(514, 0);
+			BtnClueCopy.Location = new Point(513, 0);
 			BtnClueCopy.Margin = new Padding(0);
 			BtnClueCopy.Name = "BtnClueCopy";
-			BtnClueCopy.Size = new Size(90, 28);
+			BtnClueCopy.Size = new Size(92, 28);
 			BtnClueCopy.TabIndex = 43;
 			BtnClueCopy.Text = "Clue";
 			toolTip1.SetToolTip(BtnClueCopy, "Copy the clue text for review. Does not apply to clues in image format");
@@ -476,10 +476,10 @@ namespace Crossword_Filler
 			tableLayoutPanel1.SetColumnSpan(label14, 3);
 			label14.Dock = DockStyle.Fill;
 			label14.Font = new Font("Segoe UI", 8.25F, FontStyle.Italic, GraphicsUnit.Point, 0);
-			label14.Location = new Point(343, 29);
+			label14.Location = new Point(342, 29);
 			label14.Margin = new Padding(4, 0, 4, 0);
 			label14.Name = "label14";
-			label14.Size = new Size(257, 65);
+			label14.Size = new Size(259, 65);
 			label14.TabIndex = 47;
 			label14.Text = "Look for anagram, synonyms, word play, reversals, containers, abbreviations etc. Paste words above to check the match";
 			// 
@@ -531,7 +531,7 @@ namespace Crossword_Filler
 			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 77.45901F));
 			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 75F));
 			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 100F));
-			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 89F));
+			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 91F));
 			tableLayoutPanel1.Controls.Add(label1, 0, 1);
 			tableLayoutPanel1.Controls.Add(TBClueReview, 1, 1);
 			tableLayoutPanel1.Controls.Add(BtnClueCopy, 4, 0);
@@ -546,7 +546,7 @@ namespace Crossword_Filler
 			tableLayoutPanel1.RowCount = 2;
 			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 29F));
 			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
-			tableLayoutPanel1.Size = new Size(604, 94);
+			tableLayoutPanel1.Size = new Size(605, 94);
 			tableLayoutPanel1.TabIndex = 51;
 			// 
 			// tableLayoutPanel2
@@ -697,13 +697,17 @@ namespace Crossword_Filler
 
 		private void AddTextBoxes(int qty, int pos, string tbName)
 		{
+			float dpiScale = DeviceDpi / 120f;
 			Font boldFont = new Font("Microsoft Sans Serif", 10F, FontStyle.Bold);
 			for (int i = 0; i < qty; i++)
 			{
 				System.Windows.Forms.TextBox newTextBox = new System.Windows.Forms.TextBox();
 				newTextBox.Name = tbName + i.ToString();
-				newTextBox.Location = new System.Drawing.Point(15 + (i * 25), pos);
-				newTextBox.Size = new System.Drawing.Size(25, 20);
+				int x = (int)Math.Round((15 + (i * 25)) * dpiScale);
+				newTextBox.Location = new System.Drawing.Point(x, pos);
+				newTextBox.Size = new System.Drawing.Size(
+					(int)Math.Round(25 * dpiScale),
+					(int)Math.Round(20 * dpiScale));
 				newTextBox.Font = boldFont;
 				newTextBox.TextAlign = HorizontalAlignment.Center;
 				newTextBox.BackColor = Color.White;

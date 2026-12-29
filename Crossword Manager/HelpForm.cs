@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.IO;
+using System.Text;
 using System.Windows.Forms;
 
 namespace Crossword_Filler
@@ -10,6 +12,7 @@ namespace Crossword_Filler
 		private readonly ListBox contentsList = new ListBox();
 		private readonly Label detailHeading = new Label();
 		private readonly RichTextBox detailText = new RichTextBox();
+		private readonly HelpTopic[] topics;
 
 		public HelpForm(string shortcutList, string initialTopicTitle = null)
 		{
@@ -90,6 +93,14 @@ namespace Crossword_Filler
 				FlowDirection = FlowDirection.RightToLeft,
 				Padding = new Padding(0, 8, 0, 0)
 			};
+			var downloadButton = new Button
+			{
+				Text = "Download Help",
+				AutoSize = true
+			};
+			downloadButton.Click += (sender, e) => DownloadHelp(this);
+			buttonRow.Controls.Add(downloadButton);
+
 			var closeButton = new Button
 			{
 				Text = "Close",
@@ -108,7 +119,7 @@ namespace Crossword_Filler
 				"Shift-click a clue to start entering a solution. Shift-click a clue number on the clue image to add or remove its tick mark.\r\n\r\n" +
 				"Configured shortcuts:\r\n" + (string.IsNullOrWhiteSpace(shortcutList) ? "No shortcuts are currently configured." : shortcutList);
 
-			HelpTopic[] topics =
+			topics = new HelpTopic[]
 			{
 				new HelpTopic("Getting started", "Open a Crossword Manager library with File > Open. File > New creates a blank crossword entry; it does not open the scan window.\r\n\r\n" +
 					"To start from a digital puzzle, choose File > Import Crossword. To scan a paper or on-screen puzzle, choose Tools > New Scan.\r\n\r\n" +
@@ -182,6 +193,54 @@ namespace Crossword_Filler
 			if (contentsList.SelectedIndex < 0 && contentsList.Items.Count > 0)
 			{
 				contentsList.SelectedIndex = 0;
+			}
+		}
+
+		public void DownloadHelp(IWin32Window owner)
+		{
+			using (var saveFileDialog = new SaveFileDialog())
+			{
+				saveFileDialog.Title = "Download Help";
+				saveFileDialog.FileName = "Crossword Manager Help.txt";
+				saveFileDialog.Filter = "Text files (*.txt)|*.txt|All files (*.*)|*.*";
+				saveFileDialog.DefaultExt = "txt";
+				saveFileDialog.AddExtension = true;
+
+				string userFolder = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+				string downloadsFolder = Path.Combine(userFolder, "Downloads");
+				if (Directory.Exists(downloadsFolder))
+				{
+					saveFileDialog.InitialDirectory = downloadsFolder;
+				}
+
+				if (saveFileDialog.ShowDialog(owner) != DialogResult.OK)
+				{
+					return;
+				}
+
+				var text = new StringBuilder();
+				text.AppendLine("Crossword Manager Help");
+				text.AppendLine(new string('=', 23));
+
+				foreach (HelpTopic topic in topics)
+				{
+					text.AppendLine();
+					text.Append("Topic: ");
+					text.AppendLine(topic.Title);
+					text.AppendLine();
+					text.AppendLine("Description:");
+					text.AppendLine(topic.Detail);
+				}
+
+				try
+				{
+					File.WriteAllText(saveFileDialog.FileName, text.ToString(), Encoding.UTF8);
+					MessageBox.Show(owner, "Help downloaded successfully.", "Download Help", MessageBoxButtons.OK, MessageBoxIcon.Information);
+				}
+				catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+				{
+					MessageBox.Show(owner, "Could not download the help file: " + ex.Message, "Download Help", MessageBoxButtons.OK, MessageBoxIcon.Error);
+				}
 			}
 		}
 

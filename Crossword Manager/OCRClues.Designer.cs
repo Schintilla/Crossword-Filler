@@ -63,11 +63,11 @@
 			LabMissingA = new System.Windows.Forms.Label();
 			groupBox1 = new System.Windows.Forms.GroupBox();
 			tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
+			tableLayoutPanel1RowDivider = new System.Windows.Forms.Panel();
 			RadioWinOCR = new System.Windows.Forms.RadioButton();
 			RadioPSMBlock = new System.Windows.Forms.RadioButton();
 			RadioPSMColumn = new System.Windows.Forms.RadioButton();
 			RadioPSMAuto = new System.Windows.Forms.RadioButton();
-			tableLayoutPanel1RowDivider = new System.Windows.Forms.Panel();
 			groupBox2 = new System.Windows.Forms.GroupBox();
 			lblScale = new System.Windows.Forms.Label();
 			BtnInfo5 = new System.Windows.Forms.Button();
@@ -444,9 +444,9 @@
 			label1.Text = "Do a final review before clicking Add";
 			label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			label1.Click += label1_Click;
-			//
+			// 
 			// labelNoTess
-			//
+			// 
 			labelNoTess.Anchor = System.Windows.Forms.AnchorStyles.Left;
 			labelNoTess.AutoSize = true;
 			labelNoTess.Font = new System.Drawing.Font("Segoe UI", 9F);
@@ -510,6 +510,17 @@
 			tableLayoutPanel1.Size = new System.Drawing.Size(229, 104);
 			tableLayoutPanel1.TabIndex = 97;
 			// 
+			// tableLayoutPanel1RowDivider
+			// 
+			tableLayoutPanel1RowDivider.BackColor = System.Drawing.Color.Gray;
+			tableLayoutPanel1.SetColumnSpan(tableLayoutPanel1RowDivider, 2);
+			tableLayoutPanel1RowDivider.Dock = System.Windows.Forms.DockStyle.Bottom;
+			tableLayoutPanel1RowDivider.Location = new System.Drawing.Point(0, 72);
+			tableLayoutPanel1RowDivider.Margin = new System.Windows.Forms.Padding(0);
+			tableLayoutPanel1RowDivider.Name = "tableLayoutPanel1RowDivider";
+			tableLayoutPanel1RowDivider.Size = new System.Drawing.Size(229, 1);
+			tableLayoutPanel1RowDivider.TabIndex = 71;
+			// 
 			// RadioWinOCR
 			// 
 			RadioWinOCR.Anchor = System.Windows.Forms.AnchorStyles.Left;
@@ -570,20 +581,9 @@
 			RadioPSMAuto.Text = "Tess Auto";
 			RadioPSMAuto.UseVisualStyleBackColor = true;
 			RadioPSMAuto.Click += RadioPSMAuto_Click;
-			//
-			// tableLayoutPanel1RowDivider
-			//
-			tableLayoutPanel1RowDivider.BackColor = System.Drawing.Color.Gray;
-			tableLayoutPanel1.SetColumnSpan(tableLayoutPanel1RowDivider, 2);
-			tableLayoutPanel1RowDivider.Dock = System.Windows.Forms.DockStyle.Bottom;
-			tableLayoutPanel1RowDivider.Location = new System.Drawing.Point(0, 72);
-			tableLayoutPanel1RowDivider.Margin = new System.Windows.Forms.Padding(0);
-			tableLayoutPanel1RowDivider.Name = "tableLayoutPanel1RowDivider";
-			tableLayoutPanel1RowDivider.Size = new System.Drawing.Size(229, 1);
-			tableLayoutPanel1RowDivider.TabIndex = 71;
-			//
+			// 
 			// groupBox2
-			//
+			// 
 			groupBox2.BackColor = System.Drawing.Color.FromArgb(192, 255, 255);
 			groupBox2.Controls.Add(lblScale);
 			groupBox2.Controls.Add(BtnInfo5);

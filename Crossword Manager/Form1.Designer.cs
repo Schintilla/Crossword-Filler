@@ -326,7 +326,8 @@
 			// 
 			// helpToolStripMenuItem
 			// 
-			helpToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { featureToolStripMenuItem, helpToolStripMenuItem1, toolStripSeparator7, aboutToolStripMenuItem });
+			downloadHelpToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+			helpToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { featureToolStripMenuItem, helpToolStripMenuItem1, downloadHelpToolStripMenuItem, toolStripSeparator7, aboutToolStripMenuItem });
 			helpToolStripMenuItem.Name = "helpToolStripMenuItem";
 			helpToolStripMenuItem.Size = new System.Drawing.Size(44, 20);
 			helpToolStripMenuItem.Text = "Help";
@@ -345,6 +346,13 @@
 			helpToolStripMenuItem1.Text = "Help";
 			helpToolStripMenuItem1.Click += helpToolStripMenuItem1_Click;
 			// 
+			// downloadHelpToolStripMenuItem
+			//
+			downloadHelpToolStripMenuItem.Name = "downloadHelpToolStripMenuItem";
+			downloadHelpToolStripMenuItem.Size = new System.Drawing.Size(118, 22);
+			downloadHelpToolStripMenuItem.Text = "Download Help";
+			downloadHelpToolStripMenuItem.Click += downloadHelpToolStripMenuItem_Click;
+			//
 			// toolStripSeparator7
 			// 
 			toolStripSeparator7.Name = "toolStripSeparator7";
@@ -871,6 +879,7 @@
 		private System.Windows.Forms.ToolStripMenuItem closeToolStripMenuItem;
 		private System.Windows.Forms.ToolStripMenuItem aboutToolStripMenuItem;
 		private System.Windows.Forms.ToolStripMenuItem helpToolStripMenuItem1;
+		private System.Windows.Forms.ToolStripMenuItem downloadHelpToolStripMenuItem;
 		private System.Windows.Forms.Button BtnScratchPad;
 		private System.Windows.Forms.DataGridView DataGridScratchPad;
 		private System.Windows.Forms.DataGridViewTextBoxColumn Column1;

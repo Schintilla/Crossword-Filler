@@ -1027,6 +1027,14 @@ namespace Crossword_Filler
 				help.ShowDialog(this);
 			}
 		}
+
+		private void downloadHelpToolStripMenuItem_Click(object sender, EventArgs e)
+		{
+			using (HelpForm help = new HelpForm(GetShortcutList()))
+			{
+				help.DownloadHelp(this);
+			}
+		}
 		private void featureToolStripMenuItem_Click(object sender, EventArgs e)
 		{
 			using (About about = new About(this))

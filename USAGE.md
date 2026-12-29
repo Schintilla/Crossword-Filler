@@ -140,6 +140,7 @@ Then choose `.puz` or `.ipuz` export and whether to include answers, solution ce
 Select **Help > Help** to open the two-column guide. Choose a topic in the **Contents** column to see its instructions in **Details**. It brings together the main workflows, keyboard and mouse guidance, and explanations previously spread across tooltips.
 
 * **Help > Features** describes the application's purpose and supported workflows.
+* **Help > Download Help** saves every help topic and description to an editable `.txt` file. The **Download Help** button in the Help window provides the same export.
 * **OpenCV** explains adaptive thresholding, CLAHE, denoising, and median filtering parameters used by image preprocessing.
 * **Help > About** shows application and build information.
 * Hover over controls for short, context-specific tooltip guidance.

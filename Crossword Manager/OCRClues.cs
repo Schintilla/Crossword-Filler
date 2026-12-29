@@ -175,8 +175,17 @@ namespace Crossword_Filler
 			{
 				CaptureLogicalLayout();
 			}
-			ApplyDpiLayout(e.DeviceDpiNew);
-			SetDpiAwareButtonIcons();
+
+			BeginInvoke(new Action(() =>
+			{
+				if (IsDisposed || Disposing)
+				{
+					return;
+				}
+
+				ApplyDpiLayout(DeviceDpi);
+				SetDpiAwareButtonIcons();
+			}));
 		}
 
 		private void ApplyDpiLayout(int dpi)
