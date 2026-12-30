@@ -495,6 +495,9 @@
 			Controls.Add(btnLoad);
 			Controls.Add(label11);
 			Controls.Add(label7);
+			FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+			MaximizeBox = false;
+			MinimizeBox = false;
 			Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
 			Name = "CrosswordForm";
 			Text = "Puz & IPuz Import & Export";

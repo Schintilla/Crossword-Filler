@@ -210,6 +210,7 @@
 			Controls.Add(tableLayoutPanel1);
 			Controls.Add(BtnCancel);
 			Controls.Add(BtnOK);
+			FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
 			MaximizeBox = false;
 			MinimizeBox = false;
 			Name = "CrossWordInfo";

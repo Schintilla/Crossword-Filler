@@ -225,7 +225,6 @@ namespace Crossword_Filler
 				{
 					// Assign the image only if the menu item is a command
 					string resourceName = LoadSVG.GetResourceName(menuItem.Name);
-					Debug.Print(resourceName);
 					if (!string.IsNullOrEmpty(resourceName))
 					{
 						// Look up the resource and convert the byte array to a string
@@ -2088,6 +2087,7 @@ namespace Crossword_Filler
 				gridForm.Text = "Crossword Solution";
 				gridForm.Size = new System.Drawing.Size(ScalePixelValue(360), ScalePixelValue(320));
 				gridForm.StartPosition = FormStartPosition.Manual;
+				gridForm.FormBorderStyle = FormBorderStyle.FixedDialog;
 				gridForm.SizeGripStyle = SizeGripStyle.Hide;
 				gridForm.MinimizeBox = false;
 				gridForm.MaximizeBox = false;

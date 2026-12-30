@@ -20,9 +20,14 @@ namespace Crossword_Filler
 			StartPosition = FormStartPosition.CenterParent;
 			Size = new Size(980, 660);
 			MinimumSize = new Size(760, 520);
+			AutoScaleDimensions = new SizeF(96F, 96F);
 			AutoScaleMode = AutoScaleMode.Dpi;
 			Font = SystemFonts.MessageBoxFont;
 			ShowIcon = false;
+			FormBorderStyle = FormBorderStyle.FixedDialog;
+			MaximizeBox = false;
+			MinimizeBox = false;
+			SizeGripStyle = SizeGripStyle.Hide;
 
 			var layout = new TableLayoutPanel
 			{
@@ -32,7 +37,7 @@ namespace Crossword_Filler
 				Padding = new Padding(12)
 			};
 			layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-			layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
+			layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 52F));
 
 			var panes = new SplitContainer
 			{

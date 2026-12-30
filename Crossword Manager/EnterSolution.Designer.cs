@@ -213,6 +213,7 @@
 			Controls.Add(TbExisting);
 			Controls.Add(LabSoln);
 			Controls.Add(TbSolution);
+			FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
 			Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
 			MaximizeBox = false;
 			MinimizeBox = false;

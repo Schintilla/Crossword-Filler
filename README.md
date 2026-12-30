@@ -59,6 +59,16 @@ Both packages are self-contained for 64-bit Windows and include the runtime, OCR
 2. Open `Crossword Filler.sln` in Visual Studio.
 3. Restore NuGet packages and press **F5** (or click **Start**) to build and run the app.
 
+## MCP Server
+
+The solution includes `Crossword Manager.McpServer`, a stdio Model Context Protocol server for inspecting `.puz` and `.ipuz` puzzle files from GitHub Copilot or other MCP clients.
+
+It provides tools to inspect puzzle metadata, read across/down clues, and search clues by number or text. The server is registered in solution-level `.mcp.json` and can be run from the repository root with:
+
+```powershell
+dotnet run --project "Crossword Manager.McpServer/Crossword Manager.McpServer.csproj"
+```
+
 ## Contributing
 
 Contributions, bug reports, and feature suggestions are welcome. Feel free to open an issue or submit a pull request.

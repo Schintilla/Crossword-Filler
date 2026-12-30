@@ -1,0 +1,14 @@
+{
+  "inputs": [],
+  "servers": {
+    "CrosswordManager": {
+      "type": "stdio",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "Crossword Manager.McpServer/Crossword Manager.McpServer.csproj"
+      ]
+    }
+  }
+}

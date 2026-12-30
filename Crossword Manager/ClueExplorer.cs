@@ -680,8 +680,6 @@ namespace Crossword_Filler
 			if (this.Top < currentScreen.WorkingArea.Top)
 			{
 				this.Top = currentScreen.WorkingArea.Top;
-				this.SizeGripStyle = SizeGripStyle.Show;
-				this.FormBorderStyle = FormBorderStyle.Sizable;
 			}
 			if (this.Bottom > currentScreen.WorkingArea.Bottom)
 			{
@@ -689,8 +687,6 @@ namespace Crossword_Filler
 				if (this.Top < currentScreen.WorkingArea.Top)
 				{
 					this.Top = currentScreen.WorkingArea.Top;
-					this.SizeGripStyle = SizeGripStyle.Show;
-					this.FormBorderStyle = FormBorderStyle.Sizable;
 				}
 			}
 		}
