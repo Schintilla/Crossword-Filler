@@ -28,9 +28,14 @@ namespace Crossword_Filler
 		protected override void OnPaint(PaintEventArgs e)
 		{
 			base.OnPaint(e);
+			e.Graphics.DrawImageUnscaled(fullScreenImage, Point.Empty);
 			if (selectionRect.Width > 0 && selectionRect.Height > 0)
 			{
-				using (Pen pen = new Pen(Color.Red, 2))
+				using (SolidBrush brush = new SolidBrush(Color.FromArgb(96, Color.Gray)))
+				{
+					e.Graphics.FillRectangle(brush, selectionRect);
+				}
+				using (Pen pen = new Pen(Color.DimGray, 2))
 				{
 					e.Graphics.DrawRectangle(pen, selectionRect);
 				}

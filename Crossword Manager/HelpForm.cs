@@ -84,6 +84,7 @@ namespace Crossword_Filler
 			detailLayout.Controls.Add(detailHeading, 0, 0);
 
 			detailText.Dock = DockStyle.Fill;
+			detailText.Margin = new Padding(3, 3, 16, 3);
 			detailText.ReadOnly = true;
 			detailText.BorderStyle = BorderStyle.FixedSingle;
 			detailText.BackColor = SystemColors.Window;

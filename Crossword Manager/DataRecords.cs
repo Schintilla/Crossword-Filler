@@ -34,7 +34,7 @@ namespace Crossword_Filler
 	{
 		public string Value { get; set; } // letter - active soln, letter+"*" if text is grey, "#" for black, " " for blank
 		public string Solution { get; set; } // Change to string Solution answers, "#" for black
-		public int WordSeparator { get; set; } // Change to Int WordSeparator 0 - none, 1 - bottom, 2 - right?
+		public int WordSeparator { get; set; } // Bit flags: 1 - bottom, 2 - right
 		public string Notes { get; set; } // Spare per cell
 
 		public CellState()

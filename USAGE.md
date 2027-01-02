@@ -100,6 +100,8 @@ The Clue Explorer can:
 * Open the local clue database.
 * Send the selected clue to an external LLM AI website.
 
+Use the **AI Solve** button on the main window to ask OpenCode to solve the loaded puzzle. The app sends its Across and Down clue text and current grid to OpenCode, which may forward them to the configured model provider. OpenCode's standard output and error messages appear live in an app window and remain available after the run. Valid answers are applied automatically and saved through the normal save flow; existing entries may be corrected, and multi-word answers use `/` in the AI response to place the matching grid separators. Invalid or mutually conflicting answers are skipped. A new unsaved crossword may prompt for a filename. OpenCode CLI must be installed and available on `PATH`. The app uses `skill.md` from `%USERPROFILE%\\.agents\\skills\\crossword-manager\\` for solving guidance. Before each solve, choose from your OpenCode favorite models; the selection applies only to that run and does not change OpenCode's default model.
+
 Use the **Scratchpad** button on the main window for free-text notes while solving.
 
 Use **Tools > Clue Database** to search the local clue-reference database or add new clue text and meanings.

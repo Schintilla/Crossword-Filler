@@ -1273,19 +1273,13 @@ namespace Crossword_Filler
 					{
 						isSolution = false;
 					}
-					if (cellState.WordSeparator == 1)
+					if ((cellState.WordSeparator & 1) != 0)
 					{
 						ToggleCellBorder(cel, BorderSide.Bottom);
-						var cellKey = new Tuple<int, int>(row, col);
-						var borderList = cellsWithBorders[cellKey];
-						borderList.Add(BorderSide.Bottom);
 					}
-					if (cellState.WordSeparator == 2)
+					if ((cellState.WordSeparator & 2) != 0)
 					{
 						ToggleCellBorder(cel, BorderSide.Right);
-						var cellKey = new Tuple<int, int>(row, col);
-						var borderList = cellsWithBorders[cellKey];
-						borderList.Add(BorderSide.Right);
 					}
 				}
 			}

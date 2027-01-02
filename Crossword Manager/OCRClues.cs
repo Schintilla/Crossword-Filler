@@ -1268,11 +1268,8 @@ namespace Crossword_Filler
 		{
 			{
 				this.Opacity = 0.0;
-				Rectangle screenBounds = Screen.PrimaryScreen.Bounds;
+				Rectangle screenBounds = imageForm.RectangleToScreen(imageForm.ClientRectangle);
 				Bitmap screenCapture = new Bitmap(screenBounds.Width, screenBounds.Height);
-
-				//Rectangle screenBounds = this.Bounds;
-				//Bitmap screenCapture = new Bitmap(this.Width, this.Height);
 
 				using (Graphics g = Graphics.FromImage(screenCapture))
 				{
@@ -1282,6 +1279,10 @@ namespace Crossword_Filler
 				// Pass the screenshot to the snipping form.
 				using (SnippingForm snipper = new SnippingForm(screenCapture))
 				{
+					snipper.StartPosition = FormStartPosition.Manual;
+					snipper.WindowState = FormWindowState.Normal;
+					snipper.Location = screenBounds.Location;
+					snipper.ClientSize = screenBounds.Size;
 					if (snipper.ShowDialog() == DialogResult.OK)
 					{
 						capturedImage = snipper.CroppedImage;
@@ -1863,54 +1864,6 @@ namespace Crossword_Filler
 				help.ShowDialog(this);
 			}
 		}
-		private void InfoForms(string message, string title)
-		{
-			if (Application.OpenForms.Cast<Form>().FirstOrDefault(f => f.Text == title && f.Visible) is Form target)
-			{
-				target.Activate();
-				return;
-			}
-			int formWidth = ScalePixelValue(350);
-			int formHeight = ScalePixelValue(220);
-			int x = this.Location.X + (this.Width - formWidth) / 2;
-			int y = this.Location.Y + (this.Height - formHeight) / 2;
-			var infoForm = new Form
-			{
-				Size = new System.Drawing.Size(formWidth, formHeight),
-				Text = title,
-				FormBorderStyle = FormBorderStyle.FixedDialog,
-				MinimizeBox = false,
-				MaximizeBox = false,
-				AutoScaleMode = AutoScaleMode.Dpi,
-				//AutoSize=;
-				StartPosition = FormStartPosition.Manual,
-				Padding = new Padding(10, 5, 10, 5),
-				Location = new System.Drawing.Point(x, y),
-			};
-			var waitLabel = new System.Windows.Forms.Label
-			{
-				Text = message,
-				//AutoSize = false,
-				//Height = 200,
-				//Width = LoadSVG.ScaleDPIPixel(250),
-				//Location = new System.Drawing.Point(LoadSVG.ScaleDPIPixel(8), LoadSVG.ScaleDPIPixel(8)) // Position the label
-
-				Dock = DockStyle.Fill, // Label fills the entire form area
-									   //Margin = new Padding(0), // Add some padding around the text
-				TextAlign = System.Drawing.ContentAlignment.MiddleLeft,
-				AutoSize = true,
-				MaximumSize = new System.Drawing.Size(250, 0),
-			};
-			// LoadSVG.LblHeightTextForDPI(waitLabel);
-			infoForm.Controls.Add(waitLabel);
-
-			infoForm.AutoSize = true;
-			infoForm.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-
-			//infoForm.Height = waitLabel.Top + waitLabel.Height + ScalePixelValue(40);
-			//infoForm.Width = waitLabel.Width + ScalePixelValue(30);
-			infoForm.Show(this);
-		}
 
 		// Clear and Close
 		private void BtnClear_Click(object sender, EventArgs e)
@@ -1976,22 +1929,23 @@ namespace Crossword_Filler
 			base.OnFormClosing(e);
 		}
 
+		// Empty Event Handlers
 		private void label3_Click(object sender, EventArgs e)
 		{
 
 		}
-
 		private void tableLayoutPanel2_Paint(object sender, PaintEventArgs e)
 		{
 
 		}
-
 		private void label1_Click(object sender, EventArgs e)
 		{
 
 		}
+		private void label10_Click(object sender, EventArgs e)
+		{
 
-
+		}
 
 		// Discontinued
 

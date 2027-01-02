@@ -220,6 +220,9 @@
   <data name="btnloadexplorerIcon" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\btnloadexplorerIcon.svg;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="btnaisolveIcon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\btnAISolveIcon.svg;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="downseparatorIcon" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\downseparatorIcon.svg;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
